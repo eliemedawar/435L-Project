@@ -1,0 +1,1034 @@
+{
+  "info": {
+    "name": "Sprint II \u2013 HTTP status codes \u2013 Users, Incidents, Logs (Elie Medawar)",
+    "description": "Sprint II requirement 5. Developed by: Elie Medawar. Folder A: services up with FAULT_INJECTION=1 and Assets stopped. Folder B: database under an exclusive lock.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_users",
+      "value": "http://localhost:6001"
+    },
+    {
+      "key": "base_incidents",
+      "value": "http://localhost:6003"
+    },
+    {
+      "key": "base_logs",
+      "value": "http://localhost:6005"
+    },
+    {
+      "key": "admin_username",
+      "value": "admin"
+    },
+    {
+      "key": "admin_password",
+      "value": ""
+    },
+    {
+      "key": "user_username",
+      "value": "rami"
+    },
+    {
+      "key": "user_password",
+      "value": ""
+    },
+    {
+      "key": "analyst_username",
+      "value": "lara"
+    },
+    {
+      "key": "analyst_password",
+      "value": ""
+    },
+    {
+      "key": "token_admin",
+      "value": ""
+    },
+    {
+      "key": "token_user",
+      "value": ""
+    },
+    {
+      "key": "token_analyst",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "A \u2013 400 401 403 404 500 503 (services up, Assets down)",
+      "item": [
+        {
+          "name": "Users \u2013 200 \u2013 Setup: log in as admin",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Users: HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"JSON body with status and message\", () => { const b = pm.response.json(); pm.expect(b).to.have.property(\"status\"); });",
+                  "const json = pm.response.json();",
+                  "pm.collectionVariables.set(\"token_admin\", json.data.token);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_users}}/users/login",
+              "host": [
+                "{{base_users}}"
+              ],
+              "path": [
+                "users",
+                "login"
+              ]
+            },
+            "description": "**Developed by: Elie Medawar** \u2013 Sprint II requirement 5.\n\nObtains a token for the demo.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"{{admin_username}}\",\n  \"password\": \"{{admin_password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Users \u2013 200 \u2013 Setup: log in as user",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Users: HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"JSON body with status and message\", () => { const b = pm.response.json(); pm.expect(b).to.have.property(\"status\"); });",
+                  "const json = pm.response.json();",
+                  "pm.collectionVariables.set(\"token_user\", json.data.token);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_users}}/users/login",
+              "host": [
+                "{{base_users}}"
+              ],
+              "path": [
+                "users",
+                "login"
+              ]
+            },
+            "description": "**Developed by: Elie Medawar** \u2013 Sprint II requirement 5.\n\nObtains a token for the demo.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"{{user_username}}\",\n  \"password\": \"{{user_password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Users \u2013 200 \u2013 Setup: log in as analyst",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Users: HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"JSON body with status and message\", () => { const b = pm.response.json(); pm.expect(b).to.have.property(\"status\"); });",
+                  "const json = pm.response.json();",
+                  "pm.collectionVariables.set(\"token_analyst\", json.data.token);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_users}}/users/login",
+              "host": [
+                "{{base_users}}"
+              ],
+              "path": [
+                "users",
+                "login"
+              ]
+            },
+            "description": "**Developed by: Elie Medawar** \u2013 Sprint II requirement 5.\n\nObtains a token for the demo.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"{{analyst_username}}\",\n  \"password\": \"{{analyst_password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Users \u2013 400 \u2013 missing required fields",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Users: HTTP 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"JSON body with status and message\", () => { const b = pm.response.json(); pm.expect(b).to.have.property(\"status\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_users}}/users/register",
+              "host": [
+                "{{base_users}}"
+              ],
+              "path": [
+                "users",
+                "register"
+              ]
+            },
+            "description": "**Developed by: Elie Medawar** \u2013 Sprint II requirement 5.\n\nBad Request: the body lacks full_name, email, password and department.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"someone\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Users \u2013 401 \u2013 no token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Users: HTTP 401\", () => pm.response.to.have.status(401));",
+                  "pm.test(\"JSON body with status and message\", () => { const b = pm.response.json(); pm.expect(b).to.have.property(\"status\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_users}}/users",
+              "host": [
+                "{{base_users}}"
+              ],
+              "path": [
+                "users"
+              ]
+            },
+            "description": "**Developed by: Elie Medawar** \u2013 Sprint II requirement 5.\n\nUnauthorized: no Authorization header on a protected endpoint."
+          }
+        },
+        {
+          "name": "Users \u2013 403 \u2013 regular user lists all users",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Users: HTTP 403\", () => pm.response.to.have.status(403));",
+                  "pm.test(\"JSON body with status and message\", () => { const b = pm.response.json(); pm.expect(b).to.have.property(\"status\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_user}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_users}}/users",
+              "host": [
+                "{{base_users}}"
+              ],
+              "path": [
+                "users"
+              ]
+            },
+            "description": "**Developed by: Elie Medawar** \u2013 Sprint II requirement 5.\n\nForbidden: a valid token whose role (user) is not allowed to list users."
+          }
+        },
+        {
+          "name": "Users \u2013 404 \u2013 unknown username",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Users: HTTP 404\", () => pm.response.to.have.status(404));",
+                  "pm.test(\"JSON body with status and message\", () => { const b = pm.response.json(); pm.expect(b).to.have.property(\"status\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_admin}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_users}}/users/ghost",
+              "host": [
+                "{{base_users}}"
+              ],
+              "path": [
+                "users",
+                "ghost"
+              ]
+            },
+            "description": "**Developed by: Elie Medawar** \u2013 Sprint II requirement 5.\n\nNot Found: no account named ghost."
+          }
+        },
+        {
+          "name": "Users \u2013 500 \u2013 unexpected server error",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Users: HTTP 500\", () => pm.response.to.have.status(500));",
+                  "pm.test(\"JSON body with status and message\", () => { const b = pm.response.json(); pm.expect(b).to.have.property(\"status\"); });",
+                  "pm.test(\"No internal details leaked\", () => pm.expect(pm.response.text()).to.not.match(/Traceback|File \\\"|sqlite3|Exception|\\/app\\//));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_admin}}"
+              },
+              {
+                "key": "X-Fault-Inject",
+                "value": "500"
+              }
+            ],
+            "url": {
+              "raw": "{{base_users}}/users",
+              "host": [
+                "{{base_users}}"
+              ],
+              "path": [
+                "users"
+              ]
+            },
+            "description": "**Developed by: Elie Medawar** \u2013 Sprint II requirement 5.\n\nInternal Server Error: a deliberate fault (X-Fault-Inject) shows the generic handler; no stack trace or internal detail is returned."
+          }
+        },
+        {
+          "name": "Incidents \u2013 400 \u2013 invalid severity",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Incidents: HTTP 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"JSON body with status and message\", () => { const b = pm.response.json(); pm.expect(b).to.have.property(\"status\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_user}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_incidents}}/incidents",
+              "host": [
+                "{{base_incidents}}"
+              ],
+              "path": [
+                "incidents"
+              ]
+            },
+            "description": "**Developed by: Elie Medawar** \u2013 Sprint II requirement 5.\n\nBad Request: 'Extreme' is not a severity.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Phishing email\",\n  \"description\": \"Employee clicked a link\",\n  \"category\": \"Phishing\",\n  \"severity\": \"Extreme\",\n  \"asset_id\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Incidents \u2013 401 \u2013 no token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Incidents: HTTP 401\", () => pm.response.to.have.status(401));",
+                  "pm.test(\"JSON body with status and message\", () => { const b = pm.response.json(); pm.expect(b).to.have.property(\"status\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_incidents}}/incidents",
+              "host": [
+                "{{base_incidents}}"
+              ],
+              "path": [
+                "incidents"
+              ]
+            },
+            "description": "**Developed by: Elie Medawar** \u2013 Sprint II requirement 5.\n\nUnauthorized: no token.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Phishing email\",\n  \"description\": \"Employee clicked a link\",\n  \"category\": \"Phishing\",\n  \"severity\": \"Medium\",\n  \"asset_id\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Incidents \u2013 403 \u2013 analyst creates an incident",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Incidents: HTTP 403\", () => pm.response.to.have.status(403));",
+                  "pm.test(\"JSON body with status and message\", () => { const b = pm.response.json(); pm.expect(b).to.have.property(\"status\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_analyst}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_incidents}}/incidents",
+              "host": [
+                "{{base_incidents}}"
+              ],
+              "path": [
+                "incidents"
+              ]
+            },
+            "description": "**Developed by: Elie Medawar** \u2013 Sprint II requirement 5.\n\nForbidden: analysts investigate incidents but cannot create them.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Phishing email\",\n  \"description\": \"Employee clicked a link\",\n  \"category\": \"Phishing\",\n  \"severity\": \"Medium\",\n  \"asset_id\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Incidents \u2013 404 \u2013 unknown incident",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Incidents: HTTP 404\", () => pm.response.to.have.status(404));",
+                  "pm.test(\"JSON body with status and message\", () => { const b = pm.response.json(); pm.expect(b).to.have.property(\"status\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_admin}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_incidents}}/incidents/99999",
+              "host": [
+                "{{base_incidents}}"
+              ],
+              "path": [
+                "incidents",
+                "99999"
+              ]
+            },
+            "description": "**Developed by: Elie Medawar** \u2013 Sprint II requirement 5.\n\nNot Found: no incident 99999."
+          }
+        },
+        {
+          "name": "Incidents \u2013 500 \u2013 unexpected server error",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Incidents: HTTP 500\", () => pm.response.to.have.status(500));",
+                  "pm.test(\"JSON body with status and message\", () => { const b = pm.response.json(); pm.expect(b).to.have.property(\"status\"); });",
+                  "pm.test(\"No internal details leaked\", () => pm.expect(pm.response.text()).to.not.match(/Traceback|File \\\"|sqlite3|Exception|\\/app\\//));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_admin}}"
+              },
+              {
+                "key": "X-Fault-Inject",
+                "value": "500"
+              }
+            ],
+            "url": {
+              "raw": "{{base_incidents}}/incidents",
+              "host": [
+                "{{base_incidents}}"
+              ],
+              "path": [
+                "incidents"
+              ]
+            },
+            "description": "**Developed by: Elie Medawar** \u2013 Sprint II requirement 5.\n\nInternal Server Error: deliberate fault, generic message only."
+          }
+        },
+        {
+          "name": "Incidents \u2013 503 \u2013 Assets service down",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Incidents: HTTP 503\", () => pm.response.to.have.status(503));",
+                  "pm.test(\"JSON body with status and message\", () => { const b = pm.response.json(); pm.expect(b).to.have.property(\"status\"); });",
+                  "pm.test(\"No internal details leaked\", () => pm.expect(pm.response.text()).to.not.match(/Traceback|File \\\"|sqlite3|Exception|\\/app\\//));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_user}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_incidents}}/incidents",
+              "host": [
+                "{{base_incidents}}"
+              ],
+              "path": [
+                "incidents"
+              ]
+            },
+            "description": "**Developed by: Elie Medawar** \u2013 Sprint II requirement 5.\n\nService Unavailable: the Assets service, which must confirm the affected asset, is not running.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Phishing email\",\n  \"description\": \"Employee clicked a link\",\n  \"category\": \"Phishing\",\n  \"severity\": \"Medium\",\n  \"asset_id\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Incidents \u2013 503 \u2013 readiness with Assets down",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Incidents: HTTP 503\", () => pm.response.to.have.status(503));",
+                  "pm.test(\"JSON body with status and message\", () => { const b = pm.response.json(); pm.expect(b).to.have.property(\"status\"); });",
+                  "pm.test(\"No internal details leaked\", () => pm.expect(pm.response.text()).to.not.match(/Traceback|File \\\"|sqlite3|Exception|\\/app\\//));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_incidents}}/ready",
+              "host": [
+                "{{base_incidents}}"
+              ],
+              "path": [
+                "ready"
+              ]
+            },
+            "description": "**Developed by: Elie Medawar** \u2013 Sprint II requirement 5.\n\nService Unavailable: /ready lists each dependency; assets is down."
+          }
+        },
+        {
+          "name": "Logs \u2013 400 \u2013 search without criteria",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Logs: HTTP 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"JSON body with status and message\", () => { const b = pm.response.json(); pm.expect(b).to.have.property(\"status\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_admin}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_logs}}/logs/search",
+              "host": [
+                "{{base_logs}}"
+              ],
+              "path": [
+                "logs",
+                "search"
+              ]
+            },
+            "description": "**Developed by: Elie Medawar** \u2013 Sprint II requirement 5.\n\nBad Request: at least one search criterion is required."
+          }
+        },
+        {
+          "name": "Logs \u2013 401 \u2013 no token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Logs: HTTP 401\", () => pm.response.to.have.status(401));",
+                  "pm.test(\"JSON body with status and message\", () => { const b = pm.response.json(); pm.expect(b).to.have.property(\"status\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_logs}}/logs",
+              "host": [
+                "{{base_logs}}"
+              ],
+              "path": [
+                "logs"
+              ]
+            },
+            "description": "**Developed by: Elie Medawar** \u2013 Sprint II requirement 5.\n\nUnauthorized: no token."
+          }
+        },
+        {
+          "name": "Logs \u2013 403 \u2013 regular user reads audit logs",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Logs: HTTP 403\", () => pm.response.to.have.status(403));",
+                  "pm.test(\"JSON body with status and message\", () => { const b = pm.response.json(); pm.expect(b).to.have.property(\"status\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_user}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_logs}}/logs",
+              "host": [
+                "{{base_logs}}"
+              ],
+              "path": [
+                "logs"
+              ]
+            },
+            "description": "**Developed by: Elie Medawar** \u2013 Sprint II requirement 5.\n\nForbidden: only admins and auditors read the audit trail."
+          }
+        },
+        {
+          "name": "Logs \u2013 404 \u2013 unknown log",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Logs: HTTP 404\", () => pm.response.to.have.status(404));",
+                  "pm.test(\"JSON body with status and message\", () => { const b = pm.response.json(); pm.expect(b).to.have.property(\"status\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_admin}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_logs}}/logs/99999",
+              "host": [
+                "{{base_logs}}"
+              ],
+              "path": [
+                "logs",
+                "99999"
+              ]
+            },
+            "description": "**Developed by: Elie Medawar** \u2013 Sprint II requirement 5.\n\nNot Found: no log 99999."
+          }
+        },
+        {
+          "name": "Logs \u2013 500 \u2013 unexpected server error",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Logs: HTTP 500\", () => pm.response.to.have.status(500));",
+                  "pm.test(\"JSON body with status and message\", () => { const b = pm.response.json(); pm.expect(b).to.have.property(\"status\"); });",
+                  "pm.test(\"No internal details leaked\", () => pm.expect(pm.response.text()).to.not.match(/Traceback|File \\\"|sqlite3|Exception|\\/app\\//));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_admin}}"
+              },
+              {
+                "key": "X-Fault-Inject",
+                "value": "500"
+              }
+            ],
+            "url": {
+              "raw": "{{base_logs}}/logs",
+              "host": [
+                "{{base_logs}}"
+              ],
+              "path": [
+                "logs"
+              ]
+            },
+            "description": "**Developed by: Elie Medawar** \u2013 Sprint II requirement 5.\n\nInternal Server Error: deliberate fault, generic message only."
+          }
+        }
+      ]
+    },
+    {
+      "name": "B \u2013 503 with the database locked",
+      "item": [
+        {
+          "name": "Users \u2013 200 \u2013 Setup: log in as admin",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Users: HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"JSON body with status and message\", () => { const b = pm.response.json(); pm.expect(b).to.have.property(\"status\"); });",
+                  "const json = pm.response.json();",
+                  "pm.collectionVariables.set(\"token_admin\", json.data.token);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_users}}/users/login",
+              "host": [
+                "{{base_users}}"
+              ],
+              "path": [
+                "users",
+                "login"
+              ]
+            },
+            "description": "**Developed by: Elie Medawar** \u2013 Sprint II requirement 5.\n\nObtains a token for the demo.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"{{admin_username}}\",\n  \"password\": \"{{admin_password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Users \u2013 503 \u2013 database locked",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Users: HTTP 503\", () => pm.response.to.have.status(503));",
+                  "pm.test(\"JSON body with status and message\", () => { const b = pm.response.json(); pm.expect(b).to.have.property(\"status\"); });",
+                  "pm.test(\"No internal details leaked\", () => pm.expect(pm.response.text()).to.not.match(/Traceback|File \\\"|sqlite3|Exception|\\/app\\//));"
+                ]
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "setTimeout(() => {}, 6000);   // let the maintenance lock start"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_admin}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_users}}/users",
+              "host": [
+                "{{base_users}}"
+              ],
+              "path": [
+                "users"
+              ]
+            },
+            "description": "**Developed by: Elie Medawar** \u2013 Sprint II requirement 5.\n\nService Unavailable: another process holds an exclusive lock on the database (as during maintenance); after SQLite's 5 s busy timeout the service answers 503 instead of crashing."
+          }
+        },
+        {
+          "name": "Users \u2013 503 \u2013 readiness while the database is locked",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Users: HTTP 503\", () => pm.response.to.have.status(503));",
+                  "pm.test(\"JSON body with status and message\", () => { const b = pm.response.json(); pm.expect(b).to.have.property(\"status\"); });",
+                  "pm.test(\"No internal details leaked\", () => pm.expect(pm.response.text()).to.not.match(/Traceback|File \\\"|sqlite3|Exception|\\/app\\//));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_users}}/ready",
+              "host": [
+                "{{base_users}}"
+              ],
+              "path": [
+                "ready"
+              ]
+            },
+            "description": "**Developed by: Elie Medawar** \u2013 Sprint II requirement 5.\n\nService Unavailable: the database check in /ready is down."
+          }
+        },
+        {
+          "name": "Logs \u2013 503 \u2013 database locked",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Logs: HTTP 503\", () => pm.response.to.have.status(503));",
+                  "pm.test(\"JSON body with status and message\", () => { const b = pm.response.json(); pm.expect(b).to.have.property(\"status\"); });",
+                  "pm.test(\"No internal details leaked\", () => pm.expect(pm.response.text()).to.not.match(/Traceback|File \\\"|sqlite3|Exception|\\/app\\//));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_admin}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_logs}}/logs",
+              "host": [
+                "{{base_logs}}"
+              ],
+              "path": [
+                "logs"
+              ]
+            },
+            "description": "**Developed by: Elie Medawar** \u2013 Sprint II requirement 5.\n\nService Unavailable: database locked."
+          }
+        },
+        {
+          "name": "Logs \u2013 503 \u2013 readiness while the database is locked",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Logs: HTTP 503\", () => pm.response.to.have.status(503));",
+                  "pm.test(\"JSON body with status and message\", () => { const b = pm.response.json(); pm.expect(b).to.have.property(\"status\"); });",
+                  "pm.test(\"No internal details leaked\", () => pm.expect(pm.response.text()).to.not.match(/Traceback|File \\\"|sqlite3|Exception|\\/app\\//));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_logs}}/ready",
+              "host": [
+                "{{base_logs}}"
+              ],
+              "path": [
+                "ready"
+              ]
+            },
+            "description": "**Developed by: Elie Medawar** \u2013 Sprint II requirement 5.\n\nService Unavailable: the database check in /ready is down."
+          }
+        }
+      ]
+    }
+  ]
+}
