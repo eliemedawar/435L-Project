@@ -17,6 +17,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 # Shared code + this service only (tests, profiling and build files are excluded by .dockerignore).
 COPY common/ common/
 COPY models/ models/
+COPY database/migrate.py database/migrate.py
 COPY services/__init__.py services/
 COPY services/vulnerabilities/ services/vulnerabilities/
 

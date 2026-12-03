@@ -1,19 +1,11 @@
-Marc Bteich | started 2026-12-03T20:41:50.930796+02:00
+Marc Bteich | started 2026-12-03T21:00:13.561449+02:00
 Working directory: .
 Command: docker compose -p marc-sprint2 start assets threats vulnerabilities
 Exit code: 0
 
- Container marc-sprint2-db-init-1  Starting
- Container marc-sprint2-db-init-1  Started
- Container marc-sprint2-db-init-1  Waiting
- Container marc-sprint2-db-init-1  Waiting
- Container marc-sprint2-db-init-1  Waiting
- Container marc-sprint2-db-init-1  Exited
- Container marc-sprint2-vulnerabilities-1  Starting
- Container marc-sprint2-db-init-1  Exited
- Container marc-sprint2-threats-1  Starting
- Container marc-sprint2-db-init-1  Exited
  Container marc-sprint2-assets-1  Starting
- Container marc-sprint2-vulnerabilities-1  Started
- Container marc-sprint2-threats-1  Started
+ Container marc-sprint2-vulnerabilities-1  Starting
+ Container marc-sprint2-threats-1  Starting
  Container marc-sprint2-assets-1  Started
+ Container marc-sprint2-threats-1  Started
+ Container marc-sprint2-vulnerabilities-1  Started

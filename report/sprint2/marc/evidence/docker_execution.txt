@@ -1,42 +1,42 @@
-Marc Bteich | started 2026-12-03T20:41:44.564866+02:00
+Marc Bteich | started 2026-12-03T21:00:07.070220+02:00
 Working directory: .
 Command: "C:\Users\User\Desktop\EECE 435L Project\435L-Project\.venv\Scripts\python.exe" report/sprint2/marc/docker_evidence.py
 Exit code: 0
 
-Marc Bteich | started 2026-12-03T20:41:45.573157+02:00
+Marc Bteich | started 2026-12-03T21:00:08.485440+02:00
 Working directory: .
 Command: docker compose -p marc-sprint2 ps
 Exit code: 0
 
-NAME                             IMAGE                        COMMAND                  SERVICE           CREATED              STATUS                        PORTS
-marc-sprint2-assets-1            sidrms-assets:2.0            "python -m services.…"   assets            About a minute ago   Up About a minute (healthy)   0.0.0.0:6002->5002/tcp, [::]:6002->5002/tcp
-marc-sprint2-logs-1              sidrms-logs:2.0              "python -m services.…"   logs              About a minute ago   Up About a minute (healthy)   0.0.0.0:6005->5005/tcp, [::]:6005->5005/tcp
-marc-sprint2-threat-feed-1       sidrms-threat-feed:2.0       "python feed_mock.py"    threat-feed       About a minute ago   Up About a minute (healthy)   5010/tcp
-marc-sprint2-threats-1           sidrms-threats:2.0           "python -m services.…"   threats           About a minute ago   Up About a minute (healthy)   0.0.0.0:6004->5004/tcp, [::]:6004->5004/tcp
-marc-sprint2-users-1             sidrms-users:2.0             "python -m services.…"   users             About a minute ago   Up About a minute (healthy)   0.0.0.0:6001->5001/tcp, [::]:6001->5001/tcp
-marc-sprint2-vulnerabilities-1   sidrms-vulnerabilities:2.0   "python -m services.…"   vulnerabilities   About a minute ago   Up About a minute (healthy)   0.0.0.0:6007->5007/tcp, [::]:6007->5007/tcp
+NAME                             IMAGE                        COMMAND                  SERVICE           CREATED          STATUS                    PORTS
+marc-sprint2-assets-1            sidrms-assets:2.0            "python -m services.…"   assets            9 seconds ago    Up 7 seconds (healthy)    0.0.0.0:6002->5002/tcp, [::]:6002->5002/tcp
+marc-sprint2-logs-1              sidrms-logs:2.0              "python -m services.…"   logs              20 minutes ago   Up 20 minutes (healthy)   0.0.0.0:6005->5005/tcp, [::]:6005->5005/tcp
+marc-sprint2-threat-feed-1       sidrms-threat-feed:2.0       "python feed_mock.py"    threat-feed       20 minutes ago   Up 20 minutes (healthy)   5010/tcp
+marc-sprint2-threats-1           sidrms-threats:2.0           "python -m services.…"   threats           9 seconds ago    Up 7 seconds (healthy)    0.0.0.0:6004->5004/tcp, [::]:6004->5004/tcp
+marc-sprint2-users-1             sidrms-users:2.0             "python -m services.…"   users             20 minutes ago   Up 20 minutes (healthy)   0.0.0.0:6001->5001/tcp, [::]:6001->5001/tcp
+marc-sprint2-vulnerabilities-1   sidrms-vulnerabilities:2.0   "python -m services.…"   vulnerabilities   9 seconds ago    Up 7 seconds (healthy)    0.0.0.0:6007->5007/tcp, [::]:6007->5007/tcp
 
-Marc Bteich | started 2026-12-03T20:41:45.822769+02:00
+Marc Bteich | started 2026-12-03T21:00:08.741549+02:00
 Working directory: .
 Command: docker image ls --filter reference=sidrms-*
 Exit code: 0
 
-REPOSITORY               TAG       IMAGE ID       CREATED              SIZE
-sidrms-threat-feed       2.0       63d10a85c02f   About a minute ago   224MB
-sidrms-vulnerabilities   2.0       0f49743715c5   4 minutes ago        224MB
-sidrms-logs              2.0       bd8f26ea413e   4 minutes ago        224MB
-sidrms-threats           2.0       f53f80eca853   4 minutes ago        224MB
-sidrms-users             2.0       c3270336398c   4 minutes ago        224MB
-sidrms-assets            2.0       57e90fde417e   4 minutes ago        224MB
+REPOSITORY               TAG       IMAGE ID       CREATED          SIZE
+sidrms-vulnerabilities   2.0       b943d7e665c8   10 seconds ago   224MB
+sidrms-threats           2.0       df4c4a4e451e   13 seconds ago   224MB
+sidrms-assets            2.0       a0319d764b15   15 seconds ago   224MB
+sidrms-threat-feed       2.0       63d10a85c02f   20 minutes ago   224MB
+sidrms-logs              2.0       bd8f26ea413e   22 minutes ago   224MB
+sidrms-users             2.0       c3270336398c   22 minutes ago   224MB
 
-Marc Bteich | started 2026-12-03T20:41:45.965100+02:00
+Marc Bteich | started 2026-12-03T21:00:08.875196+02:00
 Working directory: .
 Command: docker network inspect marc-sprint2_sidrms-net --format "{{json .Containers}}"
 Exit code: 0
 
-{"50dbe7214c41f683976e65c559575b6191bb2dbe4818403e543db2a7b66f5e6f":{"Name":"marc-sprint2-threat-feed-1","EndpointID":"305a22492bddef0ca415640984431e85794afa371406e1bdc103e0fa05377836","MacAddress":"ee:33:54:5c:b3:3d","IPv4Address":"172.20.0.3/16","IPv6Address":""},"688ee88e409a137326ea9e09c7afea9a64ebb9da5967033a478e0275b0d18792":{"Name":"marc-sprint2-assets-1","EndpointID":"035ba24089e0ec6560d5d5bd96ccde77ff1a447f24c19c46da57b2debfdfbb46","MacAddress":"f6:dc:8d:50:68:20","IPv4Address":"172.20.0.2/16","IPv6Address":""},"7d654bf173d0077498b44aa338385fa18037749b10f1c4dca9714ba75a0a616e":{"Name":"marc-sprint2-users-1","EndpointID":"29d4210e6d2d0cb6074f3493814a7b4b7b67e77859939b1345997dc7f345f922","MacAddress":"42:5a:ec:ce:03:46","IPv4Address":"172.20.0.4/16","IPv6Address":""},"8380b8b24bdad89c253dfe2876edff5b6fd78fd269658f51b7c5966555d1f56b":{"Name":"marc-sprint2-vulnerabilities-1","EndpointID":"59d4be8562b39c32cbaade283b3055052046aebd7cc47d703488a2b33f406a83","MacAddress":"1a:22:a1:d7:e7:ef","IPv4Address":"172.20.0.6/16","IPv6Address":""},"9145d53f00e0312ec5f977515e52ca516809058d5b52cdc0038221a1042e0864":{"Name":"marc-sprint2-threats-1","EndpointID":"ab12cef3cd089f7107bee781293f279f5736f621055c97b79d46989cc1f4ad93","MacAddress":"7a:f6:89:9b:9c:23","IPv4Address":"172.20.0.5/16","IPv6Address":""},"ae9d16da609bebdea1f51f707b223bba2be73842aaebbb99e3ee0290d159b0a9":{"Name":"marc-sprint2-logs-1","EndpointID":"e3b12b45874793f89be05fbe9c51b1fc6c8e7d30c53bbfda4c150ef43bca3ec4","MacAddress":"82:0e:c9:6d:cc:a6","IPv4Address":"172.20.0.7/16","IPv6Address":""}}
+{"0223864eed5c260838d7032f75561777e244c729ec2f0b344cb1e08abc7e619d":{"Name":"marc-sprint2-vulnerabilities-1","EndpointID":"c072dd17950b77ee68379eb8b2627cd0bb564c09417b4aa51876aa58802eab88","MacAddress":"de:c2:29:ee:0e:61","IPv4Address":"172.20.0.2/16","IPv6Address":""},"45b4f71550c51873bff16788a1de892e5d67fbd16ca2832d2680fa3e37a4f64b":{"Name":"marc-sprint2-threats-1","EndpointID":"52654cab71bd3b83baec28f92dd40b4cca9feb56f1e7033212645949f150d476","MacAddress":"0a:d1:a2:6f:42:9f","IPv4Address":"172.20.0.6/16","IPv6Address":""},"50dbe7214c41f683976e65c559575b6191bb2dbe4818403e543db2a7b66f5e6f":{"Name":"marc-sprint2-threat-feed-1","EndpointID":"305a22492bddef0ca415640984431e85794afa371406e1bdc103e0fa05377836","MacAddress":"ee:33:54:5c:b3:3d","IPv4Address":"172.20.0.3/16","IPv6Address":""},"6ccaf902dc09372bd7cfc563700f80c0f42938ac81910556ad8651441d1d87f0":{"Name":"marc-sprint2-assets-1","EndpointID":"3c6fa9f278aa3351685a25bebac6595c6816e0112dfbcb73cd444e80d8b6fa23","MacAddress":"36:17:c3:17:b9:cb","IPv4Address":"172.20.0.5/16","IPv6Address":""},"7d654bf173d0077498b44aa338385fa18037749b10f1c4dca9714ba75a0a616e":{"Name":"marc-sprint2-users-1","EndpointID":"29d4210e6d2d0cb6074f3493814a7b4b7b67e77859939b1345997dc7f345f922","MacAddress":"42:5a:ec:ce:03:46","IPv4Address":"172.20.0.4/16","IPv6Address":""},"ae9d16da609bebdea1f51f707b223bba2be73842aaebbb99e3ee0290d159b0a9":{"Name":"marc-sprint2-logs-1","EndpointID":"e3b12b45874793f89be05fbe9c51b1fc6c8e7d30c53bbfda4c150ef43bca3ec4","MacAddress":"82:0e:c9:6d:cc:a6","IPv4Address":"172.20.0.7/16","IPv6Address":""}}
 
-Marc Bteich | started 2026-12-03T20:41:46.061685+02:00
+Marc Bteich | started 2026-12-03T21:00:08.954736+02:00
 Working directory: .
 Command: docker volume inspect marc-sprint2_sidrms-data
 Exit code: 0
@@ -58,106 +58,98 @@ Exit code: 0
     }
 ]
 
-Marc Bteich | started 2026-12-03T20:41:46.167025+02:00
+Marc Bteich | started 2026-12-03T21:00:09.011109+02:00
 Working directory: .
 Command: docker compose -p marc-sprint2 port assets 5002
 Exit code: 0
 
 0.0.0.0:6002
 
-Marc Bteich | started 2026-12-03T20:41:46.405100+02:00
+Marc Bteich | started 2026-12-03T21:00:09.210305+02:00
 Working directory: .
 Command: docker compose -p marc-sprint2 logs --no-color --tail 30 assets
 Exit code: 0
 
 assets-1  |  * assets service on http://0.0.0.0:5002 (waitress)
 
-Marc Bteich | started 2026-12-03T20:41:46.623296+02:00
+Marc Bteich | started 2026-12-03T21:00:09.442783+02:00
 Working directory: .
 Command: docker compose -p marc-sprint2 port threats 5004
 Exit code: 0
 
 0.0.0.0:6004
 
-Marc Bteich | started 2026-12-03T20:41:46.828947+02:00
+Marc Bteich | started 2026-12-03T21:00:09.696459+02:00
 Working directory: .
 Command: docker compose -p marc-sprint2 logs --no-color --tail 30 threats
 Exit code: 0
 
 threats-1  |  * threats service on http://0.0.0.0:5004 (waitress)
 
-Marc Bteich | started 2026-12-03T20:41:47.032624+02:00
+Marc Bteich | started 2026-12-03T21:00:09.982699+02:00
 Working directory: .
 Command: docker compose -p marc-sprint2 port vulnerabilities 5007
 Exit code: 0
 
 0.0.0.0:6007
 
-Marc Bteich | started 2026-12-03T20:41:47.227676+02:00
+Marc Bteich | started 2026-12-03T21:00:10.213327+02:00
 Working directory: .
 Command: docker compose -p marc-sprint2 logs --no-color --tail 30 vulnerabilities
 Exit code: 0
 
 vulnerabilities-1  |  * vulnerabilities service on http://0.0.0.0:5007 (waitress)
 
-Marc Bteich | started 2026-12-03T20:41:49.567055+02:00
+Marc Bteich | started 2026-12-03T21:00:12.289852+02:00
 Working directory: .
 Command: docker compose -p marc-sprint2 stop assets threats vulnerabilities
 Exit code: 0
 
- Container marc-sprint2-vulnerabilities-1  Stopping
- Container marc-sprint2-threats-1  Stopping
  Container marc-sprint2-assets-1  Stopping
- Container marc-sprint2-vulnerabilities-1  Stopped
+ Container marc-sprint2-threats-1  Stopping
+ Container marc-sprint2-vulnerabilities-1  Stopping
  Container marc-sprint2-threats-1  Stopped
+ Container marc-sprint2-vulnerabilities-1  Stopped
  Container marc-sprint2-assets-1  Stopped
 
-Marc Bteich | started 2026-12-03T20:41:50.626491+02:00
+Marc Bteich | started 2026-12-03T21:00:13.273322+02:00
 Working directory: .
 Command: docker compose -p marc-sprint2 ps -a
 Exit code: 0
 
-NAME                             IMAGE                        COMMAND                  SERVICE           CREATED         STATUS                                PORTS
-marc-sprint2-assets-1            sidrms-assets:2.0            "python -m services.…"   assets            2 minutes ago   Exited (143) Less than a second ago   
-marc-sprint2-db-init-1           sidrms-users:2.0             "python -c 'from com…"   db-init           2 minutes ago   Exited (0) About a minute ago         
-marc-sprint2-logs-1              sidrms-logs:2.0              "python -m services.…"   logs              2 minutes ago   Up About a minute (healthy)           0.0.0.0:6005->5005/tcp, [::]:6005->5005/tcp
-marc-sprint2-threat-feed-1       sidrms-threat-feed:2.0       "python feed_mock.py"    threat-feed       2 minutes ago   Up 2 minutes (healthy)                5010/tcp
-marc-sprint2-threats-1           sidrms-threats:2.0           "python -m services.…"   threats           2 minutes ago   Exited (143) Less than a second ago   
-marc-sprint2-users-1             sidrms-users:2.0             "python -m services.…"   users             2 minutes ago   Up About a minute (healthy)           0.0.0.0:6001->5001/tcp, [::]:6001->5001/tcp
-marc-sprint2-vulnerabilities-1   sidrms-vulnerabilities:2.0   "python -m services.…"   vulnerabilities   2 minutes ago   Exited (143) Less than a second ago   
+NAME                             IMAGE                        COMMAND                  SERVICE           CREATED          STATUS                                PORTS
+marc-sprint2-assets-1            sidrms-assets:2.0            "python -m services.…"   assets            14 seconds ago   Exited (143) Less than a second ago   
+marc-sprint2-db-init-1           sidrms-users:2.0             "python -c 'from com…"   db-init           20 minutes ago   Exited (0) 18 minutes ago             
+marc-sprint2-logs-1              sidrms-logs:2.0              "python -m services.…"   logs              20 minutes ago   Up 20 minutes (healthy)               0.0.0.0:6005->5005/tcp, [::]:6005->5005/tcp
+marc-sprint2-threat-feed-1       sidrms-threat-feed:2.0       "python feed_mock.py"    threat-feed       20 minutes ago   Up 20 minutes (healthy)               5010/tcp
+marc-sprint2-threats-1           sidrms-threats:2.0           "python -m services.…"   threats           14 seconds ago   Exited (143) Less than a second ago   
+marc-sprint2-users-1             sidrms-users:2.0             "python -m services.…"   users             20 minutes ago   Up 20 minutes (healthy)               0.0.0.0:6001->5001/tcp, [::]:6001->5001/tcp
+marc-sprint2-vulnerabilities-1   sidrms-vulnerabilities:2.0   "python -m services.…"   vulnerabilities   14 seconds ago   Exited (143) Less than a second ago   
 
-Marc Bteich | started 2026-12-03T20:41:50.930796+02:00
+Marc Bteich | started 2026-12-03T21:00:13.561449+02:00
 Working directory: .
 Command: docker compose -p marc-sprint2 start assets threats vulnerabilities
 Exit code: 0
 
- Container marc-sprint2-db-init-1  Starting
- Container marc-sprint2-db-init-1  Started
- Container marc-sprint2-db-init-1  Waiting
- Container marc-sprint2-db-init-1  Waiting
- Container marc-sprint2-db-init-1  Waiting
- Container marc-sprint2-db-init-1  Exited
- Container marc-sprint2-vulnerabilities-1  Starting
- Container marc-sprint2-db-init-1  Exited
- Container marc-sprint2-threats-1  Starting
- Container marc-sprint2-db-init-1  Exited
  Container marc-sprint2-assets-1  Starting
- Container marc-sprint2-vulnerabilities-1  Started
- Container marc-sprint2-threats-1  Started
+ Container marc-sprint2-vulnerabilities-1  Starting
+ Container marc-sprint2-threats-1  Starting
  Container marc-sprint2-assets-1  Started
+ Container marc-sprint2-threats-1  Started
+ Container marc-sprint2-vulnerabilities-1  Started
 
-Marc Bteich | started 2026-12-03T20:41:56.674521+02:00
+Marc Bteich | started 2026-12-03T21:00:16.689145+02:00
 Working directory: .
 Command: docker compose -p marc-sprint2 ps
 Exit code: 0
 
-NAME                             IMAGE                        COMMAND                  SERVICE           CREATED         STATUS                            PORTS
-marc-sprint2-assets-1            sidrms-assets:2.0            "python -m services.…"   assets            2 minutes ago   Up 2 seconds (health: starting)   0.0.0.0:6002->5002/tcp, [::]:6002->5002/tcp
-marc-sprint2-logs-1              sidrms-logs:2.0              "python -m services.…"   logs              2 minutes ago   Up 2 minutes (healthy)            0.0.0.0:6005->5005/tcp, [::]:6005->5005/tcp
-marc-sprint2-threat-feed-1       sidrms-threat-feed:2.0       "python feed_mock.py"    threat-feed       2 minutes ago   Up 2 minutes (healthy)            5010/tcp
-marc-sprint2-threats-1           sidrms-threats:2.0           "python -m services.…"   threats           2 minutes ago   Up 2 seconds (health: starting)   0.0.0.0:6004->5004/tcp, [::]:6004->5004/tcp
-marc-sprint2-users-1             sidrms-users:2.0             "python -m services.…"   users             2 minutes ago   Up 2 minutes (healthy)            0.0.0.0:6001->5001/tcp, [::]:6001->5001/tcp
-marc-sprint2-vulnerabilities-1   sidrms-vulnerabilities:2.0   "python -m services.…"   vulnerabilities   2 minutes ago   Up 2 seconds (health: starting)   0.0.0.0:6007->5007/tcp, [::]:6007->5007/tcp
+NAME                             IMAGE                        COMMAND                  SERVICE           CREATED          STATUS                            PORTS
+marc-sprint2-assets-1            sidrms-assets:2.0            "python -m services.…"   assets            18 seconds ago   Up 3 seconds (health: starting)   0.0.0.0:6002->5002/tcp, [::]:6002->5002/tcp
+marc-sprint2-logs-1              sidrms-logs:2.0              "python -m services.…"   logs              20 minutes ago   Up 20 minutes (healthy)           0.0.0.0:6005->5005/tcp, [::]:6005->5005/tcp
+marc-sprint2-threat-feed-1       sidrms-threat-feed:2.0       "python feed_mock.py"    threat-feed       20 minutes ago   Up 20 minutes (healthy)           5010/tcp
+marc-sprint2-threats-1           sidrms-threats:2.0           "python -m services.…"   threats           18 seconds ago   Up 3 seconds (health: starting)   0.0.0.0:6004->5004/tcp, [::]:6004->5004/tcp
+marc-sprint2-users-1             sidrms-users:2.0             "python -m services.…"   users             20 minutes ago   Up 20 minutes (healthy)           0.0.0.0:6001->5001/tcp, [::]:6001->5001/tcp
+marc-sprint2-vulnerabilities-1   sidrms-vulnerabilities:2.0   "python -m services.…"   vulnerabilities   18 seconds ago   Up 3 seconds (health: starting)   0.0.0.0:6007->5007/tcp, [::]:6007->5007/tcp
 
 [
   {
@@ -168,7 +160,7 @@ marc-sprint2-vulnerabilities-1   sidrms-vulnerabilities:2.0   "python -m service
     "response": {
       "status": "up",
       "service": "assets",
-      "uptime_seconds": 113.4
+      "uptime_seconds": 8.7
     }
   },
   {
@@ -182,11 +174,11 @@ marc-sprint2-vulnerabilities-1   sidrms-vulnerabilities:2.0   "python -m service
       "checks": {
         "database": {
           "status": "up",
-          "latency_ms": 7.7
+          "latency_ms": 1.6
         },
         "users": {
           "status": "up",
-          "latency_ms": 29.6
+          "latency_ms": 6.4
         }
       }
     }
@@ -199,7 +191,7 @@ marc-sprint2-vulnerabilities-1   sidrms-vulnerabilities:2.0   "python -m service
     "response": {
       "status": "up",
       "service": "threats",
-      "uptime_seconds": 113.3
+      "uptime_seconds": 7.9
     }
   },
   {
@@ -213,11 +205,11 @@ marc-sprint2-vulnerabilities-1   sidrms-vulnerabilities:2.0   "python -m service
       "checks": {
         "database": {
           "status": "up",
-          "latency_ms": 3.8
+          "latency_ms": 1.3
         },
         "users": {
           "status": "up",
-          "latency_ms": 9.3
+          "latency_ms": 6.1
         }
       }
     }
@@ -230,7 +222,7 @@ marc-sprint2-vulnerabilities-1   sidrms-vulnerabilities:2.0   "python -m service
     "response": {
       "status": "up",
       "service": "vulnerabilities",
-      "uptime_seconds": 113.4
+      "uptime_seconds": 8.6
     }
   },
   {
@@ -244,15 +236,15 @@ marc-sprint2-vulnerabilities-1   sidrms-vulnerabilities:2.0   "python -m service
       "checks": {
         "database": {
           "status": "up",
-          "latency_ms": 4.1
+          "latency_ms": 1.5
         },
         "assets": {
           "status": "up",
-          "latency_ms": 8.7
+          "latency_ms": 8.1
         },
         "users": {
           "status": "up",
-          "latency_ms": 2.4
+          "latency_ms": 3.0
         }
       }
     }

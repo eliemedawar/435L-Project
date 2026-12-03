@@ -1,0 +1,5 @@
+# Report-generation tools only. Backend/dev requirements remain in the established root files.
+python-docx==1.2.0
+Pillow
+playwright==1.64.0
+tzdata==2026.6
