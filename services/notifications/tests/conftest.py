@@ -38,6 +38,9 @@ def app(tmp_path, recorder):
     app = make_test_app("notifications", notifications_bp, deliveries_bp, tmp_path=tmp_path)
     with app.app_context():
         yield app
+        from common.db import db
+        db.session.remove()
+        db.engine.dispose()        # close the temporary database's connections (no ResourceWarning)
 
 
 # Developed by: Zoulfikar Shokor
