@@ -13,6 +13,7 @@ class Threat(db.Model):
     source = db.Column(db.String(150), nullable=False)
     date_added = db.Column(db.DateTime, nullable=False, default=utcnow)
     __table_args__ = (
+        db.Index('ix_threats_severity_type', 'severity', 'threat_type'),
         db.UniqueConstraint('threat_type', 'threat_value', name='uq_threat_type_value'),
         db.CheckConstraint(f'threat_type IN {THREAT_TYPES}', name='ck_threats_type'),
         db.CheckConstraint(f'severity IN {SEVERITIES}', name='ck_threats_severity'),

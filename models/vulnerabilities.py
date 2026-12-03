@@ -17,6 +17,8 @@ class Vulnerability(db.Model):
     created_at = db.Column(db.DateTime, nullable=False, default=utcnow)
     resolution_date = db.Column(db.DateTime)
     __table_args__ = (
+        db.Index('ix_vulnerabilities_cve_id', 'cve_id'),
+        db.Index('ix_vulnerabilities_severity_status', 'severity', 'status'),
         db.CheckConstraint('cvss_score BETWEEN 0 AND 10', name='ck_vulnerabilities_cvss'),
         db.CheckConstraint(f'severity IN {SEVERITIES}', name='ck_vulnerabilities_severity'),
         db.CheckConstraint(f'status IN {VULNERABILITY_FLOW}', name='ck_vulnerabilities_status'),

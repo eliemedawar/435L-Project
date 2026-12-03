@@ -20,6 +20,8 @@ class Asset(db.Model):
     status = db.Column(db.String(25), nullable=False, default="Active")
 
     __table_args__ = (
+        db.Index('ix_assets_ip_address', 'ip_address'),
+        db.Index('ix_assets_type_criticality', 'asset_type', 'criticality'),
         db.CheckConstraint("length(trim(asset_name)) > 0", name="ck_assets_name"),
         db.CheckConstraint(f"asset_type IN {ASSET_TYPES}", name="ck_assets_type"),
         db.CheckConstraint(f"criticality IN {SEVERITIES}", name="ck_assets_criticality"),
