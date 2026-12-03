@@ -1,6 +1,6 @@
 # Docker Compose for the nine services. Owner of this file: Elie Medawar.
 # Each service's Dockerfile belongs to its owner (see SPRINT2_PLAN): Users/Incidents/Logs (Elie),
-# Assets/Threats/Vulnerabilities (Marc), Notifications/Playbooks/Reports (Zoulfikar).
+# Assets/Threats/Vulnerabilities (Marc), Notifications/Playbooks/Reports and the mailpit provider (Zoulfikar).
 #
 #   docker compose up -d --build                  everything
 #   docker compose up -d --build users logs incidents
@@ -83,6 +83,11 @@ services:
     image: sidrms-reports:2.0
     build: {context: ., dockerfile: services/reports/Dockerfile}
     ports: ["6006:5006"]
+    environment:
+      <<: *service-env
+      CB_FAILURE_THRESHOLD: ${CB_FAILURE_THRESHOLD:-3}     # Zoulfikar's circuit breaker (consecutive failures)
+      CB_RECOVERY_TIMEOUT: ${CB_RECOVERY_TIMEOUT:-20}      # seconds open before a half-open trial call
+      CB_FALLBACK_MAX_AGE: ${CB_FALLBACK_MAX_AGE:-300}     # oldest last-good answer served while a source is down
 
   vulnerabilities:
     <<: *service
@@ -95,6 +100,30 @@ services:
     image: sidrms-notifications:2.0
     build: {context: ., dockerfile: services/notifications/Dockerfile}
     ports: ["6008:5008"]
+    environment:
+      <<: *service-env
+      # Zoulfikar's third-party notification provider. SMTP_USERNAME / SMTP_PASSWORD come from .env (env_file).
+      SMTP_HOST: mailpit
+      SMTP_PORT: "1025"
+      EMAIL_ALERT_MIN_SEVERITY: ${EMAIL_ALERT_MIN_SEVERITY:-Critical}
+
+  # Mock SMTP provider for Critical e-mail alerts (Zoulfikar Shokor). Mailpit, a maintained MailHog
+  # alternative with arm64 + amd64 images. Web inbox and REST API: http://localhost:8025. SMTP (1025) is only
+  # reachable inside sidrms-net. It accepts only the credentials in .env (SMTP_USERNAME / SMTP_PASSWORD).
+  mailpit:
+    image: axllent/mailpit:latest
+    networks: [sidrms-net]
+    ports: ["8025:8025"]
+    environment:
+      MP_SMTP_AUTH: "${SMTP_USERNAME:-}:${SMTP_PASSWORD:-}"
+      MP_SMTP_AUTH_ALLOW_INSECURE: "true"   # PLAIN auth without TLS: acceptable only on this private network
+      MP_MAX_MESSAGES: "500"
+    healthcheck:
+      test: ["CMD", "/mailpit", "readyz"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    restart: unless-stopped
 
   playbooks:
     <<: *service
