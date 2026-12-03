@@ -143,6 +143,7 @@ def main():
             f'after range {float(after["workload_min_s"])*1000:.1f}–{float(after["workload_max_s"])*1000:.1f} ms. '
             f'Peak process memory: {before["peak_memory_mib"]} MiB before and {after["peak_memory_mib"]} MiB after. '
             'CPU and SQL overhead dominate this small aggregate workload; line output locates the query execution, while memory output shows the small bounded aggregation. '
+            'The final memory traces show 0.000 MiB line increments after the initial RSS reading; no within-method memory hotspot or memory reduction is established by that resolution. '
             'These local timings are not production throughput guarantees; host scheduling and warm filesystem caches affect them.')
         image(f'{svc}_profile_summary')
         add('The command capture shows make profile executing from the service folder and writing all three profiler reports.')

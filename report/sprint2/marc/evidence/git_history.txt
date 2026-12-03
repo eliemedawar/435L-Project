@@ -1,9 +1,11 @@
-Marc Bteich | started 2026-12-03T20:54:57.010181+02:00
+Marc Bteich | started 2026-12-03T21:19:58.079893+02:00
 Working directory: .
 Command: git log --graph --decorate --oneline sprint1-final..HEAD
 Exit code: 0
 
-* 3df4912 (HEAD -> sprint2, origin/s2/marc-engineering) Verify container lifecycle, Postman failures and regressions; index recent threats from profiling evidence
+* 8ba8ad5 (HEAD -> sprint2, origin/s2/marc-engineering) Align Marc deliverables with team plan layout and report image conventions
+* 4af14f4 Embed genuine Sprint II report evidence, updated Word contents and CREATES handoff
+* 3df4912 Verify container lifecycle, Postman failures and regressions; index recent threats from profiling evidence
 * 3df13bf Add non-destructive search indexes with measured query plans and wire mock feed into Compose
 * 482f633 Add Vulnerabilities build automation, lifecycle tests and measured statistics optimization
 * a0e297b Add Threats engineering suite and validated mock feed enrichment with failure handling

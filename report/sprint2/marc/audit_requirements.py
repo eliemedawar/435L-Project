@@ -27,9 +27,9 @@ def main():
         result['sources'][name]=hashlib.sha256(source.read_bytes()).hexdigest()
     tracked=subprocess.check_output(['git','ls-files'],cwd=ROOT,text=True).splitlines()
     assert not any('SPRINT2_PLAN' in p or 'PROMPT_' in p or p.endswith('Sprint II.pdf') or p=='SPRINT 2.txt' for p in tracked)
-    ignored=subprocess.run(['git','check-ignore','--no-index','--stdin'],cwd=ROOT,text=True,
-                           input='SPRINT2_PLAN.md\nPROMPT_S2_MARC.md\nSPRINT 2.txt\nFinal_Project_2026-2027-Sprint II.pdf\n',
-                           capture_output=True,check=True).stdout.splitlines()
+    ignored=subprocess.run(['git','check-ignore','--no-index','-z','--stdin'],cwd=ROOT,text=True,
+                           input='SPRINT2_PLAN.md\0PROMPT_S2_MARC.md\0SPRINT 2.txt\0Final_Project_2026-2027-Sprint II.pdf\0',
+                           capture_output=True,check=True).stdout.rstrip('\0').split('\0')
     assert len(ignored)==4
     for svc in SERVICES:
         folder=ROOT/'services'/svc

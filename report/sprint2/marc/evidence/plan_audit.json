@@ -1,0 +1,38 @@
+{
+  "sources": {
+    "SPRINT2_PLAN.md": "21609b4f04d4b48d851e184015f9bc44e5cc8d65eb7ef0622f6175a758ea1c61",
+    "PROMPT_S2_MARC.md": "57014e4ce1f955b211f8dc2aea8ec988240512035f7b68892c4443a93183131a",
+    "SPRINT 2.txt": "2f41809c53be22406cbd084b3c8e9954e79c9a49e2d67d8ce8d467b25e803302",
+    "Final_Project_2026-2027-Sprint II.pdf": "42d0a0518abe6cea38850a6b27c6cf7c1ed4f27487f290865d2655ea6718fe1e"
+  },
+  "services": {
+    "assets": {
+      "layout": true,
+      "nine_make_targets_executed": true,
+      "before_after_profiles": true
+    },
+    "threats": {
+      "layout": true,
+      "nine_make_targets_executed": true,
+      "before_after_profiles": true
+    },
+    "vulnerabilities": {
+      "layout": true,
+      "nine_make_targets_executed": true,
+      "before_after_profiles": true
+    }
+  },
+  "instruction_files_tracked": false,
+  "figures": 111,
+  "embedded_image_parts": 117,
+  "generated_toc_entries": 30,
+  "required_figures_verified": 105,
+  "owned_pytest_passed": 148,
+  "all_six_statuses_per_service": true,
+  "team_builder_image_tags": true,
+  "outstanding": [
+    "CREATES attendance unverified",
+    "Elie to assemble contributor chapters and perform the single Moodle submission",
+    "Remote shared sprint2 branch does not exist; coordinate this with the team without silently publishing a shared branch"
+  ]
+}

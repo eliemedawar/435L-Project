@@ -1,5 +1,11 @@
 [
   {
+    "name": "assets_package_metadata",
+    "caption": "Marc Bteich – Assets – Requirement 1 – Generated package metadata",
+    "source": "report\\sprint2\\marc\\evidence\\assets_package_metadata.txt",
+    "sha256": "453b42957ae5d7d7893bbd4f7ba83705ef26b4fbed27b9b9e882c8dde0b2ddfa"
+  },
+  {
     "name": "assets_install",
     "caption": "Marc Bteich – Assets – Requirement 1 – make install",
     "source": "report\\sprint2\\marc\\evidence\\assets_make_install.txt",
@@ -101,6 +107,12 @@
     "source": "services\\assets\\target\\htmlcov\\index.html"
   },
   {
+    "name": "threats_package_metadata",
+    "caption": "Marc Bteich – Threats – Requirement 1 – Generated package metadata",
+    "source": "report\\sprint2\\marc\\evidence\\threats_package_metadata.txt",
+    "sha256": "925f8963c082466fdfa59c613f6da4b7918fea9ebededf61fbbdf8a5bada3ad5"
+  },
+  {
     "name": "threats_install",
     "caption": "Marc Bteich – Threats – Requirement 1 – make install",
     "source": "report\\sprint2\\marc\\evidence\\threats_make_install.txt",
@@ -200,6 +212,12 @@
     "name": "threats_coverage_html",
     "caption": "Marc Bteich – Threats – Requirement 4 – Generated coverage HTML",
     "source": "services\\threats\\target\\htmlcov\\index.html"
+  },
+  {
+    "name": "vulnerabilities_package_metadata",
+    "caption": "Marc Bteich – Vulnerabilities – Requirement 1 – Generated package metadata",
+    "source": "report\\sprint2\\marc\\evidence\\vulnerabilities_package_metadata.txt",
+    "sha256": "22c3d74261ec027d5e586d9d8dbcddc7fb50d50d0d5abfb2917661b0e95ff1b3"
   },
   {
     "name": "vulnerabilities_install",
@@ -492,7 +510,7 @@
     "name": "git_history",
     "caption": "Marc Bteich – All three services – Git history – git history",
     "source": "report\\sprint2\\marc\\evidence\\git_history.txt",
-    "sha256": "9303a25c3f0a22663a0ae25105aa77a4aed2fb41a3997413d86f7bfe054f30d7"
+    "sha256": "1fc5ff7f4a01dfe3a72a3bf53307b242eb5b11d515a92355fa8a7f8fe2c46e74"
   },
   {
     "name": "git_sprint1",
@@ -517,6 +535,18 @@
     "caption": "Marc Bteich – All three services – Requirement 6 – docker index migration repeat",
     "source": "report\\sprint2\\marc\\evidence\\docker_index_migration_repeat.txt",
     "sha256": "80d3c9dafd24002669cb7338375dd0340cf1e0adb9ea2be0027cb99c01bdfc0f"
+  },
+  {
+    "name": "plan_audit_pytest",
+    "caption": "Marc Bteich – All three services – Requirement 2 – plan audit pytest",
+    "source": "report\\sprint2\\marc\\evidence\\plan_audit_pytest.txt",
+    "sha256": "f094ee374ce1dbbb2847fde385428857b0233afe1ab81e1c9c855a0c025a3044"
+  },
+  {
+    "name": "plan_audit_workloads",
+    "caption": "Marc Bteich – All three services – Requirement 4 – plan audit workloads",
+    "source": "report\\sprint2\\marc\\evidence\\plan_audit_workloads.txt",
+    "sha256": "b23d4a8e4c3360ab4b555c4761c349fb66dc87fc94bfea82e75a7fb3f018ccd5"
   },
   {
     "name": "assets_docker_logs",

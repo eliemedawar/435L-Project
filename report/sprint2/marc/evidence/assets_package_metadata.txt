@@ -1,0 +1,19 @@
+Actual saved PyBuilder archive: sidrms_assets-2.0.0.tar.gz
+Member: sidrms_assets-2.0.0/PKG-INFO
+
+Metadata-Version: 2.4
+Name: sidrms-assets
+Version: 2.0.0
+Summary: Assets service
+Author: Marc Bteich
+License: Educational use
+Requires-Dist: Flask>=3.1.1
+Requires-Dist: Flask-SQLAlchemy>=3.1.1
+Requires-Dist: PyJWT>=2.10.1
+Requires-Dist: SQLAlchemy>=2.0.41
+Requires-Dist: bcrypt>=4.3.0
+Requires-Dist: pyotp>=2.12.4
+Requires-Dist: python-dotenv>=1.1.1
+Requires-Dist: requests>=2.32.4
+Requires-Dist: waitress>=3.0.2
+Part of the Security Incident Detection and Response Management System backend (EECE 430L).
