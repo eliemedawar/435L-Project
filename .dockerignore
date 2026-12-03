@@ -1,0 +1,21 @@
+# Keep images small and free of secrets, data and evidence. Owner: Elie Medawar.
+.git
+.venv
+.local
+.env
+*.pdf
+docs/
+report/
+submission/
+postman/
+database/*.db
+**/__pycache__
+**/*.pyc
+services/*/tests/
+services/*/profiling/
+services/*/target/
+services/*/build_src/
+services/*/.pybuilder/
+services/*/build.py
+services/*/Makefile
+*.md

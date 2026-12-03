@@ -1,0 +1,106 @@
+# Docker Compose for the nine services. Owner of this file: Elie Medawar.
+# Each service's Dockerfile belongs to its owner (see SPRINT2_PLAN): Users/Incidents/Logs (Elie),
+# Assets/Threats/Vulnerabilities (Marc), Notifications/Playbooks/Reports (Zoulfikar).
+#
+#   docker compose up -d --build                  everything
+#   docker compose up -d --build users logs incidents
+#   docker compose ps / logs <svc> / stop <svc> / start <svc> / down
+#
+# Secrets (JWT_SECRET, SERVICE_KEY) come from .env and are never written into an image.
+# Host ports 6001-6009 map to container ports 5001-5009. All services share the sidrms-data
+# volume (the SQLite database lives at /data/sidrms.db and survives container removal).
+
+x-service: &service
+  env_file: .env
+  networks: [sidrms-net]
+  volumes: [sidrms-data:/data]
+  restart: unless-stopped
+  depends_on:
+    db-init:
+      condition: service_completed_successfully
+  environment: &service-env
+    HOST: 0.0.0.0
+    DATABASE_URL: sqlite:////data/sidrms.db
+    FAULT_INJECTION: ${FAULT_INJECTION:-0}
+    USERS_URL: http://users:5001
+    ASSETS_URL: http://assets:5002
+    INCIDENTS_URL: http://incidents:5003
+    THREATS_URL: http://threats:5004
+    LOGS_URL: http://logs:5005
+    REPORTS_URL: http://reports:5006
+    VULNERABILITIES_URL: http://vulnerabilities:5007
+    NOTIFICATIONS_URL: http://notifications:5008
+    PLAYBOOKS_URL: http://playbooks:5009
+
+services:
+  # Creates all tables once before the services start, so they don't race to create them.
+  db-init:
+    image: sidrms-users:2.0
+    build: {context: ., dockerfile: services/users/Dockerfile}
+    env_file: .env
+    environment: {DATABASE_URL: "sqlite:////data/sidrms.db"}
+    volumes: [sidrms-data:/data]
+    networks: [sidrms-net]
+    command: ["python", "-c", "from common.app_factory import init_database; init_database(); print('tables ready')"]
+    restart: "no"
+
+  users:
+    <<: *service
+    image: sidrms-users:2.0
+    build: {context: ., dockerfile: services/users/Dockerfile}
+    ports: ["6001:5001"]
+
+  assets:
+    <<: *service
+    image: sidrms-assets:2.0
+    build: {context: ., dockerfile: services/assets/Dockerfile}
+    ports: ["6002:5002"]
+
+  incidents:
+    <<: *service
+    image: sidrms-incidents:2.0
+    build: {context: ., dockerfile: services/incidents/Dockerfile}
+    ports: ["6003:5003"]
+
+  threats:
+    <<: *service
+    image: sidrms-threats:2.0
+    build: {context: ., dockerfile: services/threats/Dockerfile}
+    ports: ["6004:5004"]
+
+  logs:
+    <<: *service
+    image: sidrms-logs:2.0
+    build: {context: ., dockerfile: services/logs/Dockerfile}
+    ports: ["6005:5005"]
+
+  reports:
+    <<: *service
+    image: sidrms-reports:2.0
+    build: {context: ., dockerfile: services/reports/Dockerfile}
+    ports: ["6006:5006"]
+
+  vulnerabilities:
+    <<: *service
+    image: sidrms-vulnerabilities:2.0
+    build: {context: ., dockerfile: services/vulnerabilities/Dockerfile}
+    ports: ["6007:5007"]
+
+  notifications:
+    <<: *service
+    image: sidrms-notifications:2.0
+    build: {context: ., dockerfile: services/notifications/Dockerfile}
+    ports: ["6008:5008"]
+
+  playbooks:
+    <<: *service
+    image: sidrms-playbooks:2.0
+    build: {context: ., dockerfile: services/playbooks/Dockerfile}
+    ports: ["6009:5009"]
+
+networks:
+  sidrms-net:
+    driver: bridge
+
+volumes:
+  sidrms-data:
