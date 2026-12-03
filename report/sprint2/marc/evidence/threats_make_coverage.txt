@@ -1,0 +1,23 @@
+Marc Bteich | 2026-12-03T20:34:11.132334+02:00
+Working directory: services\threats
+Command: C:/msys64/usr/bin/make.exe coverage
+Exit code: 0
+
+cd ../.. && "/c/Users/User/Desktop/EECE 435L Project/435L-Project/.venv/Scripts/python.exe" -m pytest services/threats/tests -q --cov=services/threats --cov-config=services/threats/coverage.ini \
+	--cov-report=term-missing --cov-report=html:services/threats/target/htmlcov
+.........................................................                [100%]
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.13.3-final-0 _______________
+
+Name                            Stmts   Miss  Cover   Missing
+-------------------------------------------------------------
+services\threats\__init__.py        0      0   100%
+services\threats\app.py             5      5     0%   2-7
+services\threats\feed.py           54      0   100%
+services\threats\feed_mock.py      21     21     0%   2-39
+services\threats\routes.py         42      2    95%   38, 68
+services\threats\service.py       116      0   100%
+-------------------------------------------------------------
+TOTAL                             238     28    88%
+Coverage HTML written to dir services/threats/target/htmlcov
+57 passed in 7.43s

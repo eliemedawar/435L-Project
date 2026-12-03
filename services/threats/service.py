@@ -117,11 +117,18 @@ class ThreatService:
                 query = query.filter(column.icontains(value, autoescape=True))
         return query.order_by(Threat.id).all()
 
+    # Developed by: Marc Bteich
     @staticmethod
     def stats():
-        def grouped(column, keys):
-            counts = dict(db.session.query(column, func.count(Threat.id)).group_by(column).all())
-            return {key: counts.get(key, 0) for key in keys}
-        return dict(total_threats=Threat.query.count(), by_severity=grouped(Threat.severity, SEVERITIES),
-                    by_type=grouped(Threat.threat_type, THREAT_TYPES),
+        rows = db.session.query(Threat.threat_type, Threat.severity, func.count(Threat.id)).group_by(
+            Threat.threat_type, Threat.severity).all()
+        by_type = {key: 0 for key in THREAT_TYPES}
+        by_severity = {key: 0 for key in SEVERITIES}
+        total = 0
+        for kind, severity, count in rows:
+            by_type[kind] += count
+            by_severity[severity] += count
+            total += count
+        return dict(total_threats=total, by_severity=by_severity,
+                    by_type=by_type,
                     recently_added=[t.to_dict() for t in Threat.query.order_by(Threat.date_added.desc(), Threat.id.desc()).limit(5)])

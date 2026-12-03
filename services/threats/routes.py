@@ -54,6 +54,14 @@ def delete(record_id):
 
 
 # Developed by: Marc Bteich
+@threats_bp.route('/threats/<int:record_id>/enrich', methods=['POST'])
+@require_auth(roles=['admin', 'analyst'])
+def enrich(record_id):
+    from services.threats.feed import enrich as fetch_enrichment
+    return success(fetch_enrichment(ThreatService.get(record_id)), 'Validated external advisory')
+
+
+# Developed by: Marc Bteich
 @threats_bp.route('/internal/stats', methods=['GET'])
 @require_service
 def stats():

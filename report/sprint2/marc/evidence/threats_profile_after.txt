@@ -1,0 +1,7 @@
+Marc Bteich | 2026-12-03T20:32:35.818940+02:00
+Working directory: .
+Command: "C:\Users\User\Desktop\EECE 435L Project\435L-Project\.venv\Scripts\python.exe" services/threats/profiling/run_profiles.py after
+Exit code: 0
+
+threats [after] workload median 203.0 ms (min 189.7, max 308.2), peak memory 80.2 MiB
+reports written to C:\Users\User\Desktop\EECE 435L Project\435L-Project\services\threats\profiling\results
