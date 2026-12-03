@@ -63,7 +63,10 @@ def register_error_handlers(app):
     @app.errorhandler(APIError)
     def handle_api_error(err):
         db.session.rollback()
-        return error_response(err.message, err.status_code)
+        response, status = error_response(err.message, err.status_code)
+        if getattr(err, "retry_after", None):                 # 429 from common.ratelimit
+            response.headers["Retry-After"] = str(err.retry_after)
+        return response, status
 
     @app.errorhandler(HTTPException)
     def handle_http_error(err):

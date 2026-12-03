@@ -46,6 +46,9 @@ class Config:
     HOST = os.getenv("HOST", "127.0.0.1")                      # 0.0.0.0 inside containers
     FAULT_INJECTION = os.getenv("FAULT_INJECTION", "0") == "1"  # Sprint II 500 demo only, off by default
     HTTP_TIMEOUT = float(os.getenv("HTTP_TIMEOUT", "2"))
+    # Sprint II MFA: deleting users and changing roles/status need an admin signed in with a TOTP code.
+    MFA_ENFORCE_ADMIN = os.getenv("MFA_ENFORCE_ADMIN", "1") == "1"
+    MFA_ISSUER = os.getenv("MFA_ISSUER", "SIDRMS")
 
 
 def service_url(service_name):

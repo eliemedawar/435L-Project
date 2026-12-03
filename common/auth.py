@@ -20,8 +20,9 @@ from common.errors import AuthError, ForbiddenError
 SERVICE_ROLE = "service"   # role given to trusted service-to-service calls
 
 
-def create_token(user_id, username, role):
+def create_token(user_id, username, role, mfa=False):
     payload = {
+        "mfa": bool(mfa),                       # Sprint II: True when the login included a valid TOTP code
         "user_id": user_id,
         "username": username,
         "role": role,
@@ -37,7 +38,8 @@ def decode_token(token):
         raise AuthError("Authentication token has expired, please log in again")
     except jwt.InvalidTokenError:
         raise AuthError("Invalid authentication token")
-    return {"user_id": payload["user_id"], "username": payload["username"], "role": payload["role"]}
+    return {"user_id": payload["user_id"], "username": payload["username"], "role": payload["role"],
+            "mfa": bool(payload.get("mfa", False))}
 
 
 def _bearer_token():

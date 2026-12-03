@@ -8,10 +8,19 @@ ADMIN_PASSWORD = "Adm1n!Passw0rd"
 USER_PASSWORD = "Us3r!Passw0rd"
 
 
+@pytest.fixture(autouse=True)
+def fresh_rate_limits():
+    """Rate-limit counters live in memory: start every test from zero."""
+    from common import ratelimit
+    ratelimit.reset()
+    yield
+    ratelimit.reset()
+
+
 @pytest.fixture
 def recorder(monkeypatch):
     """Audit logs are recorded in memory instead of being sent to the Logs service."""
-    return stub_clients(monkeypatch, "services.users.service")
+    return stub_clients(monkeypatch, "services.users.service", "services.users.routes")
 
 
 @pytest.fixture
