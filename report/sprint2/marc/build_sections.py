@@ -24,16 +24,18 @@ def main():
     # Developed by: Marc Bteich
     def image(name):
         assert (HERE/'img'/f'{name}.png').exists(),name
-        add(f'![{manifest[name]}](img/{name}.png)')
+        add(f'[[img:{name}]]')
     add('## 3. Sprint II Overview')
     add('Marc Bteich owns the Sprint II engineering additions to Assets (5002), Threats (5004) and Vulnerabilities (5007). '
         'The three professional enhancements are a validated external mock threat feed, a bounded Assets TTL cache, and non-destructive database indexing across these services. '
         'This report documents execution on 3 December 2026; fixture indicators and findings are synthetic laboratory data.')
     add('The official PDF and instructor clarification take priority. No duplicate Sprint II project or service copies were created. '
-        'The team plan file was absent locally and from remote branches, so the implementation follows the existing common/testing.py, common/profiling.py, service build files and Compose conventions. '
+        'SPRINT2_PLAN.md was not noticed during implementation after the initial missing-file checks. It was read in full during the subsequent audit. '
+        'The audit aligned the profiling layout, chapter headings and image tags with the plan; implementation reuses common/testing.py, common/profiling.py, service build files and Compose conventions. '
         'Elie’s common infrastructure and teammates’ service files were left unchanged. Root Compose edits are confined to Marc’s entries and the added mock feed.')
     add('Publication follows the verified PR-to-main workflow on the separate s2/marc-engineering branch; the working branch remains sprint2. '
-        'The verified sprint1-final tag was published without overwriting an existing tag. Neither main nor any teammate/shared branch was pushed or merged.')
+        'The verified sprint1-final tag was published without overwriting an existing tag. The remote has s2/marc-engineering but no branch named sprint2. '
+        'Neither main nor any teammate/shared branch was pushed or merged. The plan uses PRs into main; the instructor-required sprint2 branch exists locally from the preserved baseline.')
     add('Git fetch completed after allowing the slow object download to finish. The last Sprint I commit is '
         'e639228053fa6588ca9091fca1b3defeaa5c1a18: it includes Marc’s merged b/integration work and is the direct parent of the first Sprint II commit f7eaf056. '
         'The annotated sprint1-final tag preserves it. The local sprint2 branch was created at that tag and fast-forwarded to verified origin/main, preserving Elie’s existing Sprint II commits before Marc’s changes.')
@@ -63,8 +65,10 @@ def main():
             'Build success means the actual pytest task and PyBuilder packaging completed with exit code 0. '
             'Generated artifacts were inspected and their archive contents and hashes recorded; configurations remain in the existing service directory.')
         for suffix in ('install','clean','build','package'):image(f'{svc}_{suffix}')
+        add('The following is actual generated package metadata read from the saved source archive, including its name, version, author and dependencies.')
+        image(f'{svc}_package_metadata')
     image('artifact_inventory')
-    add('## 5. Pytest: Strategy, Test Cases and Execution')
+    add('## 5. Pytest')
     add('Fixtures use Elie’s make_test_app, stub_clients and token_for helpers. Each test gets a separate temporary SQLite database; actual ORM constraints and Flask routes execute, '
         'while outbound audit/notification/dependency calls are recorded or supplied explicitly. No test uses database/sidrms.db. '
         'pytest.raises checks validation, missing-record, duplicate and outage exceptions. HTTP assertions verify the shared JSON error handler and role restrictions.')
@@ -87,7 +91,10 @@ def main():
         'Marc’s test file now names its columns and registers cleanup before setup can fail, supporting Elie’s new MFA columns. The failed initial log is retained.')
     image('pytest_team_regression')
     image('sprint1_regression')
-    add('## 6. Docker: Images, Containers, Networking and Compose')
+    add('After reading SPRINT2_PLAN.md in full, the audit reran the three owned suites: 148 passed, 0 failed, 0 skipped. '
+        'The report-format and workload-file corrections did not require repeating unrelated Docker demonstrations or inventing new profiling baselines.')
+    image('plan_audit_pytest')
+    add('## 6. Docker')
     add('Each owned Dockerfile uses python:3.13-slim, root build context, HOST=0.0.0.0, an unprivileged UID 10001 and a health probe. '
         'Runtime secrets come from .env and are excluded from build context. The shared named volume stores SQLite under /data/sidrms.db; the network uses Compose DNS. '
         'The isolated marc-sprint2 project uses marc-sprint2_sidrms-net and marc-sprint2_sidrms-data. '
@@ -105,12 +112,17 @@ def main():
     add('All three owned containers were stopped, their stopped state inspected, and started again. The same asset ID and contents were read after restart from the persistent volume. '
         'docker_http.json contains the observed healthy readiness responses, container-to-container feed request and asset reads before/after restart.')
     for name in ('docker_stop','docker_stopped_status','docker_restart','docker_restarted_status'):image(name)
-    add('## 7. CPU, Line, Memory and Coverage Profiling')
+    add('## 7. Profiling')
     add('Each workload seeds 3,000 deterministic records and sends 50 real GET /internal/stats requests through Flask routes, authentication and SQLite. '
         'The procedure warms once, records five unprofiled timing runs, then applies cProfile, line_profiler and memory_profiler separately to the same workload. '
         'Line and memory targets are the real service stats methods. The baseline ran before edits; statistics-only intermediate outputs remain as stats_only_*.txt; final outputs also include the added indexes. '
         'Thus final before/after comparisons measure the combined statistics and indexing changes, rather than attributing all benefit to one edit. '
+        'The audit moved the existing fixture/workload functions unchanged into each service’s profiling/workload.py and verified AST identity and execution; run_profiles.py remains the shared-profiler entry point. '
+        'Historical before/after measurements were preserved rather than replaced with new optimized runs labelled as baselines. '
         'The environment is Windows, Python 3.13.3, SQLite 3.49.1; process RSS peaks include Flask, ORM, imports and fixture memory. Small RSS differences are not evidence of reduced allocations.')
+    add('The post-plan smoke run seeded 3,000 records per service and successfully executed the same 50 statistics requests through each relocated workload module. '
+        'workload_relocation.json records the AST identity check; existing before/after timing and memory evidence remains unchanged.')
+    image('plan_audit_workloads')
     opportunities={
         'assets':'1. Consolidate the total, Critical and type queries into one grouped type/criticality query (implemented). 2. Use indexes for exact IP lookup and type/criticality aggregation (implemented). 3. Avoid unbounded materialization in list/search with a future versioned pagination contract (deferred to preserve Sprint I responses). The separate TTL enhancement accelerates repeated detail reads.',
         'threats':'1. Derive type/severity totals from one grouped query, retaining the recent-five query (implemented: four queries become two). 2. Index selective severity searches (implemented). 3. Index date_added/id for the recent-five ordering (implemented after line profiling attributed 64.9% of service time to that lookup). Substring value/source filters still need a different search strategy.',
@@ -133,8 +145,15 @@ def main():
             'CPU and SQL overhead dominate this small aggregate workload; line output locates the query execution, while memory output shows the small bounded aggregation. '
             'These local timings are not production throughput guarantees; host scheduling and warm filesystem caches affect them.')
         image(f'{svc}_profile_summary')
+        add('The command capture shows make profile executing from the service folder and writing all three profiler reports.')
+        image(f'{svc}_profile')
         for phase in ('before','after'):
-            for kind in ('cprofile','line_profile','memory'):image(f'{svc}_{phase}_{kind}')
+            for kind in ('cprofile','line_profile','memory'):
+                explanation={'cprofile':'cProfile ranks the actual request and service call chain by cumulative CPU time; ORM query execution is included.',
+                             'line_profile':'The line-profiler table attributes elapsed time and hit counts to the real statistics method, separating database retrieval from aggregation.',
+                             'memory':'The memory-profiler table records process RSS and line increments. Its first-line increment is starting process memory, not a new per-request allocation.'}[kind]
+                add(f'{phase.title()} {kind}: {explanation}')
+                image(f'{svc}_{phase}_{kind}')
         coverage=(HERE/'evidence'/f'{svc}_make_coverage.txt').read_text()
         totals=re.findall(r'TOTAL\s+\d+\s+\d+\s+(\d+%)',coverage)
         add(f'Coverage from the isolated automated suite is {totals[-1]}; the terminal report names every uncovered line. '
@@ -211,11 +230,11 @@ def main():
         'The full nine-service deployment and teammates’ report chapters remain team integration responsibilities. No teammate-owned service was duplicated or edited.')
     add('Measurements describe this Windows environment and synthetic fixtures, not production benchmarks. The feed uses an operator-controlled local mock and per-connect/read timeouts, '
         'not a total end-to-end deadline for an arbitrarily slow streaming public server. The cache can briefly serve stale snapshots after other-process writes. '
-        'Newman evidence is labelled as such; if the instructor requires the Postman desktop interface specifically, import the provided collection and capture that interface too. '
+        'Newman evidence is labelled as such and is accepted by the supplied team plan; optional Postman desktop captures were not produced. '
         'Review and explain the implementation personally before a demo. Do not submit a team report containing contributor placeholders.')
     image('preservation_audit')
     add('## 13. References')
-    add('Official course sources: Final_Project_2026-2027-Sprint II.pdf; SPRINT 2.txt instructor clarification; PROMPT_S2_MARC.md scope. '
+    add('Official course sources: Final_Project_2026-2027-Sprint II.pdf; SPRINT 2.txt instructor clarification; PROMPT_S2_MARC.md scope; SPRINT2_PLAN.md team conventions (read in full during the follow-up audit). '
         'These instruction files are excluded from Git. Team implementation sources: common/testing.py, common/profiling.py, common/health.py, common/errors.py, '
         'Elie’s Users build/Docker examples and the existing Sprint II report builder. Those shared files were reused without modification.')
     add('- PyBuilder tutorial: https://pybuilder.io/documentation/tutorial\n'
@@ -248,13 +267,12 @@ def main():
     document.add_heading('Table of Contents',1)
     helpers.add_toc(document)
     document.add_page_break()
-    # Preserve standard Markdown images in SECTIONS.md, while using the team's larger Word-image handler.
+    # Use the plan's image tags and the existing team image conventions without modifying its builder.
     # Developed by: Marc Bteich
     def picture_handler(doc, tag):
         name=tag.removeprefix('img:')
         helpers.add_picture(doc,HERE/'img'/f'{name}.png',manifest[name],width_in=6.3,max_slices=6)
-    word_markdown=re.sub(r'!\[[^]]+\]\(img/([^)]+)\.png\)',r'[[img:\1]]',markdown)
-    helpers.add_markdown(document,word_markdown,HERE,shot_handler=picture_handler)
+    helpers.add_markdown(document,markdown,HERE,shot_handler=picture_handler)
     document.save(HERE/'Marc_Bteich_Sprint2.docx')
     print(f'Wrote SECTIONS.md and Marc_Bteich_Sprint2.docx with {len(document.inline_shapes)} embedded images.')
 

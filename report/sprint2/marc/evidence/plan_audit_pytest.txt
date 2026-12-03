@@ -1,0 +1,10 @@
+Marc Bteich | started 2026-12-03T21:17:27.350460+02:00
+Working directory: .
+Command: "C:\Users\User\Desktop\EECE 435L Project\435L-Project\.venv\Scripts\python.exe" -m pytest services/assets/tests services/threats/tests services/vulnerabilities/tests -q --junitxml=report/sprint2/marc/evidence/plan_audit_pytest.xml
+Exit code: 0
+
+........................................................................ [ 48%]
+........................................................................ [ 97%]
+....                                                                     [100%]
+- generated xml file: C:\Users\User\Desktop\EECE 435L Project\435L-Project\report\sprint2\marc\evidence\plan_audit_pytest.xml -
+148 passed in 30.51s

@@ -51,6 +51,9 @@ def main():
                                  sha256=hashlib.sha256((images/(name+'.png')).read_bytes()).hexdigest()))
 
         for svc in ('assets','threats','vulnerabilities'):
+            source=HERE/'evidence'/f'{svc}_package_metadata.txt'
+            capture(f'{svc}_package_metadata',svc.title(),'Requirement 1','Generated package metadata',
+                    source.read_text(encoding='utf-8'),str(source.relative_to(ROOT)))
             for target in ('install','build','test','package','coverage','clean','profile','docker-build','docker-run'):
                 source=HERE/'evidence'/f'{svc}_make_{target.replace("-","_")}.txt'
                 if source.exists():
@@ -81,10 +84,10 @@ def main():
         for source_name in ('docker_status','docker_images','docker_network','docker_volume','docker_stop',
                             'docker_stopped_status','docker_restart','docker_restarted_status','pytest_team_regression',
                             'sprint1_regression','git_history','git_sprint1','artifact_inventory','preservation_audit',
-                            'docker_index_migration_repeat'):
+                            'docker_index_migration_repeat','plan_audit_pytest','plan_audit_workloads'):
             source=HERE/'evidence'/f'{source_name}.txt'
             if source.exists():
-                capture(source_name,'All three services','Git history' if source_name.startswith('git') else 'Requirement 6' if 'migration' in source_name else 'Requirement 2' if 'regression' in source_name else 'Verification' if source_name in ('preservation_audit','artifact_inventory') else 'Requirement 3',
+                capture(source_name,'All three services','Git history' if source_name.startswith('git') else 'Requirement 6' if 'migration' in source_name else 'Requirement 4' if source_name=='plan_audit_workloads' else 'Requirement 2' if 'regression' in source_name or source_name=='plan_audit_pytest' else 'Verification' if source_name in ('preservation_audit','artifact_inventory') else 'Requirement 3',
                     source_name.replace('_',' '),excerpt(source.read_text(encoding='utf-8')),str(source.relative_to(ROOT)))
         for svc in ('assets','threats','vulnerabilities'):
             source=HERE/'evidence'/f'{svc}_docker_logs.txt'

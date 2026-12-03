@@ -1,0 +1,17 @@
+{
+  "assets": {
+    "seeded_records": 3000,
+    "successful_statistics_requests": 50,
+    "runner_uses_workload_module": true
+  },
+  "threats": {
+    "seeded_records": 3000,
+    "successful_statistics_requests": 50,
+    "runner_uses_workload_module": true
+  },
+  "vulnerabilities": {
+    "seeded_records": 3000,
+    "successful_statistics_requests": 50,
+    "runner_uses_workload_module": true
+  }
+}

@@ -2,7 +2,9 @@
 
 The implementation extends the existing Assets, Threats and Vulnerabilities services. `sprint1-final` identifies the verified original Sprint I commit `e639228053fa6588ca9091fca1b3defeaa5c1a18`. Work is on local `sprint2`; publication uses the separate Marc-owned `s2/marc-engineering` branch and a draft PR to `main`, following the prompt’s PR workflow and the team’s merged Sprint I PR. Shared branches are not pushed or merged by this delivery.
 
-Read `SECTIONS.md` or `Marc_Bteich_Sprint2.docx`. Both place real execution images beside their explanations. `img_manifest.json` maps images to their evidence. The screenshots show actual logs, HTTP responses, profiler output, generated coverage reports and GitHub history. They do not imitate Postman desktop. `evidence/` retains raw outputs, including the initial legacy fixture failure and successful corrected run.
+Read `Marc_Bteich_Sprint2.docx` for the standalone contribution. `SECTIONS.md` uses the plan's numbered chapters and `[[img:NAME]]` tags so Elie's unchanged team builder embeds each image beside its explanation; `img_manifest.json` supplies the captions. The screenshots show actual logs, HTTP responses, profiler output, generated coverage reports and GitHub history. They do not imitate Postman desktop. `evidence/` retains raw outputs, including the initial legacy fixture failure and successful corrected run.
+
+The follow-up audit read the newly available `SPRINT2_PLAN.md` in full. `PLAN_AUDIT.md` records the requirement-by-requirement results and the specific corrections. The plan and other instruction files remain outside Git. `sprint2` exists locally; the published branch is `s2/marc-engineering`, PR #3 targets `main`, and there is no remote branch named `sprint2`.
 
 ## Reproduce
 
@@ -23,7 +25,7 @@ docker compose -p marc-sprint2 up -d --build users logs assets threats vulnerabi
 
 The HTTP evidence runner requires the portable Node/Newman installation documented in `report/TOOLS.md`, stored privately under `.local`. Report dependencies are listed in `requirements-report.txt`; install Chromium with Playwright if needed. All fixture databases are temporary or in the separate Compose volume. The evidence scripts never use the existing `database/sidrms.db`.
 
-Baseline profiles were captured before changes, using the same checked-in workload scripts. Do not label a new run of optimized code as a baseline. Intermediate statistics-only and pre-recent-index results are retained, and the summary CSV identifies every measurement. Profiling is run after tests to limit CPU contention.
+Baseline profiles were captured before changes. Each service now has `profiling/workload.py` and `profiling/run_profiles.py`, as required by the plan. The fixture and request functions were moved unchanged during the audit; AST comparison and a real 50-request smoke run verify this relocation. Historical before/after profiles are retained. Do not label a new run of optimized code as a baseline. Intermediate statistics-only and pre-recent-index results remain available, and the summary CSV identifies every measurement.
 
 Existing databases can receive Marc’s indexes through an explicit command such as `python -m database.migrate --database-url sqlite:///ABSOLUTE_TEST_COPY_PATH`. The migration is additive and repeatable. An old database’s Users MFA columns remain the Users owner’s migration responsibility; new schema files align with that model. Do not run a migration on the original database merely to regenerate evidence.
 
