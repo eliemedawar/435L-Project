@@ -6,7 +6,10 @@ from dotenv import load_dotenv
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(ROOT_DIR / ".env")
-(ROOT_DIR / "database").mkdir(exist_ok=True)   # SQLite cannot create its file in a missing folder
+if not os.getenv("DATABASE_URL"):
+    # Local default database: SQLite cannot create its file in a missing folder. (Containers set
+    # DATABASE_URL to the /data volume and run as an unprivileged user, so they skip this.)
+    (ROOT_DIR / "database").mkdir(exist_ok=True)
 
 # Port of every service. Other services find each other through these.
 SERVICE_PORTS = {
@@ -40,6 +43,8 @@ class Config:
     DATABASE_URL = os.getenv("DATABASE_URL") or f"sqlite:///{(ROOT_DIR / 'database' / 'sidrms.db').as_posix()}"
 
     DEBUG = os.getenv("FLASK_DEBUG", "0") == "1"
+    HOST = os.getenv("HOST", "127.0.0.1")                      # 0.0.0.0 inside containers
+    FAULT_INJECTION = os.getenv("FAULT_INJECTION", "0") == "1"  # Sprint II 500 demo only, off by default
     HTTP_TIMEOUT = float(os.getenv("HTTP_TIMEOUT", "2"))
 
 

@@ -4,7 +4,7 @@ Success: {"status": "success", "message": "...", "data": {...}}
 Error:   {"status": "error",   "message": "..."}
 """
 from flask import jsonify
-from sqlalchemy.exc import IntegrityError
+from sqlalchemy.exc import IntegrityError, OperationalError
 from werkzeug.exceptions import HTTPException
 
 from common.db import db
@@ -55,6 +55,7 @@ _HTTP_MESSAGES = {
     404: "Resource not found",
     405: "HTTP method not allowed on this endpoint",
     415: "Content-Type must be application/json",
+    429: "Too many requests",
 }
 
 
@@ -73,6 +74,13 @@ def register_error_handlers(app):
         db.session.rollback()
         app.logger.warning("Integrity error: %s", err.orig)
         return error_response("Operation violates a database constraint (duplicate or linked record)", 409)
+
+    @app.errorhandler(OperationalError)
+    def handle_database_unavailable(err):
+        # The database file is missing, locked or unreachable: a temporary outage, not a bug.
+        db.session.rollback()
+        app.logger.error("Database unavailable: %s", err.orig)
+        return error_response("Service temporarily unavailable: the database cannot be reached. Try again later", 503)
 
     @app.errorhandler(Exception)
     def handle_unexpected_error(err):
