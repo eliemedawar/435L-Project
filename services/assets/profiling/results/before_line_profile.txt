@@ -1,0 +1,22 @@
+Service: assets    Phase: before    Date: 2026-12-03 20:25
+Workload: 3000 synthetic assets; 50 GET /internal/stats requests; same SQLite rows and routes; five timing runs
+Timing runs (s): 0.1751, 0.1654, 0.1719, 0.1518, 0.1347  median 0.1654
+Python 3.13.3 on win32
+====================================================================================================
+Timer unit: 0.001 s
+
+Total time: 0.360317 s
+File: C:\Users\User\Desktop\EECE 435L Project\435L-Project\services\assets\service.py
+Function: AssetService.stats at line 132
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+   132                                               @staticmethod
+   133                                               def stats():
+   134        50        130.2      2.6     36.1          counts = dict(db.session.query(Asset.asset_type, func.count(Asset.id)).group_by(Asset.asset_type).all())
+   135        50          0.1      0.0      0.0          return {
+   136        50        100.9      2.0     28.0              "total_assets": Asset.query.count(),
+   137        50        128.9      2.6     35.8              "critical_assets": Asset.query.filter_by(criticality="Critical").count(),
+   138        50          0.2      0.0      0.1              "by_type": {kind: counts.get(kind, 0) for kind in ASSET_TYPES},
+   139                                                   }
+

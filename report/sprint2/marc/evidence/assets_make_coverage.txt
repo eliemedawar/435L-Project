@@ -1,0 +1,25 @@
+Marc Bteich | 2026-12-03T20:29:27.789498+02:00
+Working directory: services\assets
+Command: C:/msys64/usr/bin/make.exe coverage
+Exit code: 0
+
+cd ../.. && "/c/Users/User/Desktop/EECE 435L Project/435L-Project/.venv/Scripts/python.exe" -m pytest services/assets/tests -q --cov=services/assets --cov-config=services/assets/coverage.ini \
+	--cov-report=term-missing --cov-report=html:services/assets/target/htmlcov
+.........................................                                [100%]C:\Users\User\Desktop\EECE 435L Project\435L-Project\.venv\Lib\site-packages\_pytest\unraisableexception.py:33: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001B216099210>
+  gc.collect()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.13.3-final-0 _______________
+
+Name                          Stmts   Miss  Cover   Missing
+-----------------------------------------------------------
+services\assets\__init__.py       0      0   100%
+services\assets\app.py            5      5     0%   2-8
+services\assets\cache.py         44      0   100%
+services\assets\routes.py        50      6    88%   42-44, 66, 73, 80
+services\assets\service.py      128      3    98%   93, 112, 127
+-----------------------------------------------------------
+TOTAL                           227     14    94%
+Coverage HTML written to dir services/assets/target/htmlcov
+41 passed in 9.98s

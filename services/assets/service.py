@@ -9,6 +9,7 @@ from common.enums import ASSET_STATUSES, SEVERITIES
 from common.errors import APIError, NotFoundError, ValidationError
 from common.validators import clean_string, reject_unknown_fields, require_fields, validate_enum
 from models.assets import ASSET_TYPES, Asset
+from services.assets.cache import asset_cache
 
 
 class UsersUnavailable(APIError):
@@ -80,6 +81,7 @@ class AssetService:
         asset = Asset(**values)
         db.session.add(asset)
         db.session.commit()
+        asset_cache().invalidate()
         log_event(actor["user_id"], "ASSET_CREATED", f"Created asset {asset.id}", service="assets")
         return asset
 
@@ -92,6 +94,7 @@ class AssetService:
         for field, value in values.items():
             setattr(asset, field, value)
         db.session.commit()
+        asset_cache().invalidate()
         log_event(actor["user_id"], "ASSET_UPDATED",
                   f"Updated asset {asset.id}: {', '.join(sorted(values))}", service="assets")
         return asset
@@ -101,11 +104,17 @@ class AssetService:
         asset = cls.get(asset_id)
         db.session.delete(asset)
         db.session.commit()  # Shared handler rolls back FK conflicts and returns 409.
+        asset_cache().invalidate()
         log_event(actor["user_id"], "ASSET_DELETED", f"Deleted asset {asset_id}", service="assets")
 
     @staticmethod
     def list_all():
         return Asset.query.order_by(Asset.id).all()
+
+    # Developed by: Marc Bteich
+    @classmethod
+    def snapshot(cls, asset_id):
+        return asset_cache().get(asset_id, lambda: cls.get(asset_id).to_dict())
 
     @staticmethod
     def search(params):
@@ -129,11 +138,21 @@ class AssetService:
                 query = query.filter_by(criticality=validate_enum(value, SEVERITIES, "criticality"))
         return query.order_by(Asset.id).all()
 
+    # Developed by: Marc Bteich
     @staticmethod
     def stats():
-        counts = dict(db.session.query(Asset.asset_type, func.count(Asset.id)).group_by(Asset.asset_type).all())
+        # One aggregate query replaces three scans; no ORM asset objects are materialized.
+        rows = db.session.query(Asset.asset_type, Asset.criticality, func.count(Asset.id)).group_by(
+            Asset.asset_type, Asset.criticality).all()
+        counts = {kind: 0 for kind in ASSET_TYPES}
+        critical = total = 0
+        for kind, severity, count in rows:
+            counts[kind] += count
+            total += count
+            if severity == 'Critical':
+                critical += count
         return {
-            "total_assets": Asset.query.count(),
-            "critical_assets": Asset.query.filter_by(criticality="Critical").count(),
-            "by_type": {kind: counts.get(kind, 0) for kind in ASSET_TYPES},
+            "total_assets": total,
+            "critical_assets": critical,
+            "by_type": counts,
         }
