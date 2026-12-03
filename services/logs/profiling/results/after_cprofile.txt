@@ -1,0 +1,43 @@
+Service: logs    Phase: after    Date: 2026-12-03 18:49
+Workload: 20,000 records; 30x stats, 30x one-day search, 30x 7-day range search, 30x logs by user
+Timing runs (s): 0.6509, 0.6548, 0.6634  median 0.6548
+Python 3.13.3 on win32
+====================================================================================================
+         533099 function calls (528179 primitive calls) in 0.850 seconds
+
+   Ordered by: cumulative time
+   List reduced from 529 to 30 due to restriction <30>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.001    0.001    0.851    0.851 run_profiles.py:59(workload)
+      120    0.000    0.000    0.850    0.007 test.py:1163(get)
+      120    0.001    0.000    0.849    0.007 testing.py:204(open)
+      120    0.000    0.000    0.833    0.007 test.py:1062(open)
+      120    0.000    0.000    0.832    0.007 test.py:984(run_wsgi_app)
+      120    0.001    0.000    0.818    0.007 test.py:1230(run_wsgi_app)
+      120    0.000    0.000    0.815    0.007 app.py:1529(__call__)
+      120    0.000    0.000    0.815    0.007 app.py:1479(wsgi_app)
+      120    0.000    0.000    0.802    0.007 app.py:904(full_dispatch_request)
+      120    0.000    0.000    0.798    0.007 app.py:879(dispatch_request)
+       90    0.007    0.000    0.669    0.007 auth.py:72(wrapper)
+       90    0.023    0.000    0.561    0.006 service.py:81(_rows)
+      180    0.001    0.000    0.478    0.003 query.py:2682(all)
+       60    0.000    0.000    0.470    0.008 routes.py:37(search_logs)
+       60    0.001    0.000    0.406    0.007 service.py:100(search)
+      180    0.000    0.000    0.381    0.002 result.py:1367(all)
+      180    0.013    0.000    0.381    0.002 result.py:543(_allrows)
+      180    0.004    0.000    0.367    0.002 result.py:2271(_fetchall_impl)
+      360    0.058    0.000    0.362    0.001 loading.py:207(chunks)
+      180    0.042    0.000    0.304    0.002 result.py:537(_raw_all_rows)
+      180    0.000    0.000    0.261    0.001 cursor.py:2134(_fetchall_impl)
+      180    0.000    0.000    0.261    0.001 cursor.py:1131(fetchall)
+      180    0.261    0.001    0.261    0.001 {method 'fetchall' of 'sqlite3.Cursor' objects}
+       30    0.000    0.000    0.184    0.006 routes.py:45(get_logs_by_user)
+   109993    0.086    0.000    0.170    0.000 logs.py:32(row_to_dict)
+       30    0.000    0.000    0.162    0.005 service.py:96(by_user)
+       30    0.000    0.000    0.128    0.004 auth.py:102(wrapper)
+       30    0.000    0.000    0.128    0.004 routes.py:69(internal_stats)
+       30    0.001    0.000    0.126    0.004 service.py:141(stats)
+       90    0.001    0.000    0.125    0.001 service.py:146(grouped)
+
+

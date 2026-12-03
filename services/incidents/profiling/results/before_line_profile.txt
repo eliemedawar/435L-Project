@@ -1,0 +1,128 @@
+Service: incidents    Phase: before    Date: 2026-12-03 18:52
+Workload: 30x (create, assign, 2 status changes, note, read) + 20x stats; ~330 HTTP calls to stand-in Assets/Users/Logs/Notifications services
+Timing runs (s): 4.8232, 3.6907, 4.5907  median 4.5907
+Python 3.13.3 on win32
+====================================================================================================
+Timer unit: 0.001 s
+
+Total time: 1.25471 s
+File: C:\Users\eliem\Desktop\EECE 435L Project\.local\baseline\services\incidents\service.py
+Function: IncidentService.create at line 101
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+   101                                               @classmethod
+   102                                               def create(cls, data, actor):
+   103        30          0.2      0.0      0.0          reject_unknown_fields(data, ("title", "description", "category", "severity", "asset_id"))
+   104        30          0.1      0.0      0.0          require_fields(data, ("title", "description", "category", "severity", "asset_id"))
+   105                                           
+   106        60          2.9      0.0      0.2          incident = Incident(
+   107        30          0.1      0.0      0.0              title=clean_string(data, "title", 150),
+   108        30          0.1      0.0      0.0              description=clean_string(data, "description", 2000),
+   109        30          0.1      0.0      0.0              category=validate_enum(data["category"], INCIDENT_CATEGORIES, "category"),
+   110        30          0.0      0.0      0.0              severity=validate_enum(data["severity"], SEVERITIES, "severity"),
+   111        30          0.1      0.0      0.0              asset_id=_require_int(data["asset_id"], "asset_id"),
+   112        30          0.0      0.0      0.0              reporter_id=actor["user_id"],      # the reporter is always the logged-in user
+   113                                                   )
+   114        30        517.4     17.2     41.2          cls._verify_asset(incident.asset_id)
+   115        30          2.4      0.1      0.2          db.session.add(incident)
+   116        30        110.4      3.7      8.8          db.session.commit()
+   117                                           
+   118        60        586.5      9.8     46.7          log_event(actor["user_id"], "INCIDENT_CREATED",
+   119        60         34.3      0.6      2.7                    f"Incident {incident.id} '{incident.title}' ({incident.severity}, {incident.category}) "
+   120        30          0.1      0.0      0.0                    f"reported by '{actor['username']}' on asset {incident.asset_id}",
+   121        30          0.1      0.0      0.0                    severity="Critical" if incident.severity == "Critical" else "Information")
+   122        30          0.0      0.0      0.0          return incident
+
+Total time: 1.55994 s
+File: C:\Users\eliem\Desktop\EECE 435L Project\.local\baseline\services\incidents\service.py
+Function: IncidentService.assign at line 140
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+   140                                               @classmethod
+   141                                               def assign(cls, incident_id, data, actor):
+   142        30          0.2      0.0      0.0          reject_unknown_fields(data, ("analyst_id",))
+   143        30          0.1      0.0      0.0          require_fields(data, ("analyst_id",))
+   144        30          0.1      0.0      0.0          analyst_id = _require_int(data["analyst_id"], "analyst_id")
+   145                                           
+   146        30         42.3      1.4      2.7          incident = cls.get(incident_id)
+   147        30          0.1      0.0      0.0          if incident.status in ("Resolved", "Closed"):
+   148                                                       raise ValidationError(f"Incident {incident.id} is {incident.status} and cannot be reassigned")
+   149        30        502.3     16.7     32.2          analyst = cls._verify_analyst(analyst_id)
+   150                                           
+   151        30          0.1      0.0      0.0          previous = incident.assigned_analyst_id
+   152        30          0.7      0.0      0.0          incident.assigned_analyst_id = analyst_id
+   153        30        107.1      3.6      6.9          db.session.commit()
+   154                                           
+   155        30          0.0      0.0      0.0          change = f"reassigned from user {previous} to" if previous else "assigned to"
+   156        60        468.5      7.8     30.0          log_event(actor["user_id"], "INCIDENT_ASSIGNED",
+   157        30         33.5      1.1      2.2                    f"Incident {incident.id} {change} analyst '{analyst['username']}' (id {analyst_id})")
+   158        60        404.7      6.7     25.9          send_notification(analyst_id, f"New incident assigned: #{incident.id}",
+   159        60          0.1      0.0      0.0                            f"You have been assigned incident #{incident.id} '{incident.title}' "
+   160        60          0.1      0.0      0.0                            f"({incident.severity}).", "Incident Assignment", incident.severity)
+   161        30          0.0      0.0      0.0          return incident
+
+Total time: 2.15371 s
+File: C:\Users\eliem\Desktop\EECE 435L Project\.local\baseline\services\incidents\service.py
+Function: IncidentService.update_status at line 163
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+   163                                               @classmethod
+   164                                               def update_status(cls, incident_id, data, actor):
+   165        60          0.3      0.0      0.0          reject_unknown_fields(data, ("status",))
+   166        60          0.2      0.0      0.0          require_fields(data, ("status",))
+   167        60         94.0      1.6      4.4          incident = cls.get(incident_id)
+   168        60          0.5      0.0      0.0          cls._check_access(incident, actor, "change the status of")
+   169                                           
+   170        60          0.1      0.0      0.0          old_status = incident.status
+   171        60          2.1      0.0      0.1          IncidentWorkflow.transition(incident, data["status"])
+   172        60        232.2      3.9     10.8          db.session.commit()
+   173                                           
+   174       120        920.5      7.7     42.7          log_event(actor["user_id"], "INCIDENT_STATUS_CHANGED",
+   175       120         75.1      0.6      3.5                    f"Incident {incident.id} status changed from {old_status} to {incident.status} "
+   176        60          0.0      0.0      0.0                    f"by '{actor['username']}'")
+   177       120        828.1      6.9     38.5          send_notification(incident.reporter_id, f"Incident #{incident.id} is now {incident.status}",
+   178       120          0.3      0.0      0.0                            f"The status of your reported incident '{incident.title}' changed from "
+   179       120          0.2      0.0      0.0                            f"{old_status} to {incident.status}.", "System Notification", incident.severity)
+   180        60          0.0      0.0      0.0          return incident
+
+Total time: 1.01326 s
+File: C:\Users\eliem\Desktop\EECE 435L Project\.local\baseline\common\clients.py
+Function: fetch_service at line 49
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    49                                           def fetch_service(service_name, path, params=None):
+    50                                               """GET another service's endpoint with the service key.
+    51                                               Returns (status_code, data): status_code is None when the service could not be reached."""
+    52        60          0.0      0.0      0.0      try:
+    53       120       1011.9      8.4     99.9          response = requests.get(f"{service_url(service_name)}{path}", params=params,
+    54        60          0.1      0.0      0.0                                  headers=_service_headers(), timeout=Config.HTTP_TIMEOUT)
+    55        60          1.2      0.0      0.1          return response.status_code, response.json().get("data")
+    56                                               except (requests.RequestException, ValueError):
+    57                                                   return None, None
+
+Total time: 2.41847 s
+File: C:\Users\eliem\Desktop\EECE 435L Project\.local\baseline\common\clients.py
+Function: log_event at line 20
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    20                                           def log_event(user_id, action, description, severity="Information", service=None):
+    21                                               """Write an audit log record through the Audit Logging Service (POST /logs)."""
+    22       150          0.1      0.0      0.0      payload = {
+    23       150          0.1      0.0      0.0          "user_id": user_id,
+    24       150          0.0      0.0      0.0          "action": action,
+    25       150          0.0      0.0      0.0          "description": description,
+    26       150          0.0      0.0      0.0          "severity": severity,
+    27       150          1.6      0.0      0.1          "related_service": service or _current_service_name(),
+    28                                               }
+    29       150          0.0      0.0      0.0      try:
+    30       300       2415.5      8.1     99.9          response = requests.post(f"{service_url('logs')}/logs", json=payload,
+    31       150          0.2      0.0      0.0                                   headers=_service_headers(), timeout=Config.HTTP_TIMEOUT)
+    32       150          0.8      0.0      0.0          return response.ok
+    33                                               except requests.RequestException:
+    34                                                   return False
+

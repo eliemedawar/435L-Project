@@ -1,0 +1,43 @@
+Service: logs    Phase: before    Date: 2026-12-03 18:48
+Workload: 20,000 records; 30x stats, 30x one-day search, 30x 7-day range search, 30x logs by user
+Timing runs (s): 1.4436, 1.4645, 1.4476  median 1.4476
+Python 3.13.3 on win32
+====================================================================================================
+         3022575 function calls (3015975 primitive calls) in 1.998 seconds
+
+   Ordered by: cumulative time
+   List reduced from 621 to 30 due to restriction <30>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.001    0.001    2.001    2.001 run_profiles.py:59(workload)
+      120    0.000    0.000    2.000    0.017 test.py:1163(get)
+      120    0.001    0.000    2.000    0.017 testing.py:204(open)
+      120    0.000    0.000    1.983    0.017 test.py:1062(open)
+      120    0.001    0.000    1.982    0.017 test.py:984(run_wsgi_app)
+      120    0.001    0.000    1.967    0.016 test.py:1230(run_wsgi_app)
+      120    0.000    0.000    1.965    0.016 app.py:1529(__call__)
+      120    0.000    0.000    1.964    0.016 app.py:1479(wsgi_app)
+      120    0.000    0.000    1.950    0.016 app.py:904(full_dispatch_request)
+      120    0.000    0.000    1.946    0.016 app.py:879(dispatch_request)
+       90    0.036    0.000    1.502    0.017 auth.py:72(wrapper)
+      180    0.002    0.000    1.261    0.007 query.py:2682(all)
+       60    0.000    0.000    1.042    0.017 routes.py:36(search_logs)
+      180    0.026    0.000    0.861    0.005 result.py:543(_allrows)
+       90    0.000    0.000    0.818    0.009 result.py:1766(all)
+      180    0.004    0.000    0.818    0.005 result.py:2271(_fetchall_impl)
+      660    0.023    0.000    0.814    0.001 loading.py:207(chunks)
+       90    0.000    0.000    0.776    0.009 result.py:1680(_fetchall_impl)
+       60    0.001    0.000    0.706    0.012 service.py:89(search)
+       90    0.017    0.000    0.453    0.005 routes.py:16(_list_response)
+      330    0.001    0.000    0.452    0.001 query.py:2852(_iter)
+   109993    0.169    0.000    0.452    0.000 loading.py:1067(_instance)
+      330    0.000    0.000    0.446    0.001 session.py:2305(execute)
+      330    0.002    0.000    0.445    0.001 session.py:2138(_execute_internal)
+       30    0.000    0.000    0.442    0.015 auth.py:102(wrapper)
+       30    0.000    0.000    0.442    0.015 routes.py:68(internal_stats)
+       30    0.001    0.000    0.440    0.015 service.py:127(stats)
+      330    0.001    0.000    0.435    0.001 context.py:296(orm_execute_statement)
+      330    0.000    0.000    0.425    0.001 base.py:1371(execute)
+      330    0.000    0.000    0.424    0.001 elements.py:514(_execute_on_connection)
+
+

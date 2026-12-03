@@ -1,0 +1,44 @@
+Service: logs    Phase: after    Date: 2026-12-03 18:49
+Workload: 20,000 records; 30x stats, 30x one-day search, 30x 7-day range search, 30x logs by user
+Timing runs (s): 0.6509, 0.6548, 0.6634  median 0.6548
+Python 3.13.3 on win32
+====================================================================================================
+Peak process memory during one workload run: 81.8 MiB
+
+Filename: C:\Users\eliem\Desktop\EECE 435L Project\services\logs\service.py
+
+Line #    Mem usage    Increment  Occurrences   Line Contents
+=============================================================
+   100   81.988 MiB   76.102 MiB          60       @classmethod
+   101                                             def search(cls, params):
+   102                                                 """Every filter given is combined with AND. `user` accepts a user id or a username."""
+   103   81.988 MiB   -5.703 MiB          60           reject_unknown_fields(params, LogValidator.SEARCH_PARAMS)
+   104   81.988 MiB  -17.109 MiB         180           if not any(v.strip() for v in params.values()):
+   105                                                     raise ValidationError(f"Provide at least one search criterion: {', '.join(LogValidator.SEARCH_PARAMS)}")
+   106                                         
+   107   81.988 MiB   -5.703 MiB          60           conditions = []
+   108   81.988 MiB   -5.703 MiB          60           if params.get("user"):
+   109                                                     user = params["user"].strip()
+   110                                                     conditions.append(Log.user_id == int(user) if user.isdigit()
+   111                                                                       else func.lower(Log.username) == user.lower())
+   112   81.988 MiB   -5.703 MiB          60           if params.get("action"):
+   113                                                     conditions.append(Log.action == params["action"].strip().upper())
+   114   81.988 MiB   -5.703 MiB          60           if params.get("severity"):
+   115                                                     conditions.append(Log.severity == validate_enum(params["severity"], LOG_SEVERITIES, "severity"))
+   116   81.988 MiB   -5.703 MiB          60           if params.get("service"):
+   117                                                     conditions.append(Log.related_service == LogValidator.service(params["service"]))
+   118                                                 # Sprint II optimization: compare the raw timestamp with a half-open range [start, end) instead of
+   119                                                 # date(timestamp), so SQLite can use the index on logs.timestamp instead of scanning every record.
+   120   81.988 MiB   -5.703 MiB          60           if params.get("date"):
+   121   81.988 MiB   -2.859 MiB          30               day = LogValidator.parse_date(params["date"], "date")
+   122   81.988 MiB   -5.719 MiB          60               conditions += [Log.timestamp >= cls._day_start(day),
+   123   81.988 MiB   -2.859 MiB          30                              Log.timestamp < cls._day_start(day + timedelta(days=1))]
+   124   81.988 MiB   -5.703 MiB          60           if params.get("date_from"):
+   125   81.988 MiB   -2.844 MiB          30               start = LogValidator.parse_date(params["date_from"], "date_from")
+   126   81.988 MiB   -2.844 MiB          30               conditions.append(Log.timestamp >= cls._day_start(start))
+   127   81.988 MiB   -5.703 MiB          60           if params.get("date_to"):
+   128   81.988 MiB   -2.844 MiB          30               end = LogValidator.parse_date(params["date_to"], "date_to")
+   129   81.988 MiB   -2.844 MiB          30               conditions.append(Log.timestamp < cls._day_start(end + timedelta(days=1)))
+   130   81.988 MiB   -7.914 MiB          60           return cls._rows(*conditions)
+
+

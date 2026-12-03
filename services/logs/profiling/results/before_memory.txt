@@ -1,0 +1,41 @@
+Service: logs    Phase: before    Date: 2026-12-03 18:48
+Workload: 20,000 records; 30x stats, 30x one-day search, 30x 7-day range search, 30x logs by user
+Timing runs (s): 1.4436, 1.4645, 1.4476  median 1.4476
+Python 3.13.3 on win32
+====================================================================================================
+Peak process memory during one workload run: 85.1 MiB
+
+Filename: C:\Users\eliem\Desktop\EECE 435L Project\.local\baseline\services\logs\service.py
+
+Line #    Mem usage    Increment  Occurrences   Line Contents
+=============================================================
+    89   84.699 MiB   79.316 MiB          60       @staticmethod
+    90                                             def search(params):
+    91                                                 """Every filter given is combined with AND. `user` accepts a user id or a username."""
+    92   84.699 MiB   -5.348 MiB          60           reject_unknown_fields(params, LogValidator.SEARCH_PARAMS)
+    93   84.699 MiB  -16.043 MiB         180           if not any(v.strip() for v in params.values()):
+    94                                                     raise ValidationError(f"Provide at least one search criterion: {', '.join(LogValidator.SEARCH_PARAMS)}")
+    95                                         
+    96   84.699 MiB   -5.348 MiB          60           query = Log.query
+    97   84.699 MiB   -5.348 MiB          60           if params.get("user"):
+    98                                                     user = params["user"].strip()
+    99                                                     query = query.filter(Log.user_id == int(user)) if user.isdigit() \
+   100                                                         else query.filter(func.lower(Log.username) == user.lower())
+   101   84.699 MiB   -5.348 MiB          60           if params.get("action"):
+   102                                                     query = query.filter(Log.action == params["action"].strip().upper())
+   103   84.699 MiB   -5.348 MiB          60           if params.get("severity"):
+   104                                                     query = query.filter(Log.severity == validate_enum(params["severity"], LOG_SEVERITIES, "severity"))
+   105   84.699 MiB   -5.348 MiB          60           if params.get("service"):
+   106                                                     query = query.filter(Log.related_service == LogValidator.service(params["service"]))
+   107   84.699 MiB   -5.348 MiB          60           if params.get("date"):
+   108   84.699 MiB   -2.723 MiB          30               day = LogValidator.parse_date(params["date"], "date")
+   109   84.699 MiB   -2.723 MiB          30               query = query.filter(func.date(Log.timestamp) == day.isoformat())
+   110   84.699 MiB   -5.348 MiB          60           if params.get("date_from"):
+   111   84.699 MiB   -2.625 MiB          30               start = LogValidator.parse_date(params["date_from"], "date_from")
+   112   84.699 MiB   -2.625 MiB          30               query = query.filter(func.date(Log.timestamp) >= start.isoformat())
+   113   84.699 MiB   -5.348 MiB          60           if params.get("date_to"):
+   114   84.699 MiB   -2.625 MiB          30               end = LogValidator.parse_date(params["date_to"], "date_to")
+   115   84.699 MiB   -2.625 MiB          30               query = query.filter(func.date(Log.timestamp) <= end.isoformat())
+   116   84.699 MiB  -12.074 MiB          60           return query.order_by(Log.timestamp.desc(), Log.id.desc()).all()
+
+

@@ -1,0 +1,43 @@
+Service: incidents    Phase: after    Date: 2026-12-03 18:52
+Workload: 30x (create, assign, 2 status changes, note, read) + 20x stats; ~330 HTTP calls to stand-in Assets/Users/Logs/Notifications services
+Timing runs (s): 0.7433, 0.7272, 0.7004  median 0.7272
+Python 3.13.3 on win32
+====================================================================================================
+         1366390 function calls (1351245 primitive calls) in 1.068 seconds
+
+   Ordered by: cumulative time
+   List reduced from 1336 to 30 due to restriction <30>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+  202/200    0.001    0.000    1.883    0.009 testing.py:204(open)
+  201/200    0.001    0.000    1.855    0.009 test.py:1062(open)
+  201/200    0.001    0.000    1.214    0.006 test.py:984(run_wsgi_app)
+  201/200    0.001    0.000    1.092    0.005 test.py:1230(run_wsgi_app)
+      2/1    0.000    0.000    1.066    1.066 run_profiles.py:93(workload)
+  501/200    0.001    0.000    1.009    0.005 app.py:1529(__call__)
+  500/200    0.001    0.000    1.006    0.005 app.py:1479(wsgi_app)
+    61/60    0.000    0.000    0.942    0.016 test.py:1168(post)
+  500/200    0.001    0.000    0.906    0.005 app.py:904(full_dispatch_request)
+  500/200    0.002    0.000    0.839    0.004 app.py:879(dispatch_request)
+    91/90    0.000    0.000    0.774    0.009 test.py:1173(put)
+      180    0.001    0.000    0.507    0.003 auth.py:72(wrapper)
+      150    0.001    0.000    0.347    0.002 scoping.py:560(commit)
+      150    0.000    0.000    0.346    0.002 session.py:1996(commit)
+  300/150    0.000    0.000    0.343    0.002 <string>:1(commit)
+      300    0.002    0.000    0.321    0.001 sessions.py:500(request)
+      300    0.002    0.000    0.290    0.001 sessions.py:673(send)
+ 2460/660    0.004    0.000    0.284    0.000 state_changes.py:95(_go)
+      240    0.001    0.000    0.277    0.001 sessions.py:626(post)
+  300/150    0.002    0.000    0.262    0.002 session.py:1306(commit)
+      300    0.002    0.000    0.200    0.001 adapters.py:613(send)
+       50    0.000    0.000    0.177    0.004 test.py:1163(get)
+      660    0.001    0.000    0.175    0.000 base.py:1371(execute)
+      660    0.001    0.000    0.172    0.000 elements.py:514(_execute_on_connection)
+      150    0.001    0.000    0.171    0.001 clients.py:34(log_event)
+       60    0.000    0.000    0.170    0.003 routes.py:47(update_incident_status)
+      300    0.001    0.000    0.169    0.001 connectionpool.py:598(urlopen)
+      660    0.003    0.000    0.166    0.000 base.py:1587(_execute_clauseelement)
+      300    0.001    0.000    0.166    0.001 connectionpool.py:383(_make_request)
+       60    0.001    0.000    0.162    0.003 service.py:163(update_status)
+
+

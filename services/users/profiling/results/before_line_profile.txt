@@ -1,0 +1,73 @@
+Service: users    Phase: before    Date: 2026-12-03 18:48
+Workload: 300 users; 40x GET /internal/stats, 40x GET /users, 120x GET /users/<username>
+Timing runs (s): 0.2034, 0.1938, 0.1925, 0.2039, 0.1970  median 0.1970
+Python 3.13.3 on win32
+====================================================================================================
+Timer unit: 0.001 s
+
+Total time: 0.076546 s
+File: C:\Users\eliem\Desktop\EECE 435L Project\.local\baseline\services\users\service.py
+Function: UserService.stats at line 234
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+   234                                               @staticmethod
+   235                                               def stats():
+   236        40         26.1      0.7     34.1          by_role = dict(db.session.query(User.role, func.count(User.id)).group_by(User.role).all())
+   237        80          3.2      0.0      4.1          by_status = dict(db.session.query(User.account_status, func.count(User.id))
+   238        40         20.1      0.5     26.2                           .group_by(User.account_status).all())
+   239        40          0.0      0.0      0.0          return {
+   240        40         27.1      0.7     35.4              "total_users": User.query.count(),
+   241        40          0.1      0.0      0.1              "by_role": {role: by_role.get(role, 0) for role in ALL_ROLES},
+   242        40          0.0      0.0      0.0              "by_status": {status: by_status.get(status, 0) for status in ACCOUNT_STATUSES},
+   243                                                   }
+
+Total time: 0.252923 s
+File: C:\Users\eliem\Desktop\EECE 435L Project\.local\baseline\services\users\service.py
+Function: UserService.list_all at line 217
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+   217                                               @staticmethod
+   218                                               def list_all(role=None):
+   219        40          2.4      0.1      1.0          query = User.query.order_by(User.id)
+   220        40          0.0      0.0      0.0          if role:
+   221                                                       query = query.filter_by(role=validate_enum(role, ALL_ROLES, "role"))
+   222        40        250.5      6.3     99.0          return query.all()
+
+Total time: 0.086523 s
+File: C:\Users\eliem\Desktop\EECE 435L Project\.local\baseline\services\users\service.py
+Function: UserService.get_by_username at line 224
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+   224                                               @classmethod
+   225                                               def get_by_username(cls, username, actor):
+   226       120          0.1      0.0      0.1          if actor["role"] == USER and actor["username"].lower() != username.lower():
+   227                                                       cls._deny(actor, "You can only view your own information",
+   228                                                                 f"'{actor['username']}' tried to view user '{username}'")
+   229       120         86.4      0.7     99.9          user = User.query.filter(func.lower(User.username) == username.lower()).first()
+   230       120          0.0      0.0      0.0          if user is None:
+   231                                                       raise NotFoundError(f"User '{username}' not found")
+   232       120          0.0      0.0      0.0          return user
+
+Total time: 0.136055 s
+File: C:\Users\eliem\Desktop\EECE 435L Project\.local\baseline\models\users.py
+Function: User.to_dict at line 38
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    38                                               def to_dict(self):
+    39                                                   """Public representation. The password hash is never returned."""
+    40     12120          3.9      0.0      2.9          return {
+    41     12120         13.5      0.0      9.9              "id": self.id,
+    42     12120         13.2      0.0      9.7              "full_name": self.full_name,
+    43     12120         12.7      0.0      9.3              "username": self.username,
+    44     12120         12.4      0.0      9.1              "email": self.email,
+    45     12120         12.7      0.0      9.3              "department": self.department,
+    46     12120         12.7      0.0      9.3              "role": self.role,
+    47     12120         12.5      0.0      9.2              "account_status": self.account_status,
+    48     12120         25.0      0.0     18.3              "created_at": iso(self.created_at),
+    49     12120         17.5      0.0     12.8              "last_login": iso(self.last_login),
+    50                                                   }
+

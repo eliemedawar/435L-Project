@@ -1,0 +1,95 @@
+Service: logs    Phase: before    Date: 2026-12-03 18:48
+Workload: 20,000 records; 30x stats, 30x one-day search, 30x 7-day range search, 30x logs by user
+Timing runs (s): 1.4436, 1.4645, 1.4476  median 1.4476
+Python 3.13.3 on win32
+====================================================================================================
+Timer unit: 0.001 s
+
+Total time: 0.535478 s
+File: C:\Users\eliem\Desktop\EECE 435L Project\.local\baseline\services\logs\service.py
+Function: LogService.stats at line 127
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+   127                                               @staticmethod
+   128                                               def stats(top=5):
+   129        30          0.0      0.0      0.0          def grouped(column):
+   130                                                       return dict(db.session.query(column, func.count(Log.id)).group_by(column).all())
+   131                                           
+   132        60          3.7      0.1      0.7          top_actions = (db.session.query(Log.action, func.count(Log.id).label("n"))
+   133        30         65.7      2.2     12.3                         .group_by(Log.action).order_by(func.count(Log.id).desc()).limit(top).all())
+   134        30        163.1      5.4     30.5          by_severity = grouped(Log.severity)
+   135        30          0.0      0.0      0.0          return {
+   136        30         28.5      1.0      5.3              "total_activities": Log.query.count(),
+   137        30         33.8      1.1      6.3              "login_attempts": Log.query.filter(Log.action.in_(("LOGIN_SUCCESS", "LOGIN_FAILED", "LOGIN_BLOCKED"))).count(),
+   138        30         25.9      0.9      4.8              "successful_logins": Log.query.filter_by(action="LOGIN_SUCCESS").count(),
+   139        30         27.1      0.9      5.1              "failed_logins": Log.query.filter(Log.action.in_(("LOGIN_FAILED", "LOGIN_BLOCKED"))).count(),
+   140        30         26.1      0.9      4.9              "unauthorized_attempts": Log.query.filter_by(action="UNAUTHORIZED_ACCESS").count(),
+   141        30          0.0      0.0      0.0              "by_severity": {s: by_severity.get(s, 0) for s in LOG_SEVERITIES},
+   142        30        161.3      5.4     30.1              "by_service": grouped(Log.related_service),
+   143        30          0.1      0.0      0.0              "most_performed_actions": [{"action": a, "count": n} for a, n in top_actions],
+   144                                                   }
+
+Total time: 1.76983 s
+File: C:\Users\eliem\Desktop\EECE 435L Project\.local\baseline\services\logs\service.py
+Function: LogService.search at line 89
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    89                                               @staticmethod
+    90                                               def search(params):
+    91                                                   """Every filter given is combined with AND. `user` accepts a user id or a username."""
+    92        60          0.3      0.0      0.0          reject_unknown_fields(params, LogValidator.SEARCH_PARAMS)
+    93        60          0.1      0.0      0.0          if not any(v.strip() for v in params.values()):
+    94                                                       raise ValidationError(f"Provide at least one search criterion: {', '.join(LogValidator.SEARCH_PARAMS)}")
+    95                                           
+    96        60          2.5      0.0      0.1          query = Log.query
+    97        60          0.0      0.0      0.0          if params.get("user"):
+    98                                                       user = params["user"].strip()
+    99                                                       query = query.filter(Log.user_id == int(user)) if user.isdigit() \
+   100                                                           else query.filter(func.lower(Log.username) == user.lower())
+   101        60          0.0      0.0      0.0          if params.get("action"):
+   102                                                       query = query.filter(Log.action == params["action"].strip().upper())
+   103        60          0.0      0.0      0.0          if params.get("severity"):
+   104                                                       query = query.filter(Log.severity == validate_enum(params["severity"], LOG_SEVERITIES, "severity"))
+   105        60          0.0      0.0      0.0          if params.get("service"):
+   106                                                       query = query.filter(Log.related_service == LogValidator.service(params["service"]))
+   107        60          0.0      0.0      0.0          if params.get("date"):
+   108        30          0.1      0.0      0.0              day = LogValidator.parse_date(params["date"], "date")
+   109        30          4.0      0.1      0.2              query = query.filter(func.date(Log.timestamp) == day.isoformat())
+   110        60          0.0      0.0      0.0          if params.get("date_from"):
+   111        30          0.1      0.0      0.0              start = LogValidator.parse_date(params["date_from"], "date_from")
+   112        30          4.3      0.1      0.2              query = query.filter(func.date(Log.timestamp) >= start.isoformat())
+   113        60          0.0      0.0      0.0          if params.get("date_to"):
+   114        30          0.0      0.0      0.0              end = LogValidator.parse_date(params["date_to"], "date_to")
+   115        30          2.9      0.1      0.2              query = query.filter(func.date(Log.timestamp) <= end.isoformat())
+   116        60       1755.4     29.3     99.2          return query.order_by(Log.timestamp.desc(), Log.id.desc()).all()
+
+Total time: 0.618834 s
+File: C:\Users\eliem\Desktop\EECE 435L Project\.local\baseline\services\logs\service.py
+Function: LogService.by_user at line 85
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    85                                               @staticmethod
+    86                                               def by_user(user_id):
+    87        30        618.8     20.6    100.0          return Log.query.filter_by(user_id=user_id).order_by(Log.timestamp.desc(), Log.id.desc()).all()
+
+Total time: 1.08229 s
+File: C:\Users\eliem\Desktop\EECE 435L Project\.local\baseline\models\logs.py
+Function: Log.to_dict at line 25
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    25                                               def to_dict(self):
+    26    109993         36.4      0.0      3.4          return {
+    27    109993        125.9      0.0     11.6              "id": self.id,
+    28    109993        118.0      0.0     10.9              "user_id": self.user_id,
+    29    109993        116.2      0.0     10.7              "username": self.username,
+    30    109993        117.1      0.0     10.8              "action": self.action,
+    31    109993        114.9      0.0     10.6              "description": self.description,
+    32    109993        114.7      0.0     10.6              "severity": self.severity,
+    33    109993        116.1      0.0     10.7              "related_service": self.related_service,
+    34    109993        223.1      0.0     20.6              "timestamp": iso(self.timestamp),
+    35                                                   }
+

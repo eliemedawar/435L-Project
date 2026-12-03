@@ -1,0 +1,19 @@
+Service: users    Phase: before    Date: 2026-12-03 18:48
+Workload: 300 users; 40x GET /internal/stats, 40x GET /users, 120x GET /users/<username>
+Timing runs (s): 0.2034, 0.1938, 0.1925, 0.2039, 0.1970  median 0.1970
+Python 3.13.3 on win32
+====================================================================================================
+Peak process memory during one workload run: 75.8 MiB
+
+Filename: C:\Users\eliem\Desktop\EECE 435L Project\.local\baseline\services\users\service.py
+
+Line #    Mem usage    Increment  Occurrences   Line Contents
+=============================================================
+   217   75.770 MiB   75.668 MiB          40       @staticmethod
+   218                                             def list_all(role=None):
+   219   75.770 MiB    0.000 MiB          40           query = User.query.order_by(User.id)
+   220   75.770 MiB    0.000 MiB          40           if role:
+   221                                                     query = query.filter_by(role=validate_enum(role, ALL_ROLES, "role"))
+   222   75.777 MiB    0.109 MiB          40           return query.all()
+
+

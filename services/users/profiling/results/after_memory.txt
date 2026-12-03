@@ -1,0 +1,7 @@
+Service: users    Phase: after    Date: 2026-12-03 18:49
+Workload: 300 users; 40x GET /internal/stats, 40x GET /users, 120x GET /users/<username>
+Timing runs (s): 0.1624, 0.1396, 0.1377, 0.1376, 0.1372  median 0.1377
+Python 3.13.3 on win32
+====================================================================================================
+Peak process memory during one workload run: 75.7 MiB
+

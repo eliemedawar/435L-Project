@@ -1,0 +1,35 @@
+Service: incidents    Phase: before    Date: 2026-12-03 18:52
+Workload: 30x (create, assign, 2 status changes, note, read) + 20x stats; ~330 HTTP calls to stand-in Assets/Users/Logs/Notifications services
+Timing runs (s): 4.8232, 3.6907, 4.5907  median 4.5907
+Python 3.13.3 on win32
+====================================================================================================
+Peak process memory during one workload run: 90.5 MiB
+
+Filename: C:\Users\eliem\Desktop\EECE 435L Project\.local\baseline\services\incidents\service.py
+
+Line #    Mem usage    Increment  Occurrences   Line Contents
+=============================================================
+   101   90.758 MiB -149.293 MiB          30       @classmethod
+   102                                             def create(cls, data, actor):
+   103   90.758 MiB -239.738 MiB          30           reject_unknown_fields(data, ("title", "description", "category", "severity", "asset_id"))
+   104   90.758 MiB -239.738 MiB          30           require_fields(data, ("title", "description", "category", "severity", "asset_id"))
+   105                                         
+   106   90.758 MiB -479.477 MiB          60           incident = Incident(
+   107   90.758 MiB -239.738 MiB          30               title=clean_string(data, "title", 150),
+   108   90.758 MiB -239.738 MiB          30               description=clean_string(data, "description", 2000),
+   109   90.758 MiB -239.738 MiB          30               category=validate_enum(data["category"], INCIDENT_CATEGORIES, "category"),
+   110   90.758 MiB -239.738 MiB          30               severity=validate_enum(data["severity"], SEVERITIES, "severity"),
+   111   90.758 MiB -239.738 MiB          30               asset_id=_require_int(data["asset_id"], "asset_id"),
+   112   90.758 MiB -239.738 MiB          30               reporter_id=actor["user_id"],      # the reporter is always the logged-in user
+   113                                                 )
+   114   90.762 MiB -199.941 MiB          30           cls._verify_asset(incident.asset_id)
+   115   90.762 MiB -181.289 MiB          30           db.session.add(incident)
+   116   81.152 MiB -250.086 MiB          30           db.session.commit()
+   117                                         
+   118   90.758 MiB   97.344 MiB          60           log_event(actor["user_id"], "INCIDENT_CREATED",
+   119   81.152 MiB -259.398 MiB          60                     f"Incident {incident.id} '{incident.title}' ({incident.severity}, {incident.category}) "
+   120   81.152 MiB    0.000 MiB          30                     f"reported by '{actor['username']}' on asset {incident.asset_id}",
+   121   81.152 MiB    0.000 MiB          30                     severity="Critical" if incident.severity == "Critical" else "Information")
+   122   90.758 MiB -171.707 MiB          30           return incident
+
+

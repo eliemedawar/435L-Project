@@ -1,0 +1,43 @@
+Service: users    Phase: after    Date: 2026-12-03 18:49
+Workload: 300 users; 40x GET /internal/stats, 40x GET /users, 120x GET /users/<username>
+Timing runs (s): 0.1624, 0.1396, 0.1377, 0.1376, 0.1372  median 0.1377
+Python 3.13.3 on win32
+====================================================================================================
+         334124 function calls (330724 primitive calls) in 0.239 seconds
+
+   Ordered by: cumulative time
+   List reduced from 541 to 30 due to restriction <30>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.001    0.001    0.241    0.241 run_profiles.py:48(workload)
+      200    0.000    0.000    0.240    0.001 test.py:1163(get)
+      200    0.001    0.000    0.240    0.001 testing.py:204(open)
+      200    0.001    0.000    0.214    0.001 test.py:1062(open)
+      200    0.001    0.000    0.212    0.001 test.py:984(run_wsgi_app)
+      200    0.001    0.000    0.192    0.001 test.py:1230(run_wsgi_app)
+      200    0.000    0.000    0.188    0.001 app.py:1529(__call__)
+      200    0.000    0.000    0.188    0.001 app.py:1479(wsgi_app)
+      200    0.000    0.000    0.168    0.001 app.py:904(full_dispatch_request)
+      200    0.000    0.000    0.164    0.001 app.py:879(dispatch_request)
+      160    0.001    0.000    0.141    0.001 auth.py:72(wrapper)
+       40    0.000    0.000    0.069    0.002 routes.py:45(get_all_users)
+      120    0.000    0.000    0.059    0.000 routes.py:53(get_user_by_username)
+       40    0.003    0.000    0.059    0.001 service.py:224(list_public)
+      200    0.001    0.000    0.057    0.000 query.py:2852(_iter)
+      120    0.001    0.000    0.053    0.000 service.py:233(get_by_username)
+      200    0.000    0.000    0.053    0.000 session.py:2305(execute)
+      200    0.001    0.000    0.053    0.000 session.py:2138(_execute_internal)
+       80    0.000    0.000    0.050    0.001 query.py:2682(all)
+      200    0.000    0.000    0.047    0.000 context.py:296(orm_execute_statement)
+      120    0.001    0.000    0.041    0.000 query.py:2731(first)
+      200    0.000    0.000    0.041    0.000 base.py:1371(execute)
+      200    0.000    0.000    0.040    0.000 elements.py:514(_execute_on_connection)
+      200    0.001    0.000    0.040    0.000 base.py:1587(_execute_clauseelement)
+      200    0.001    0.000    0.028    0.000 base.py:1787(_execute_context)
+      280    0.007    0.000    0.027    0.000 loading.py:207(chunks)
+       80    0.000    0.000    0.026    0.000 result.py:1367(all)
+       80    0.001    0.000    0.026    0.000 result.py:543(_allrows)
+      200    0.001    0.000    0.025    0.000 base.py:1846(_exec_single_context)
+       80    0.001    0.000    0.025    0.000 result.py:2271(_fetchall_impl)
+
+

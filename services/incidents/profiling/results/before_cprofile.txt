@@ -1,0 +1,43 @@
+Service: incidents    Phase: before    Date: 2026-12-03 18:52
+Workload: 30x (create, assign, 2 status changes, note, read) + 20x stats; ~330 HTTP calls to stand-in Assets/Users/Logs/Notifications services
+Timing runs (s): 4.8232, 3.6907, 4.5907  median 4.5907
+Python 3.13.3 on win32
+====================================================================================================
+         1612869 function calls (1595949 primitive calls) in 5.526 seconds
+
+   Ordered by: cumulative time
+   List reduced from 1405 to 30 due to restriction <30>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+      200    0.002    0.000   10.684    0.053 testing.py:204(open)
+      200    0.002    0.000   10.075    0.050 test.py:1062(open)
+      200    0.003    0.000    8.889    0.044 test.py:984(run_wsgi_app)
+      200    0.003    0.000    8.805    0.044 test.py:1230(run_wsgi_app)
+  500/200    0.004    0.000    8.722    0.044 app.py:1529(__call__)
+  500/200    0.005    0.000    8.074    0.040 app.py:1479(wsgi_app)
+  500/200    0.002    0.000    7.931    0.040 app.py:904(full_dispatch_request)
+  500/200    0.002    0.000    7.530    0.038 app.py:879(dispatch_request)
+       50    0.000    0.000    6.128    0.123 test.py:1163(get)
+      180    0.002    0.000    6.026    0.033 auth.py:72(wrapper)
+      2/1    0.000    0.000    5.536    5.536 run_profiles.py:93(workload)
+      150    0.002    0.000    4.536    0.030 scoping.py:560(commit)
+      150    0.001    0.000    4.532    0.030 session.py:1996(commit)
+      300    0.001    0.000    3.719    0.012 api.py:14(request)
+      300    0.006    0.000    3.712    0.012 sessions.py:500(request)
+      300    0.025    0.000    3.705    0.012 sessions.py:673(send)
+       30    0.000    0.000    3.697    0.123 routes.py:31(get_incident)
+      300    0.002    0.000    3.191    0.011 adapters.py:613(send)
+      300    0.002    0.000    3.113    0.010 connection.py:397(connect)
+      300    0.003    0.000    3.098    0.010 connection.py:233(_new_conn)
+      300    0.002    0.000    3.090    0.010 connection.py:27(create_connection)
+      300    3.082    0.010    3.086    0.010 {method 'connect' of '_socket.socket' objects}
+      240    0.002    0.000    3.019    0.013 api.py:103(post)
+       90    0.001    0.000    2.693    0.030 test.py:1173(put)
+4980/3760    0.006    0.000    2.574    0.001 {method 'readline' of '_io.BufferedReader' objects}
+      180    0.002    0.000    2.383    0.013 incidents.py:36(to_dict)
+      150    0.001    0.000    2.155    0.014 clients.py:20(log_event)
+      300    0.003    0.000    1.956    0.007 connectionpool.py:598(urlopen)
+       60    0.000    0.000    1.878    0.031 test.py:1168(post)
+ 1175/962    0.004    0.000    1.854    0.002 socket.py:706(readinto)
+
+
