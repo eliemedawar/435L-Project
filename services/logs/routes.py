@@ -14,7 +14,8 @@ logs_bp = Blueprint("logs", __name__)
 
 
 def _list_response(logs, message):
-    return success({"count": len(logs), "logs": [log.to_dict() for log in logs]}, message)
+    """logs are plain dicts (see LogService._rows)."""
+    return success({"count": len(logs), "logs": logs}, message)
 
 
 # Developed by: Elie Medawar

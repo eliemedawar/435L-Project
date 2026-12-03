@@ -60,5 +60,13 @@ def init_database():
 
 def run_service(app):
     port = SERVICE_PORTS[app.config["SERVICE_NAME"]]
-    # threaded=True so a service can handle a request that calls back into itself (e.g. logs)
-    app.run(host=Config.HOST, port=port, debug=Config.DEBUG, threaded=True)
+    if Config.DEBUG:
+        # Flask's development server: auto-reload while coding. It closes every connection (no keep-alive).
+        app.run(host=Config.HOST, port=port, debug=True, threaded=True)
+        return
+    # Sprint II optimization: Waitress, a production WSGI server with HTTP/1.1 keep-alive, so callers
+    # (requests.Session in common/clients.py) reuse one TCP connection instead of opening one per call.
+    # Several threads, so a service can still handle a request that calls back into itself (e.g. logs).
+    from waitress import serve
+    print(f" * {app.config['SERVICE_NAME']} service on http://{Config.HOST}:{port} (waitress)", flush=True)
+    serve(app, host=Config.HOST, port=port, threads=8, ident="sidrms")

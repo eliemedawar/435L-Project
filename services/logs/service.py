@@ -1,6 +1,6 @@
 """Business logic of the Security Audit Logging Service. Owner: Elie Medawar."""
 import re
-from datetime import date
+from datetime import date, datetime, time, timedelta
 
 from sqlalchemy import func
 
@@ -79,41 +79,55 @@ class LogService:
         return log
 
     @staticmethod
-    def list_all():
-        return Log.query.order_by(Log.timestamp.desc(), Log.id.desc()).all()
+    def _rows(*conditions):
+        """Sprint II optimization: matching records as plain dicts, read column by column, newest first.
+        Avoids building one ORM object per record (thousands per request on a busy audit trail)."""
+        query = db.session.query(*Log.columns()).filter(*conditions)
+        return [Log.row_to_dict(row) for row in query.order_by(Log.timestamp.desc(), Log.id.desc()).all()]
 
     @staticmethod
-    def by_user(user_id):
-        return Log.query.filter_by(user_id=user_id).order_by(Log.timestamp.desc(), Log.id.desc()).all()
+    def _day_start(day):
+        return datetime.combine(day, time.min)
 
-    @staticmethod
-    def search(params):
+    @classmethod
+    def list_all(cls):
+        return cls._rows()
+
+    @classmethod
+    def by_user(cls, user_id):
+        return cls._rows(Log.user_id == user_id)
+
+    @classmethod
+    def search(cls, params):
         """Every filter given is combined with AND. `user` accepts a user id or a username."""
         reject_unknown_fields(params, LogValidator.SEARCH_PARAMS)
         if not any(v.strip() for v in params.values()):
             raise ValidationError(f"Provide at least one search criterion: {', '.join(LogValidator.SEARCH_PARAMS)}")
 
-        query = Log.query
+        conditions = []
         if params.get("user"):
             user = params["user"].strip()
-            query = query.filter(Log.user_id == int(user)) if user.isdigit() \
-                else query.filter(func.lower(Log.username) == user.lower())
+            conditions.append(Log.user_id == int(user) if user.isdigit()
+                              else func.lower(Log.username) == user.lower())
         if params.get("action"):
-            query = query.filter(Log.action == params["action"].strip().upper())
+            conditions.append(Log.action == params["action"].strip().upper())
         if params.get("severity"):
-            query = query.filter(Log.severity == validate_enum(params["severity"], LOG_SEVERITIES, "severity"))
+            conditions.append(Log.severity == validate_enum(params["severity"], LOG_SEVERITIES, "severity"))
         if params.get("service"):
-            query = query.filter(Log.related_service == LogValidator.service(params["service"]))
+            conditions.append(Log.related_service == LogValidator.service(params["service"]))
+        # Sprint II optimization: compare the raw timestamp with a half-open range [start, end) instead of
+        # date(timestamp), so SQLite can use the index on logs.timestamp instead of scanning every record.
         if params.get("date"):
             day = LogValidator.parse_date(params["date"], "date")
-            query = query.filter(func.date(Log.timestamp) == day.isoformat())
+            conditions += [Log.timestamp >= cls._day_start(day),
+                           Log.timestamp < cls._day_start(day + timedelta(days=1))]
         if params.get("date_from"):
             start = LogValidator.parse_date(params["date_from"], "date_from")
-            query = query.filter(func.date(Log.timestamp) >= start.isoformat())
+            conditions.append(Log.timestamp >= cls._day_start(start))
         if params.get("date_to"):
             end = LogValidator.parse_date(params["date_to"], "date_to")
-            query = query.filter(func.date(Log.timestamp) <= end.isoformat())
-        return query.order_by(Log.timestamp.desc(), Log.id.desc()).all()
+            conditions.append(Log.timestamp < cls._day_start(end + timedelta(days=1)))
+        return cls._rows(*conditions)
 
     @classmethod
     def delete(cls, log_id, actor):
@@ -126,19 +140,25 @@ class LogService:
 
     @staticmethod
     def stats(top=5):
+        """Sprint II optimization: three grouped queries instead of eight separate scans. Each one is answered
+        from an index (ix_logs_action, ix_logs_severity, ix_logs_related_service), so SQLite counts index
+        entries instead of reading every record; every figure, including the top actions, comes from them."""
         def grouped(column):
-            return dict(db.session.query(column, func.count(Log.id)).group_by(column).all())
+            return dict(db.session.query(column, func.count()).group_by(column).all())
 
-        top_actions = (db.session.query(Log.action, func.count(Log.id).label("n"))
-                       .group_by(Log.action).order_by(func.count(Log.id).desc()).limit(top).all())
-        by_severity = grouped(Log.severity)
+        by_action = grouped(Log.action)
+        by_severity = {s: 0 for s in LOG_SEVERITIES}
+        by_severity.update(grouped(Log.severity))
+        by_service = grouped(Log.related_service)
+        count = by_action.get
+        top_actions = sorted(by_action.items(), key=lambda item: (-item[1], item[0]))[:top]
         return {
-            "total_activities": Log.query.count(),
-            "login_attempts": Log.query.filter(Log.action.in_(("LOGIN_SUCCESS", "LOGIN_FAILED", "LOGIN_BLOCKED"))).count(),
-            "successful_logins": Log.query.filter_by(action="LOGIN_SUCCESS").count(),
-            "failed_logins": Log.query.filter(Log.action.in_(("LOGIN_FAILED", "LOGIN_BLOCKED"))).count(),
-            "unauthorized_attempts": Log.query.filter_by(action="UNAUTHORIZED_ACCESS").count(),
-            "by_severity": {s: by_severity.get(s, 0) for s in LOG_SEVERITIES},
-            "by_service": grouped(Log.related_service),
+            "total_activities": sum(by_action.values()),
+            "login_attempts": count("LOGIN_SUCCESS", 0) + count("LOGIN_FAILED", 0) + count("LOGIN_BLOCKED", 0),
+            "successful_logins": count("LOGIN_SUCCESS", 0),
+            "failed_logins": count("LOGIN_FAILED", 0) + count("LOGIN_BLOCKED", 0),
+            "unauthorized_attempts": count("UNAUTHORIZED_ACCESS", 0),
+            "by_severity": by_severity,
+            "by_service": by_service,
             "most_performed_actions": [{"action": a, "count": n} for a, n in top_actions],
         }

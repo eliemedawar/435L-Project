@@ -5,10 +5,12 @@ talks to the database and writes audit logs.
 """
 import re
 
+import pyotp
 from sqlalchemy import func
 from sqlalchemy.exc import IntegrityError
 
 from common.auth import create_token
+from common.config import Config
 from common.clients import log_event
 from common.db import db, utcnow
 from common.enums import ACCOUNT_STATUSES
@@ -123,7 +125,7 @@ class UserService:
 
     @classmethod
     def login(cls, data):
-        reject_unknown_fields(data, ("username", "email", "password"))
+        reject_unknown_fields(data, ("username", "email", "password", "otp"))
         identifier = data.get("username") or data.get("email")
         if not identifier or not data.get("password"):
             raise ValidationError("Provide 'username' (or 'email') and 'password'")
@@ -145,10 +147,14 @@ class UserService:
                       f"Login refused for '{user.username}': account is {user.account_status}", severity="Warning")
             raise ForbiddenError(f"Account is {user.account_status}. Contact a Security Administrator")
 
+        if user.mfa_enabled:
+            MfaService.check_login_code(user, data.get("otp"))
+
         user.last_login = utcnow()
         db.session.commit()
-        log_event(user.id, "LOGIN_SUCCESS", f"User '{user.username}' logged in")
-        return create_token(user.id, user.username, user.role), user
+        log_event(user.id, "LOGIN_SUCCESS",
+                  f"User '{user.username}' logged in" + (" with MFA" if user.mfa_enabled else ""))
+        return create_token(user.id, user.username, user.role, mfa=user.mfa_enabled), user
 
     # ---------- update & delete ----------
     @classmethod
@@ -221,6 +227,15 @@ class UserService:
             query = query.filter_by(role=validate_enum(role, ALL_ROLES, "role"))
         return query.all()
 
+    @staticmethod
+    def list_public(role=None):
+        """Sprint II optimization: the listing reads only the public columns as plain rows. No User objects
+        are built and password hashes are never loaded (before: 300 ORM objects + to_dict per request)."""
+        query = db.session.query(*User.public_columns()).order_by(User.id)
+        if role:
+            query = query.filter(User.role == validate_enum(role, ALL_ROLES, "role"))
+        return [User.row_to_dict(row) for row in query.all()]
+
     @classmethod
     def get_by_username(cls, username, actor):
         if actor["role"] == USER and actor["username"].lower() != username.lower():
@@ -233,11 +248,88 @@ class UserService:
 
     @staticmethod
     def stats():
-        by_role = dict(db.session.query(User.role, func.count(User.id)).group_by(User.role).all())
-        by_status = dict(db.session.query(User.account_status, func.count(User.id))
-                         .group_by(User.account_status).all())
-        return {
-            "total_users": User.query.count(),
-            "by_role": {role: by_role.get(role, 0) for role in ALL_ROLES},
-            "by_status": {status: by_status.get(status, 0) for status in ACCOUNT_STATUSES},
-        }
+        """Sprint II optimization: one grouped query (role x status) instead of three separate scans."""
+        by_role = {role: 0 for role in ALL_ROLES}
+        by_status = {status: 0 for status in ACCOUNT_STATUSES}
+        rows = (db.session.query(User.role, User.account_status, func.count(User.id))
+                .group_by(User.role, User.account_status).all())
+        for role, status, count in rows:
+            by_role[role] = by_role.get(role, 0) + count
+            by_status[status] = by_status.get(status, 0) + count
+        return {"total_users": sum(by_role.values()), "by_role": by_role, "by_status": by_status}
+
+
+class MfaService:
+    """Sprint II enhancement: TOTP multi-factor authentication (RFC 6238, 6 digits, 30 s steps).
+    Developed by: Elie Medawar.
+
+    setup()  -> new secret + otpauth:// URI for an authenticator app (not active yet)
+    verify() -> first valid code activates MFA; from then on login needs 'otp'
+    disable()-> needs a valid current code
+    """
+    VALID_WINDOW = 1          # accept the previous/next 30 s step too (clock drift between phone and server)
+
+    @staticmethod
+    def _code(value):
+        if not isinstance(value, str) or not re.fullmatch(r"\d{6}", value.strip()):
+            raise ValidationError("'otp' must be the 6-digit code from the authenticator app")
+        return value.strip()
+
+    @classmethod
+    def _valid(cls, user, code):
+        return bool(user.mfa_secret) and pyotp.TOTP(user.mfa_secret).verify(code, valid_window=cls.VALID_WINDOW)
+
+    @classmethod
+    def check_login_code(cls, user, otp):
+        if not otp:
+            log_event(user.id, "MFA_REQUIRED", f"Password accepted for '{user.username}', MFA code missing")
+            raise AuthError("Multi-factor authentication code required: send 'otp' with the login")
+        if not cls._valid(user, cls._code(otp)):
+            log_event(user.id, "MFA_FAILED", f"Invalid MFA code for '{user.username}'", severity="Warning")
+            raise AuthError("Invalid multi-factor authentication code")
+
+    @staticmethod
+    def setup(actor):
+        user = UserService.get_by_id(actor["user_id"])
+        if user.mfa_enabled:
+            raise ConflictError("MFA is already enabled for this account; disable it first to enroll a new device")
+        user.mfa_secret = pyotp.random_base32()
+        db.session.commit()
+        log_event(user.id, "MFA_SETUP_STARTED", f"MFA enrollment started for '{user.username}'")
+        uri = pyotp.TOTP(user.mfa_secret).provisioning_uri(name=user.email, issuer_name=Config.MFA_ISSUER)
+        return {"secret": user.mfa_secret, "otpauth_uri": uri, "digits": 6, "period_seconds": 30,
+                "next_step": "Add the secret to an authenticator app, then POST /users/mfa/verify with a code"}
+
+    @classmethod
+    def verify(cls, data, actor):
+        reject_unknown_fields(data, ("otp",))
+        require_fields(data, ("otp",))
+        user = UserService.get_by_id(actor["user_id"])
+        if not user.mfa_secret:
+            raise ValidationError("Start with POST /users/mfa/setup")
+        if user.mfa_enabled:
+            raise ConflictError("MFA is already enabled for this account")
+        if not cls._valid(user, cls._code(data["otp"])):
+            log_event(user.id, "MFA_FAILED", f"Invalid MFA code during enrollment of '{user.username}'",
+                      severity="Warning")
+            raise ValidationError("Invalid code: check the authenticator app and the device clock")
+        user.mfa_enabled = True
+        db.session.commit()
+        log_event(user.id, "MFA_ENABLED", f"MFA enabled for '{user.username}'")
+        return user
+
+    @classmethod
+    def disable(cls, data, actor):
+        reject_unknown_fields(data, ("otp",))
+        require_fields(data, ("otp",))
+        user = UserService.get_by_id(actor["user_id"])
+        if not user.mfa_enabled:
+            raise ValidationError("MFA is not enabled for this account")
+        if not cls._valid(user, cls._code(data["otp"])):
+            log_event(user.id, "MFA_FAILED", f"Invalid MFA code to disable MFA for '{user.username}'",
+                      severity="Warning")
+            raise AuthError("Invalid multi-factor authentication code")
+        user.mfa_enabled, user.mfa_secret = False, None
+        db.session.commit()
+        log_event(user.id, "MFA_DISABLED", f"MFA disabled for '{user.username}'", severity="Warning")
+        return user

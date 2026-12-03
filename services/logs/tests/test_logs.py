@@ -103,7 +103,7 @@ class TestQueriesAndProtection:
         db.session.delete(users["rami"])
         db.session.commit()
         kept = LogService.search({"user": "rami"})
-        assert len(kept) == 2 and all(log.user_id is None for log in kept)
+        assert len(kept) == 2 and all(log["user_id"] is None for log in kept)
 
     def test_stats(self, app, records):
         stats = LogService.stats()
