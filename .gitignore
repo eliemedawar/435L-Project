@@ -20,3 +20,12 @@ Thumbs.db
 
 # Local tooling output and private seed credentials
 .local/
+
+# Sprint II build output
+services/*/target/
+services/*/build_src/
+services/*/htmlcov/
+.coverage
+*.lprof
+mprofile_*.dat
+services/*/.pybuilder/
