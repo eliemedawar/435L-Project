@@ -1,0 +1,23 @@
+Service: vulnerabilities    Phase: before    Date: 2026-12-03 20:35
+Workload: 3000 synthetic vulnerabilities; 50 GET /internal/stats requests; same SQLite rows and routes; five timing runs
+Timing runs (s): 0.2402, 0.2050, 0.2427, 0.2826, 0.3180  median 0.2427
+Python 3.13.3 on win32
+====================================================================================================
+Timer unit: 0.001 s
+
+Total time: 0.556956 s
+File: C:\Users\User\Desktop\EECE 435L Project\435L-Project\services\vulnerabilities\service.py
+Function: VulnerabilityService.stats at line 135
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+   135                                               @staticmethod
+   136                                               def stats():
+   137        50          0.1      0.0      0.0          def grouped(column,keys):
+   138                                                       counts=dict(db.session.query(column,func.count(Vulnerability.id)).group_by(column).all())
+   139                                                       return {key:counts.get(key,0) for key in keys}
+   140       100        110.4      1.1     19.8          return dict(total_vulnerabilities=Vulnerability.query.count(),
+   141        50        140.2      2.8     25.2                      critical_vulnerabilities=Vulnerability.query.filter_by(severity='Critical').count(),
+   142        50        143.7      2.9     25.8                      by_severity=grouped(Vulnerability.severity,SEVERITIES),
+   143        50        162.6      3.3     29.2                      by_status=grouped(Vulnerability.status,VULNERABILITY_FLOW))
+
