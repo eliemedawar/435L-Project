@@ -1,0 +1,6 @@
+Marc Bteich | started 2026-12-03T20:43:44.732610+02:00
+Working directory: services\assets
+Command: C:/msys64/usr/bin/make.exe clean
+Exit code: 0
+
+../../.venv/Scripts/python.exe -c "import shutil, glob; [shutil.rmtree(p, ignore_errors=True) for p in ['target', 'build_src', '.pybuilder'] + glob.glob('**/__pycache__', recursive=True)]"

@@ -7,6 +7,9 @@ PORT      := 5007
 HOST_PORT := 6007
 ROOT      := ../..
 IMAGE     := sidrms-$(SERVICE):2.0
+NETWORK   ?= sidrms-net
+DATA_VOLUME ?= sidrms-data
+
 CONTAINER := sidrms-$(SERVICE)-solo
 
 # The project's virtual environment when it exists, otherwise the python on PATH.
@@ -46,8 +49,8 @@ docker-build:  ## Build the container image (build context = repository root)
 	cd $(ROOT) && docker build -f services/$(SERVICE)/Dockerfile -t $(IMAGE) .
 
 docker-run:    ## Run the image alone: secrets from .env, data in the sidrms-data volume, port $(HOST_PORT)->$(PORT)
-	docker run -d --name $(CONTAINER) --network sidrms-net --env-file $(ROOT)/.env -e DATABASE_URL=sqlite:////data/sidrms.db \
-		-v sidrms-data:/data -p $(HOST_PORT):$(PORT) $(IMAGE)
+	docker run -d --name $(CONTAINER) --network $(NETWORK) --env-file $(ROOT)/.env -e DATABASE_URL=sqlite:////data/sidrms.db \
+		-v $(DATA_VOLUME):/data -p $(HOST_PORT):$(PORT) $(IMAGE)
 
 docker-logs:   ## Show the container's logs
 	docker logs --tail 50 $(CONTAINER)

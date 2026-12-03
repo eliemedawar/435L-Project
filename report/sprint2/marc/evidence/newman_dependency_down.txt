@@ -1,0 +1,12 @@
+Marc Bteich | started 2026-12-03T20:41:05.799988+02:00
+Working directory: .
+Command: "C:\Users\User\Desktop\EECE 435L Project\435L-Project\.local\node-v22.23.3-win-x64\node.exe" postman/run_newman_folder.cjs postman/sprint2_marc_status_codes.postman_collection.json "C:\Users\User\Desktop\EECE 435L Project\435L-Project\.local\marc-http-16tna102\private-env.json" "B - Users stopped" "C:\Users\User\Desktop\EECE 435L Project\435L-Project\report\sprint2\marc\evidence\newman_dependency_down.json"
+Exit code: 0
+
+{
+ "folder": "B - Users stopped",
+ "requests": 3,
+ "assertions": 6,
+ "failed": 0,
+ "failures": []
+}

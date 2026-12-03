@@ -1,0 +1,8 @@
+Marc Bteich | started 2026-12-03T20:48:22.237732+02:00
+Working directory: services\vulnerabilities
+Command: C:/msys64/usr/bin/make.exe profile
+Exit code: 0
+
+cd ../.. && "/c/Users/User/Desktop/EECE 435L Project/435L-Project/.venv/Scripts/python.exe" services/vulnerabilities/profiling/run_profiles.py
+vulnerabilities [after] workload median 152.9 ms (min 102.2, max 574.6), peak memory 81.6 MiB
+reports written to C:\Users\User\Desktop\EECE 435L Project\435L-Project\services\vulnerabilities\profiling\results

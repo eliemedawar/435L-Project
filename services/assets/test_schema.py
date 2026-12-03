@@ -11,12 +11,15 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 class SchemaTests(unittest.TestCase):
+    # Developed by: Marc Bteich
     def setUp(self):
         (ROOT / ".local").mkdir(exist_ok=True)
         self.folder = tempfile.TemporaryDirectory(dir=ROOT / ".local")
+        self.addCleanup(self.folder.cleanup)
         self.db = sqlite3.connect(Path(self.folder.name) / "schema-test.db")
+        self.addCleanup(self.db.close)
         self.db.executescript((ROOT / "database/schema.sql").read_text())
-        self.db.execute("INSERT INTO users VALUES (1,'Test Owner','owner','owner@example.test',"
+        self.db.execute("INSERT INTO users (id,full_name,username,email,password_hash,department,role,account_status,created_at,last_login) VALUES (1,'Test Owner','owner','owner@example.test',"
                         "'test-only-placeholder','Security','admin','Active','2026-01-01',NULL)")
         self.db.execute("INSERT INTO assets VALUES (1,'Test Server','Server','192.0.2.1',NULL,"
                         "1,'Security',NULL,'Critical','Active')")
@@ -42,7 +45,7 @@ class SchemaTests(unittest.TestCase):
 
     def test_existing_user_and_incident_constraints(self):
         for sql in ("UPDATE users SET role='bad'", "UPDATE users SET account_status='bad'",
-                    "INSERT INTO users SELECT 2,full_name,username,email,password_hash,department,role,account_status,created_at,last_login FROM users"):
+                    "INSERT INTO users (id,full_name,username,email,password_hash,department,role,account_status,created_at,last_login) SELECT 2,full_name,username,email,password_hash,department,role,account_status,created_at,last_login FROM users"):
             with self.subTest(sql=sql), self.assertRaises(sqlite3.IntegrityError):
                 self.db.execute(sql)
         self.db.execute("INSERT INTO incidents VALUES (1,'Incident','Description','Malware','High',1,1,1,'Open','2026-01-01',NULL)")
@@ -85,7 +88,7 @@ class SchemaTests(unittest.TestCase):
         self.assertEqual(self.db.execute("SELECT COUNT(*) FROM response_actions").fetchone()[0], 0)
 
     def test_audit_preservation_and_notification_cascade(self):
-        self.db.execute("INSERT INTO users VALUES (2,'Second Owner','second','second@example.test',"
+        self.db.execute("INSERT INTO users (id,full_name,username,email,password_hash,department,role,account_status,created_at,last_login) VALUES (2,'Second Owner','second','second@example.test',"
                         "'test-only-placeholder','Security','user','Active','2026-01-01',NULL)")
         self.db.execute("INSERT INTO logs VALUES (1,2,'second','LOGIN_SUCCESS','Description','Information','users','2026-01-01')")
         self.db.execute("INSERT INTO notifications VALUES (1,2,'Title','Message','Security Alert','High','Unread','2026-01-01',NULL)")

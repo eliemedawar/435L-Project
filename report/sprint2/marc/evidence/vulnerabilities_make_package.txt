@@ -1,11 +1,11 @@
-Marc Bteich | started 2026-12-03T20:36:59.938069+02:00
+Marc Bteich | started 2026-12-03T20:47:45.331183+02:00
 Working directory: services\vulnerabilities
 Command: C:/msys64/usr/bin/make.exe package
 Exit code: 0
 
 ../../.venv/Scripts/pyb.exe -C --no-venvs clean publish
 PyBuilder version 0.13.25
-Build started at 2026-12-03 20:37:00
+Build started at 2026-12-03 20:47:45
 ------------------------------------------------------------
 [WARN]  Python Virtual Environments are DISABLED!
 [WARN]  This will revert to INCORRECT PyBuilder v0.11 behaviors!
@@ -31,6 +31,6 @@ Build Summary
              Version: 2.0.0
       Base directory: c:\users\user\desktop\eece 435l project\435l-project\services\vulnerabilities
         Environments: 
-               Tasks: clean [23 ms] prepare [6138 ms] compile_sources [0 ms] run_unit_tests [0 ms] package [11 ms] run_integration_tests [0 ms] verify [0 ms] publish [9615 ms]
-Build finished at 2026-12-03 20:37:16
-Build took 16 seconds (16412 ms)
+               Tasks: clean [49 ms] prepare [7793 ms] compile_sources [0 ms] run_unit_tests [0 ms] package [18 ms] run_integration_tests [0 ms] verify [0 ms] publish [11490 ms]
+Build finished at 2026-12-03 20:48:06
+Build took 20 seconds (20213 ms)

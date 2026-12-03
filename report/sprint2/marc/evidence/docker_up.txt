@@ -1,0 +1,47 @@
+Marc Bteich | started 2026-12-03T20:39:49.450111+02:00
+Working directory: .
+Command: docker compose -p marc-sprint2 up -d users logs assets threats vulnerabilities threat-feed
+Exit code: 0
+
+ Network marc-sprint2_sidrms-net  Creating
+ Network marc-sprint2_sidrms-net  Created
+ Volume marc-sprint2_sidrms-data  Creating
+ Volume marc-sprint2_sidrms-data  Created
+ Container marc-sprint2-db-init-1  Creating
+ Container marc-sprint2-threat-feed-1  Creating
+ Container marc-sprint2-threat-feed-1  Created
+ Container marc-sprint2-db-init-1  Created
+ Container marc-sprint2-assets-1  Creating
+ Container marc-sprint2-threats-1  Creating
+ Container marc-sprint2-users-1  Creating
+ Container marc-sprint2-vulnerabilities-1  Creating
+ Container marc-sprint2-logs-1  Creating
+ Container marc-sprint2-logs-1  Created
+ Container marc-sprint2-threats-1  Created
+ Container marc-sprint2-assets-1  Created
+ Container marc-sprint2-vulnerabilities-1  Created
+ Container marc-sprint2-users-1  Created
+ Container marc-sprint2-db-init-1  Starting
+ Container marc-sprint2-threat-feed-1  Starting
+ Container marc-sprint2-db-init-1  Started
+ Container marc-sprint2-db-init-1  Waiting
+ Container marc-sprint2-db-init-1  Waiting
+ Container marc-sprint2-db-init-1  Waiting
+ Container marc-sprint2-db-init-1  Waiting
+ Container marc-sprint2-db-init-1  Waiting
+ Container marc-sprint2-threat-feed-1  Started
+ Container marc-sprint2-db-init-1  Exited
+ Container marc-sprint2-db-init-1  Exited
+ Container marc-sprint2-logs-1  Starting
+ Container marc-sprint2-assets-1  Starting
+ Container marc-sprint2-db-init-1  Exited
+ Container marc-sprint2-vulnerabilities-1  Starting
+ Container marc-sprint2-db-init-1  Exited
+ Container marc-sprint2-threats-1  Starting
+ Container marc-sprint2-db-init-1  Exited
+ Container marc-sprint2-users-1  Starting
+ Container marc-sprint2-assets-1  Started
+ Container marc-sprint2-users-1  Started
+ Container marc-sprint2-threats-1  Started
+ Container marc-sprint2-vulnerabilities-1  Started
+ Container marc-sprint2-logs-1  Started

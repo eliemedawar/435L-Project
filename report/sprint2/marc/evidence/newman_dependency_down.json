@@ -1,0 +1,137 @@
+{
+  "source": "Actual Newman (Postman runtime) execution; secrets redacted",
+  "collection": "sprint2_marc_status_codes.postman_collection.json",
+  "folder": "B - Users stopped",
+  "executed_at": "2026-12-03T18:41:12.281Z",
+  "requests": {
+    "total": 3,
+    "pending": 0,
+    "failed": 0
+  },
+  "assertions": {
+    "total": 6,
+    "pending": 0,
+    "failed": 0
+  },
+  "failures": [],
+  "records": [
+    {
+      "name": "assets: 503 Users dependency stopped",
+      "method": "GET",
+      "url": "http://127.0.0.1:58746/ready",
+      "request_headers": {
+        "Content-Type": "application/json",
+        "User-Agent": "PostmanRuntime/7.39.1",
+        "Accept": "*/*",
+        "Cache-Control": "no-cache",
+        "Postman-Token": "[REDACTED]",
+        "Host": "127.0.0.1:58746",
+        "Accept-Encoding": "gzip, deflate, br",
+        "Connection": "keep-alive"
+      },
+      "request": null,
+      "status": 503,
+      "status_text": "SERVICE UNAVAILABLE",
+      "response_time_ms": 1533,
+      "response_headers": {
+        "Content-Type": "application/json"
+      },
+      "response": {
+        "status": "not ready",
+        "service": "assets",
+        "checks": {
+          "database": {
+            "status": "up",
+            "latency_ms": 0.5
+          },
+          "users": {
+            "status": "down",
+            "error": "not reachable"
+          }
+        },
+        "message": "Service unavailable: users down"
+      },
+      "error": null
+    },
+    {
+      "name": "threats: 503 Users dependency stopped",
+      "method": "GET",
+      "url": "http://127.0.0.1:58747/ready",
+      "request_headers": {
+        "Content-Type": "application/json",
+        "User-Agent": "PostmanRuntime/7.39.1",
+        "Accept": "*/*",
+        "Cache-Control": "no-cache",
+        "Postman-Token": "[REDACTED]",
+        "Host": "127.0.0.1:58747",
+        "Accept-Encoding": "gzip, deflate, br",
+        "Connection": "keep-alive"
+      },
+      "request": null,
+      "status": 503,
+      "status_text": "SERVICE UNAVAILABLE",
+      "response_time_ms": 1507,
+      "response_headers": {
+        "Content-Type": "application/json"
+      },
+      "response": {
+        "status": "not ready",
+        "service": "threats",
+        "checks": {
+          "database": {
+            "status": "up",
+            "latency_ms": 0.4
+          },
+          "users": {
+            "status": "down",
+            "error": "not reachable"
+          }
+        },
+        "message": "Service unavailable: users down"
+      },
+      "error": null
+    },
+    {
+      "name": "vulnerabilities: 503 Users dependency stopped",
+      "method": "GET",
+      "url": "http://127.0.0.1:58748/ready",
+      "request_headers": {
+        "Content-Type": "application/json",
+        "User-Agent": "PostmanRuntime/7.39.1",
+        "Accept": "*/*",
+        "Cache-Control": "no-cache",
+        "Postman-Token": "[REDACTED]",
+        "Host": "127.0.0.1:58748",
+        "Accept-Encoding": "gzip, deflate, br",
+        "Connection": "keep-alive"
+      },
+      "request": null,
+      "status": 503,
+      "status_text": "SERVICE UNAVAILABLE",
+      "response_time_ms": 1511,
+      "response_headers": {
+        "Content-Type": "application/json"
+      },
+      "response": {
+        "status": "not ready",
+        "service": "vulnerabilities",
+        "checks": {
+          "database": {
+            "status": "up",
+            "latency_ms": 0.6
+          },
+          "users": {
+            "status": "down",
+            "error": "not reachable"
+          },
+          "assets": {
+            "status": "up",
+            "latency_ms": 3.5
+          }
+        },
+        "message": "Service unavailable: users down"
+      },
+      "error": null
+    }
+  ]
+}

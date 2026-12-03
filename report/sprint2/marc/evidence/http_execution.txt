@@ -1,0 +1,83 @@
+Marc Bteich | started 2026-12-03T20:40:29.253156+02:00
+Working directory: .
+Command: "C:\Users\User\Desktop\EECE 435L Project\435L-Project\.venv\Scripts\python.exe" report/sprint2/marc/execute_http.py
+Exit code: 0
+
+[2026-12-03 20:40:58,918] ERROR in errors: Unhandled error
+Traceback (most recent call last):
+  File "C:\Users\User\Desktop\EECE 435L Project\435L-Project\.venv\Lib\site-packages\flask\app.py", line 915, in full_dispatch_request
+    rv = self.preprocess_request()
+  File "C:\Users\User\Desktop\EECE 435L Project\435L-Project\.venv\Lib\site-packages\flask\app.py", line 1291, in preprocess_request
+    rv = self.ensure_sync(before_func)()
+  File "C:\Users\User\Desktop\EECE 435L Project\435L-Project\common\app_factory.py", line 29, in inject_fault
+    raise RuntimeError("Deliberate fault injected for the HTTP 500 demonstration")
+RuntimeError: Deliberate fault injected for the HTTP 500 demonstration
+[2026-12-03 20:40:59,282] ERROR in errors: Unhandled error
+Traceback (most recent call last):
+  File "C:\Users\User\Desktop\EECE 435L Project\435L-Project\.venv\Lib\site-packages\flask\app.py", line 915, in full_dispatch_request
+    rv = self.preprocess_request()
+  File "C:\Users\User\Desktop\EECE 435L Project\435L-Project\.venv\Lib\site-packages\flask\app.py", line 1291, in preprocess_request
+    rv = self.ensure_sync(before_func)()
+  File "C:\Users\User\Desktop\EECE 435L Project\435L-Project\common\app_factory.py", line 29, in inject_fault
+    raise RuntimeError("Deliberate fault injected for the HTTP 500 demonstration")
+RuntimeError: Deliberate fault injected for the HTTP 500 demonstration
+[2026-12-03 20:40:59,667] ERROR in errors: Unhandled error
+Traceback (most recent call last):
+  File "C:\Users\User\Desktop\EECE 435L Project\435L-Project\.venv\Lib\site-packages\flask\app.py", line 915, in full_dispatch_request
+    rv = self.preprocess_request()
+  File "C:\Users\User\Desktop\EECE 435L Project\435L-Project\.venv\Lib\site-packages\flask\app.py", line 1291, in preprocess_request
+    rv = self.ensure_sync(before_func)()
+  File "C:\Users\User\Desktop\EECE 435L Project\435L-Project\common\app_factory.py", line 29, in inject_fault
+    raise RuntimeError("Deliberate fault injected for the HTTP 500 demonstration")
+RuntimeError: Deliberate fault injected for the HTTP 500 demonstration
+Marc Bteich | started 2026-12-03T20:40:32.746009+02:00
+Working directory: .
+Command: "C:\Users\User\Desktop\EECE 435L Project\435L-Project\.local\node-v22.23.3-win-x64\node.exe" postman/run_newman_folder.cjs postman/sprint2_marc_status_codes.postman_collection.json "C:\Users\User\Desktop\EECE 435L Project\435L-Project\.local\marc-http-16tna102\private-env.json" "A - operational services" "C:\Users\User\Desktop\EECE 435L Project\435L-Project\report\sprint2\marc\evidence\newman_operational.json"
+Exit code: 0
+
+{
+ "folder": "A - operational services",
+ "requests": 18,
+ "assertions": 36,
+ "failed": 0,
+ "failures": []
+}
+
+{
+  "workload": "Real loopback HTTP: five alternating batches of 100 warmed GET /assets/1; TTL 0 vs 2s; identical authorization and fixture",
+  "timings_ms": {
+    "disabled": [
+      8.810929999453947,
+      3.1882379995658994,
+      3.450580999488011,
+      3.6420609999913722,
+      3.6742220004089177
+    ],
+    "enabled": [
+      2.863241001032293,
+      3.321219999343157,
+      2.225691999774426,
+      2.7084180002566427,
+      2.5877169996965677
+    ]
+  },
+  "median_ms": {
+    "disabled": 3.6420609999913722,
+    "enabled": 2.7084180002566427
+  },
+  "improvement_percent": 25.635018187145718
+}
+Marc Bteich | started 2026-12-03T20:41:05.799988+02:00
+Working directory: .
+Command: "C:\Users\User\Desktop\EECE 435L Project\435L-Project\.local\node-v22.23.3-win-x64\node.exe" postman/run_newman_folder.cjs postman/sprint2_marc_status_codes.postman_collection.json "C:\Users\User\Desktop\EECE 435L Project\435L-Project\.local\marc-http-16tna102\private-env.json" "B - Users stopped" "C:\Users\User\Desktop\EECE 435L Project\435L-Project\report\sprint2\marc\evidence\newman_dependency_down.json"
+Exit code: 0
+
+{
+ "folder": "B - Users stopped",
+ "requests": 3,
+ "assertions": 6,
+ "failed": 0,
+ "failures": []
+}
+
+All HTTP evidence generated from real requests; disposable database removed.

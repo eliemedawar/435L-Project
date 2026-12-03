@@ -54,6 +54,7 @@ CREATE TABLE threats (
  CONSTRAINT uq_threat_type_value UNIQUE(threat_type, threat_value)
 );
 CREATE INDEX ix_threats_severity_type ON threats(severity, threat_type);
+CREATE INDEX ix_threats_recent ON threats(date_added, id);
 CREATE TABLE logs (
  id INTEGER PRIMARY KEY, user_id INTEGER REFERENCES users(id) ON DELETE SET NULL,
  username VARCHAR(30), action VARCHAR(50) NOT NULL, description VARCHAR(500) NOT NULL,

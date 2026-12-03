@@ -79,6 +79,18 @@ def test_stats_empty_and_populated(app):
 
 
 # Developed by: Marc Bteich
+def test_recent_statistics_preserve_order_and_limit(app):
+    from datetime import datetime
+    from models.threats import Threat
+    for n in range(7):
+        db.session.add(Threat(threat_type='Domain', threat_value=f'n{n}.test', description='Tie ordering',
+                              severity='Low', source='Lab', date_added=datetime(2026,1,1)))
+    db.session.commit()
+    recent = ThreatService.stats()['recently_added']
+    assert [row['id'] for row in recent] == [7,6,5,4,3]
+
+
+# Developed by: Marc Bteich
 def test_http_crud(client, headers, recorder):
     response = client.post('/threats', json=BODY, headers=headers)
     assert response.status_code == 201

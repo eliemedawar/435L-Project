@@ -1,43 +1,43 @@
-Service: assets    Phase: after    Date: 2026-12-03 20:26
+Service: assets    Phase: after    Date: 2026-12-03 20:45
 Workload: 3000 synthetic assets; 50 GET /internal/stats requests; same SQLite rows and routes; five timing runs
-Timing runs (s): 0.1276, 0.1076, 0.0981, 0.3077, 0.3463  median 0.1276
+Timing runs (s): 0.0590, 0.0596, 0.0604, 0.0649, 0.0703  median 0.0604
 Python 3.13.3 on win32
 ====================================================================================================
-         63502 function calls (62502 primitive calls) in 0.408 seconds
+         63502 function calls (62502 primitive calls) in 0.080 seconds
 
    Ordered by: cumulative time
    List reduced from 395 to 30 due to restriction <30>
 
    ncalls  tottime  percall  cumtime  percall filename:lineno(function)
-        1    0.001    0.001    0.410    0.410 run_profiles.py:41(workload)
-       50    0.000    0.000    0.404    0.008 test.py:1163(get)
-       50    0.001    0.000    0.403    0.008 testing.py:204(open)
-       50    0.003    0.000    0.379    0.008 test.py:1062(open)
-       50    0.001    0.000    0.375    0.007 test.py:984(run_wsgi_app)
-       50    0.001    0.000    0.359    0.007 test.py:1230(run_wsgi_app)
-       50    0.000    0.000    0.356    0.007 app.py:1529(__call__)
-       50    0.000    0.000    0.356    0.007 app.py:1479(wsgi_app)
-       50    0.000    0.000    0.335    0.007 app.py:904(full_dispatch_request)
-       50    0.000    0.000    0.325    0.007 app.py:879(dispatch_request)
-       50    0.001    0.000    0.323    0.006 auth.py:104(wrapper)
-       50    0.001    0.000    0.321    0.006 routes.py:62(internal_stats)
-       50    0.002    0.000    0.313    0.006 service.py:133(stats)
-       50    0.001    0.000    0.297    0.006 query.py:2682(all)
-       50    0.000    0.000    0.248    0.005 query.py:2852(_iter)
-       50    0.000    0.000    0.245    0.005 session.py:2305(execute)
-       50    0.001    0.000    0.245    0.005 session.py:2138(_execute_internal)
-       50    0.000    0.000    0.239    0.005 context.py:296(orm_execute_statement)
-       50    0.000    0.000    0.231    0.005 base.py:1371(execute)
-       50    0.000    0.000    0.231    0.005 elements.py:514(_execute_on_connection)
-       50    0.001    0.000    0.231    0.005 base.py:1587(_execute_clauseelement)
-       50    0.001    0.000    0.185    0.004 base.py:1787(_execute_context)
-       50    0.002    0.000    0.182    0.004 base.py:1846(_exec_single_context)
-       50    0.002    0.000    0.177    0.004 default.py:942(do_execute)
-       50    0.175    0.004    0.175    0.004 {method 'execute' of 'sqlite3.Cursor' objects}
-       50    0.000    0.000    0.047    0.001 result.py:1367(all)
-       50    0.000    0.000    0.047    0.001 result.py:543(_allrows)
-       50    0.000    0.000    0.046    0.001 result.py:2271(_fetchall_impl)
-      100    0.001    0.000    0.044    0.000 loading.py:207(chunks)
-       50    0.000    0.000    0.044    0.001 elements.py:676(_compile_w_cache)
+        1    0.000    0.000    0.081    0.081 run_profiles.py:41(workload)
+       50    0.000    0.000    0.079    0.002 test.py:1163(get)
+       50    0.000    0.000    0.079    0.002 testing.py:204(open)
+       50    0.000    0.000    0.069    0.001 test.py:1062(open)
+       50    0.000    0.000    0.068    0.001 test.py:984(run_wsgi_app)
+       50    0.000    0.000    0.060    0.001 test.py:1230(run_wsgi_app)
+       50    0.000    0.000    0.059    0.001 app.py:1529(__call__)
+       50    0.000    0.000    0.059    0.001 app.py:1479(wsgi_app)
+       50    0.000    0.000    0.051    0.001 app.py:904(full_dispatch_request)
+       50    0.000    0.000    0.049    0.001 app.py:879(dispatch_request)
+       50    0.000    0.000    0.049    0.001 auth.py:104(wrapper)
+       50    0.000    0.000    0.048    0.001 routes.py:70(internal_stats)
+       50    0.001    0.000    0.045    0.001 service.py:142(stats)
+       50    0.000    0.000    0.038    0.001 query.py:2682(all)
+       50    0.000    0.000    0.023    0.000 query.py:2852(_iter)
+       50    0.000    0.000    0.021    0.000 session.py:2305(execute)
+       50    0.000    0.000    0.021    0.000 session.py:2138(_execute_internal)
+       50    0.000    0.000    0.019    0.000 context.py:296(orm_execute_statement)
+       50    0.000    0.000    0.017    0.000 base.py:1371(execute)
+       50    0.000    0.000    0.017    0.000 elements.py:514(_execute_on_connection)
+       50    0.000    0.000    0.017    0.000 base.py:1587(_execute_clauseelement)
+       50    0.000    0.000    0.015    0.000 result.py:1367(all)
+       50    0.000    0.000    0.015    0.000 result.py:543(_allrows)
+       50    0.000    0.000    0.014    0.000 result.py:2271(_fetchall_impl)
+      100    0.000    0.000    0.014    0.000 loading.py:207(chunks)
+       50    0.000    0.000    0.013    0.000 result.py:537(_raw_all_rows)
+       50    0.000    0.000    0.013    0.000 cursor.py:2134(_fetchall_impl)
+       50    0.000    0.000    0.013    0.000 cursor.py:1131(fetchall)
+       50    0.013    0.000    0.013    0.000 {method 'fetchall' of 'sqlite3.Cursor' objects}
+       50    0.000    0.000    0.012    0.000 base.py:1787(_execute_context)
 
 

@@ -6,6 +6,7 @@ PERFORMANCE_INDEXES = (
     ('assets', 'ix_assets_ip_address', 'ip_address'),
     ('assets', 'ix_assets_type_criticality', 'asset_type, criticality'),
     ('threats', 'ix_threats_severity_type', 'severity, threat_type'),
+    ('threats', 'ix_threats_recent', 'date_added, id'),
     ('vulnerabilities', 'ix_vulnerabilities_cve_id', 'cve_id'),
     ('vulnerabilities', 'ix_vulnerabilities_severity_status', 'severity, status'),
 )

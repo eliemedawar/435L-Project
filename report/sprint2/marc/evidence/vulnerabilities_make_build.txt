@@ -1,11 +1,11 @@
-Marc Bteich | started 2026-12-03T20:36:19.390040+02:00
+Marc Bteich | started 2026-12-03T20:46:54.664900+02:00
 Working directory: services\vulnerabilities
 Command: C:/msys64/usr/bin/make.exe build
 Exit code: 0
 
 ../../.venv/Scripts/pyb.exe -C --no-venvs
 PyBuilder version 0.13.25
-Build started at 2026-12-03 20:36:19
+Build started at 2026-12-03 20:46:55
 ------------------------------------------------------------
 [WARN]  Python Virtual Environments are DISABLED!
 [WARN]  This will revert to INCORRECT PyBuilder v0.11 behaviors!
@@ -15,8 +15,8 @@ Build started at 2026-12-03 20:36:19
 [INFO]  Going to execute tasks: clean, run_tests, publish
 [INFO]  Removing target directory c:\users\user\desktop\eece 435l project\435l-project\services\vulnerabilities\target
 [INFO]  Running: -m pytest services/vulnerabilities/tests -q (from C:\Users\User\Desktop\EECE 435L Project\435L-Project)
-[INFO]  ................................................                         [100%]
-[INFO]  48 passed in 10.20s
+[INFO]  .................................................                        [100%]
+[INFO]  49 passed in 11.43s
 [INFO]  Processing plugin packages 'build>=1.3.0' to be installed with {}
 [INFO]  Processing plugin packages 'pypandoc~=1.4' to be installed with {'upgrade': True}
 [INFO]  Processing plugin packages 'setuptools>=76.0' to be installed with {}
@@ -34,6 +34,6 @@ Build Summary
              Version: 2.0.0
       Base directory: c:\users\user\desktop\eece 435l project\435l-project\services\vulnerabilities
         Environments: 
-               Tasks: clean [0 ms] run_tests [12388 ms] prepare [5396 ms] compile_sources [0 ms] run_unit_tests [0 ms] package [29 ms] run_integration_tests [0 ms] verify [0 ms] publish [8886 ms]
-Build finished at 2026-12-03 20:36:46
-Build took 27 seconds (27308 ms)
+               Tasks: clean [0 ms] run_tests [15374 ms] prepare [6644 ms] compile_sources [0 ms] run_unit_tests [0 ms] package [19 ms] run_integration_tests [0 ms] verify [0 ms] publish [11152 ms]
+Build finished at 2026-12-03 20:47:30
+Build took 34 seconds (34733 ms)

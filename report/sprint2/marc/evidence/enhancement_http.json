@@ -1,0 +1,200 @@
+[
+  {
+    "operation": "Feed retrieval, normalization and attribution",
+    "method": "POST",
+    "url": "http://127.0.0.1:58747/threats/1/enrich",
+    "request_headers": {
+      "Authorization": "Bearer [REDACTED]"
+    },
+    "request": null,
+    "status": 200,
+    "response": {
+      "status": "success",
+      "message": "Validated external advisory",
+      "data": {
+        "threat_id": 1,
+        "threat_type": "Domain",
+        "threat_value": "example.test",
+        "severity": "High",
+        "confidence": 92,
+        "source": "SIDRMS Mock Feed",
+        "advisory": true,
+        "note": "External advisory; stored severity and source are unchanged"
+      }
+    }
+  },
+  {
+    "operation": "Invalid external data rejected",
+    "method": "POST",
+    "url": "http://127.0.0.1:58747/threats/1/enrich",
+    "request_headers": {
+      "Authorization": "Bearer [REDACTED]"
+    },
+    "request": null,
+    "status": 502,
+    "response": {
+      "status": "error",
+      "message": "Threat feed returned invalid data"
+    }
+  },
+  {
+    "operation": "Feed timeout handled",
+    "method": "POST",
+    "url": "http://127.0.0.1:58747/threats/1/enrich",
+    "request_headers": {
+      "Authorization": "Bearer [REDACTED]"
+    },
+    "request": null,
+    "status": 503,
+    "response": {
+      "status": "error",
+      "message": "Threat feed temporarily unavailable or timed out"
+    },
+    "elapsed_ms": 1008.2231999840587
+  },
+  {
+    "operation": "Feed connection failure handled",
+    "method": "POST",
+    "url": "http://127.0.0.1:58747/threats/1/enrich",
+    "request_headers": {
+      "Authorization": "Bearer [REDACTED]"
+    },
+    "request": null,
+    "status": 503,
+    "response": {
+      "status": "error",
+      "message": "Threat feed temporarily unavailable or timed out"
+    }
+  },
+  {
+    "operation": "Cache hit and miss counters",
+    "method": "GET",
+    "url": "http://127.0.0.1:58746/assets/cache/stats",
+    "request_headers": {
+      "Authorization": "Bearer [REDACTED]"
+    },
+    "request": null,
+    "status": 200,
+    "response": {
+      "status": "success",
+      "message": "OK",
+      "data": {
+        "hits": 500,
+        "misses": 511,
+        "invalidations": 10,
+        "evictions": 0,
+        "entries": 1,
+        "ttl_seconds": 2,
+        "capacity": 256,
+        "scope": "one process; other-process writes bounded by TTL"
+      }
+    }
+  },
+  {
+    "operation": "Cache invalidation on update",
+    "method": "PUT",
+    "url": "http://127.0.0.1:58746/assets/1",
+    "request_headers": {
+      "Authorization": "Bearer [REDACTED]"
+    },
+    "request": {
+      "asset_name": "Updated evidence asset"
+    },
+    "status": 200,
+    "response": {
+      "status": "success",
+      "message": "Asset updated successfully",
+      "data": {
+        "id": 1,
+        "asset_name": "Updated evidence asset",
+        "asset_type": "Server",
+        "ip_address": "192.0.2.1",
+        "operating_system": null,
+        "owner_id": 1,
+        "department": "SOC",
+        "location": null,
+        "criticality": "High",
+        "status": "Active"
+      }
+    }
+  },
+  {
+    "operation": "Read fresh value after update",
+    "method": "GET",
+    "url": "http://127.0.0.1:58746/assets/1",
+    "request_headers": {
+      "Authorization": "Bearer [REDACTED]"
+    },
+    "request": null,
+    "status": 200,
+    "response": {
+      "status": "success",
+      "message": "Asset retrieved successfully",
+      "data": {
+        "id": 1,
+        "asset_name": "Updated evidence asset",
+        "asset_type": "Server",
+        "ip_address": "192.0.2.1",
+        "operating_system": null,
+        "owner_id": 1,
+        "department": "SOC",
+        "location": null,
+        "criticality": "High",
+        "status": "Active"
+      }
+    }
+  },
+  {
+    "operation": "Cache invalidation counters after update",
+    "method": "GET",
+    "url": "http://127.0.0.1:58746/assets/cache/stats",
+    "request_headers": {
+      "Authorization": "Bearer [REDACTED]"
+    },
+    "request": null,
+    "status": 200,
+    "response": {
+      "status": "success",
+      "message": "OK",
+      "data": {
+        "hits": 500,
+        "misses": 512,
+        "invalidations": 11,
+        "evictions": 0,
+        "entries": 1,
+        "ttl_seconds": 2,
+        "capacity": 256,
+        "scope": "one process; other-process writes bounded by TTL"
+      }
+    }
+  },
+  {
+    "operation": "Delete invalidates cached snapshot",
+    "method": "DELETE",
+    "url": "http://127.0.0.1:58746/assets/1",
+    "request_headers": {
+      "Authorization": "Bearer [REDACTED]"
+    },
+    "request": null,
+    "status": 200,
+    "response": {
+      "status": "success",
+      "message": "Asset 1 deleted successfully",
+      "data": null
+    }
+  },
+  {
+    "operation": "Deleted cached asset is missing",
+    "method": "GET",
+    "url": "http://127.0.0.1:58746/assets/1",
+    "request_headers": {
+      "Authorization": "Bearer [REDACTED]"
+    },
+    "request": null,
+    "status": 404,
+    "response": {
+      "status": "error",
+      "message": "Asset with id 1 not found"
+    }
+  }
+]

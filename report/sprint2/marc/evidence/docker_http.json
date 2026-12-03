@@ -1,0 +1,163 @@
+[
+  {
+    "service": "assets",
+    "method": "GET",
+    "url": "http://127.0.0.1:6002/health",
+    "status": 200,
+    "response": {
+      "status": "up",
+      "service": "assets",
+      "uptime_seconds": 113.4
+    }
+  },
+  {
+    "service": "assets",
+    "method": "GET",
+    "url": "http://127.0.0.1:6002/ready",
+    "status": 200,
+    "response": {
+      "status": "ready",
+      "service": "assets",
+      "checks": {
+        "database": {
+          "status": "up",
+          "latency_ms": 7.7
+        },
+        "users": {
+          "status": "up",
+          "latency_ms": 29.6
+        }
+      }
+    }
+  },
+  {
+    "service": "threats",
+    "method": "GET",
+    "url": "http://127.0.0.1:6004/health",
+    "status": 200,
+    "response": {
+      "status": "up",
+      "service": "threats",
+      "uptime_seconds": 113.3
+    }
+  },
+  {
+    "service": "threats",
+    "method": "GET",
+    "url": "http://127.0.0.1:6004/ready",
+    "status": 200,
+    "response": {
+      "status": "ready",
+      "service": "threats",
+      "checks": {
+        "database": {
+          "status": "up",
+          "latency_ms": 3.8
+        },
+        "users": {
+          "status": "up",
+          "latency_ms": 9.3
+        }
+      }
+    }
+  },
+  {
+    "service": "vulnerabilities",
+    "method": "GET",
+    "url": "http://127.0.0.1:6007/health",
+    "status": 200,
+    "response": {
+      "status": "up",
+      "service": "vulnerabilities",
+      "uptime_seconds": 113.4
+    }
+  },
+  {
+    "service": "vulnerabilities",
+    "method": "GET",
+    "url": "http://127.0.0.1:6007/ready",
+    "status": 200,
+    "response": {
+      "status": "ready",
+      "service": "vulnerabilities",
+      "checks": {
+        "database": {
+          "status": "up",
+          "latency_ms": 4.1
+        },
+        "assets": {
+          "status": "up",
+          "latency_ms": 8.7
+        },
+        "users": {
+          "status": "up",
+          "latency_ms": 2.4
+        }
+      }
+    }
+  },
+  {
+    "service": "assets",
+    "method": "GET",
+    "url": "http://127.0.0.1:6002/assets/1",
+    "status": 200,
+    "response": {
+      "status": "success",
+      "message": "Asset retrieved successfully",
+      "data": {
+        "id": 1,
+        "asset_name": "Persistent evidence asset",
+        "asset_type": "Server",
+        "ip_address": "192.0.2.50",
+        "operating_system": null,
+        "owner_id": 1,
+        "department": "SOC",
+        "location": null,
+        "criticality": "High",
+        "status": "Active"
+      }
+    }
+  },
+  {
+    "service": "threats",
+    "method": "POST",
+    "url": "http://127.0.0.1:6004/threats/1/enrich",
+    "status": 200,
+    "response": {
+      "status": "success",
+      "message": "Validated external advisory",
+      "data": {
+        "threat_id": 1,
+        "threat_type": "Domain",
+        "threat_value": "example.test",
+        "severity": "High",
+        "confidence": 92,
+        "source": "SIDRMS Mock Feed",
+        "advisory": true,
+        "note": "External advisory; stored severity and source are unchanged"
+      }
+    }
+  },
+  {
+    "service": "assets",
+    "method": "GET",
+    "url": "http://127.0.0.1:6002/assets/1",
+    "status": 200,
+    "response": {
+      "status": "success",
+      "message": "Asset retrieved successfully",
+      "data": {
+        "id": 1,
+        "asset_name": "Persistent evidence asset",
+        "asset_type": "Server",
+        "ip_address": "192.0.2.50",
+        "operating_system": null,
+        "owner_id": 1,
+        "department": "SOC",
+        "location": null,
+        "criticality": "High",
+        "status": "Active"
+      }
+    }
+  }
+]

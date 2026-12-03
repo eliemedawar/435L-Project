@@ -1,0 +1,12 @@
+Marc Bteich | started 2026-12-03T20:40:32.746009+02:00
+Working directory: .
+Command: "C:\Users\User\Desktop\EECE 435L Project\435L-Project\.local\node-v22.23.3-win-x64\node.exe" postman/run_newman_folder.cjs postman/sprint2_marc_status_codes.postman_collection.json "C:\Users\User\Desktop\EECE 435L Project\435L-Project\.local\marc-http-16tna102\private-env.json" "A - operational services" "C:\Users\User\Desktop\EECE 435L Project\435L-Project\report\sprint2\marc\evidence\newman_operational.json"
+Exit code: 0
+
+{
+ "folder": "A - operational services",
+ "requests": 18,
+ "assertions": 36,
+ "failed": 0,
+ "failures": []
+}

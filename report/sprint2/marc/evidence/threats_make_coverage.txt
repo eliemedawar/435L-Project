@@ -1,11 +1,11 @@
-Marc Bteich | 2026-12-03T20:34:11.132334+02:00
+Marc Bteich | started 2026-12-03T20:51:48.574695+02:00
 Working directory: services\threats
 Command: C:/msys64/usr/bin/make.exe coverage
 Exit code: 0
 
 cd ../.. && "/c/Users/User/Desktop/EECE 435L Project/435L-Project/.venv/Scripts/python.exe" -m pytest services/threats/tests -q --cov=services/threats --cov-config=services/threats/coverage.ini \
 	--cov-report=term-missing --cov-report=html:services/threats/target/htmlcov
-.........................................................                [100%]
+..........................................................               [100%]
 =============================== tests coverage ================================
 _______________ coverage: platform win32, python 3.13.3-final-0 _______________
 
@@ -20,4 +20,4 @@ services\threats\service.py       116      0   100%
 -------------------------------------------------------------
 TOTAL                             238     28    88%
 Coverage HTML written to dir services/threats/target/htmlcov
-57 passed in 7.43s
+58 passed in 10.85s
