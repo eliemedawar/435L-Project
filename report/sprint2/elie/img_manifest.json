@@ -1,0 +1,440 @@
+[
+  {
+    "name": "r1_users_help",
+    "caption": "Elie Medawar – Users – Req 1 Makefile – make help lists the targets",
+    "explanation": "",
+    "section": "r1_users"
+  },
+  {
+    "name": "r1_users_build",
+    "caption": "Elie Medawar – Users – Req 1 PyBuilder – make build (clean, run_tests, package, publish)",
+    "explanation": "",
+    "section": "r1_users"
+  },
+  {
+    "name": "r2_users_tests",
+    "caption": "Elie Medawar – Users – Req 2 Pytest – make test (temporary database, all tests)",
+    "explanation": "",
+    "section": "r2_users"
+  },
+  {
+    "name": "r4_users_coverage",
+    "caption": "Elie Medawar – Users – Req 4 Coverage – make coverage (pytest-cov, service code only)",
+    "explanation": "",
+    "section": "r4_users"
+  },
+  {
+    "name": "r4_users_before_cprofile",
+    "caption": "Elie Medawar – Users – Req 4 CPU profiling (cProfile) – before optimization",
+    "explanation": "",
+    "section": "r4_users"
+  },
+  {
+    "name": "r4_users_before_lines",
+    "caption": "Elie Medawar – Users – Req 4 Line profiling (line_profiler) – before optimization",
+    "explanation": "",
+    "section": "r4_users"
+  },
+  {
+    "name": "r4_users_before_memory",
+    "caption": "Elie Medawar – Users – Req 4 Memory profiling (memory_profiler) – before optimization",
+    "explanation": "",
+    "section": "r4_users"
+  },
+  {
+    "name": "r4_users_after_cprofile",
+    "caption": "Elie Medawar – Users – Req 4 CPU profiling (cProfile) – after optimization",
+    "explanation": "",
+    "section": "r4_users"
+  },
+  {
+    "name": "r4_users_after_lines",
+    "caption": "Elie Medawar – Users – Req 4 Line profiling (line_profiler) – after optimization",
+    "explanation": "",
+    "section": "r4_users"
+  },
+  {
+    "name": "r4_users_after_memory",
+    "caption": "Elie Medawar – Users – Req 4 Memory profiling (memory_profiler) – after optimization",
+    "explanation": "",
+    "section": "r4_users"
+  },
+  {
+    "name": "r4_users_summary",
+    "caption": "Elie Medawar – Users – Req 4 Before/after measurements (results/summary.csv)",
+    "explanation": "",
+    "section": "r4_users"
+  },
+  {
+    "name": "r1_incidents_help",
+    "caption": "Elie Medawar – Incidents – Req 1 Makefile – make help lists the targets",
+    "explanation": "",
+    "section": "r1_incidents"
+  },
+  {
+    "name": "r1_incidents_build",
+    "caption": "Elie Medawar – Incidents – Req 1 PyBuilder – make build (clean, run_tests, package, publish)",
+    "explanation": "",
+    "section": "r1_incidents"
+  },
+  {
+    "name": "r2_incidents_tests",
+    "caption": "Elie Medawar – Incidents – Req 2 Pytest – make test (temporary database, all tests)",
+    "explanation": "",
+    "section": "r2_incidents"
+  },
+  {
+    "name": "r4_incidents_coverage",
+    "caption": "Elie Medawar – Incidents – Req 4 Coverage – make coverage (pytest-cov, service code only)",
+    "explanation": "",
+    "section": "r4_incidents"
+  },
+  {
+    "name": "r4_incidents_before_cprofile",
+    "caption": "Elie Medawar – Incidents – Req 4 CPU profiling (cProfile) – before optimization",
+    "explanation": "",
+    "section": "r4_incidents"
+  },
+  {
+    "name": "r4_incidents_before_lines",
+    "caption": "Elie Medawar – Incidents – Req 4 Line profiling (line_profiler) – before optimization",
+    "explanation": "",
+    "section": "r4_incidents"
+  },
+  {
+    "name": "r4_incidents_before_memory",
+    "caption": "Elie Medawar – Incidents – Req 4 Memory profiling (memory_profiler) – before optimization",
+    "explanation": "",
+    "section": "r4_incidents"
+  },
+  {
+    "name": "r4_incidents_after_cprofile",
+    "caption": "Elie Medawar – Incidents – Req 4 CPU profiling (cProfile) – after optimization",
+    "explanation": "",
+    "section": "r4_incidents"
+  },
+  {
+    "name": "r4_incidents_after_lines",
+    "caption": "Elie Medawar – Incidents – Req 4 Line profiling (line_profiler) – after optimization",
+    "explanation": "",
+    "section": "r4_incidents"
+  },
+  {
+    "name": "r4_incidents_after_memory",
+    "caption": "Elie Medawar – Incidents – Req 4 Memory profiling (memory_profiler) – after optimization",
+    "explanation": "",
+    "section": "r4_incidents"
+  },
+  {
+    "name": "r4_incidents_summary",
+    "caption": "Elie Medawar – Incidents – Req 4 Before/after measurements (results/summary.csv)",
+    "explanation": "",
+    "section": "r4_incidents"
+  },
+  {
+    "name": "r1_logs_help",
+    "caption": "Elie Medawar – Logs – Req 1 Makefile – make help lists the targets",
+    "explanation": "",
+    "section": "r1_logs"
+  },
+  {
+    "name": "r1_logs_build",
+    "caption": "Elie Medawar – Logs – Req 1 PyBuilder – make build (clean, run_tests, package, publish)",
+    "explanation": "",
+    "section": "r1_logs"
+  },
+  {
+    "name": "r2_logs_tests",
+    "caption": "Elie Medawar – Logs – Req 2 Pytest – make test (temporary database, all tests)",
+    "explanation": "",
+    "section": "r2_logs"
+  },
+  {
+    "name": "r4_logs_coverage",
+    "caption": "Elie Medawar – Logs – Req 4 Coverage – make coverage (pytest-cov, service code only)",
+    "explanation": "",
+    "section": "r4_logs"
+  },
+  {
+    "name": "r4_logs_before_cprofile",
+    "caption": "Elie Medawar – Logs – Req 4 CPU profiling (cProfile) – before optimization",
+    "explanation": "",
+    "section": "r4_logs"
+  },
+  {
+    "name": "r4_logs_before_lines",
+    "caption": "Elie Medawar – Logs – Req 4 Line profiling (line_profiler) – before optimization",
+    "explanation": "",
+    "section": "r4_logs"
+  },
+  {
+    "name": "r4_logs_before_memory",
+    "caption": "Elie Medawar – Logs – Req 4 Memory profiling (memory_profiler) – before optimization",
+    "explanation": "",
+    "section": "r4_logs"
+  },
+  {
+    "name": "r4_logs_after_cprofile",
+    "caption": "Elie Medawar – Logs – Req 4 CPU profiling (cProfile) – after optimization",
+    "explanation": "",
+    "section": "r4_logs"
+  },
+  {
+    "name": "r4_logs_after_lines",
+    "caption": "Elie Medawar – Logs – Req 4 Line profiling (line_profiler) – after optimization",
+    "explanation": "",
+    "section": "r4_logs"
+  },
+  {
+    "name": "r4_logs_after_memory",
+    "caption": "Elie Medawar – Logs – Req 4 Memory profiling (memory_profiler) – after optimization",
+    "explanation": "",
+    "section": "r4_logs"
+  },
+  {
+    "name": "r4_logs_summary",
+    "caption": "Elie Medawar – Logs – Req 4 Before/after measurements (results/summary.csv)",
+    "explanation": "",
+    "section": "r4_logs"
+  },
+  {
+    "name": "r3_build",
+    "caption": "Elie Medawar – Users, Incidents, Logs – Req 3 Docker – image build (docker compose build)",
+    "explanation": "",
+    "section": "r3"
+  },
+  {
+    "name": "r3_images_ps_ports",
+    "caption": "Elie Medawar – Users, Incidents, Logs – Req 3 Docker – images, running containers and port mapping",
+    "explanation": "",
+    "section": "r3"
+  },
+  {
+    "name": "r3_logs",
+    "caption": "Elie Medawar – Users, Incidents, Logs – Req 3 Docker – container logs",
+    "explanation": "",
+    "section": "r3"
+  },
+  {
+    "name": "r3_stop_restart",
+    "caption": "Elie Medawar – Logs, Incidents – Req 3 Docker – stopping, starting and restarting containers",
+    "explanation": "",
+    "section": "r3"
+  },
+  {
+    "name": "r3_network_volume",
+    "caption": "Elie Medawar – Users, Logs – Req 3 Docker – network and persistent volume",
+    "explanation": "",
+    "section": "r3"
+  },
+  {
+    "name": "r3_secrets",
+    "caption": "Elie Medawar – Users – Req 3 Docker – no secrets in the image, supplied at run time",
+    "explanation": "",
+    "section": "r3"
+  },
+  {
+    "name": "r5_r5_newman_A_04",
+    "caption": "Elie Medawar – Users – Req 5 HTTP status codes – 400: missing required fields",
+    "section": "r5",
+    "service": "Users",
+    "code": 400,
+    "explanation": ""
+  },
+  {
+    "name": "r5_r5_newman_A_05",
+    "caption": "Elie Medawar – Users – Req 5 HTTP status codes – 401: no token",
+    "section": "r5",
+    "service": "Users",
+    "code": 401,
+    "explanation": ""
+  },
+  {
+    "name": "r5_r5_newman_A_06",
+    "caption": "Elie Medawar – Users – Req 5 HTTP status codes – 403: regular user lists all users",
+    "section": "r5",
+    "service": "Users",
+    "code": 403,
+    "explanation": ""
+  },
+  {
+    "name": "r5_r5_newman_A_07",
+    "caption": "Elie Medawar – Users – Req 5 HTTP status codes – 404: unknown username",
+    "section": "r5",
+    "service": "Users",
+    "code": 404,
+    "explanation": ""
+  },
+  {
+    "name": "r5_r5_newman_A_08",
+    "caption": "Elie Medawar – Users – Req 5 HTTP status codes – 500: unexpected server error",
+    "section": "r5",
+    "service": "Users",
+    "code": 500,
+    "explanation": ""
+  },
+  {
+    "name": "r5_r5_newman_A_09",
+    "caption": "Elie Medawar – Incidents – Req 5 HTTP status codes – 400: invalid severity",
+    "section": "r5",
+    "service": "Incidents",
+    "code": 400,
+    "explanation": ""
+  },
+  {
+    "name": "r5_r5_newman_A_10",
+    "caption": "Elie Medawar – Incidents – Req 5 HTTP status codes – 401: no token",
+    "section": "r5",
+    "service": "Incidents",
+    "code": 401,
+    "explanation": ""
+  },
+  {
+    "name": "r5_r5_newman_A_11",
+    "caption": "Elie Medawar – Incidents – Req 5 HTTP status codes – 403: analyst creates an incident",
+    "section": "r5",
+    "service": "Incidents",
+    "code": 403,
+    "explanation": ""
+  },
+  {
+    "name": "r5_r5_newman_A_12",
+    "caption": "Elie Medawar – Incidents – Req 5 HTTP status codes – 404: unknown incident",
+    "section": "r5",
+    "service": "Incidents",
+    "code": 404,
+    "explanation": ""
+  },
+  {
+    "name": "r5_r5_newman_A_13",
+    "caption": "Elie Medawar – Incidents – Req 5 HTTP status codes – 500: unexpected server error",
+    "section": "r5",
+    "service": "Incidents",
+    "code": 500,
+    "explanation": ""
+  },
+  {
+    "name": "r5_r5_newman_A_14",
+    "caption": "Elie Medawar – Incidents – Req 5 HTTP status codes – 503: Assets service down",
+    "section": "r5",
+    "service": "Incidents",
+    "code": 503,
+    "explanation": ""
+  },
+  {
+    "name": "r5_r5_newman_A_15",
+    "caption": "Elie Medawar – Incidents – Req 5 HTTP status codes – 503: readiness with Assets down",
+    "section": "r5",
+    "service": "Incidents",
+    "code": 503,
+    "explanation": ""
+  },
+  {
+    "name": "r5_r5_newman_A_16",
+    "caption": "Elie Medawar – Logs – Req 5 HTTP status codes – 400: search without criteria",
+    "section": "r5",
+    "service": "Logs",
+    "code": 400,
+    "explanation": ""
+  },
+  {
+    "name": "r5_r5_newman_A_17",
+    "caption": "Elie Medawar – Logs – Req 5 HTTP status codes – 401: no token",
+    "section": "r5",
+    "service": "Logs",
+    "code": 401,
+    "explanation": ""
+  },
+  {
+    "name": "r5_r5_newman_A_18",
+    "caption": "Elie Medawar – Logs – Req 5 HTTP status codes – 403: regular user reads audit logs",
+    "section": "r5",
+    "service": "Logs",
+    "code": 403,
+    "explanation": ""
+  },
+  {
+    "name": "r5_r5_newman_A_19",
+    "caption": "Elie Medawar – Logs – Req 5 HTTP status codes – 404: unknown log",
+    "section": "r5",
+    "service": "Logs",
+    "code": 404,
+    "explanation": ""
+  },
+  {
+    "name": "r5_r5_newman_A_20",
+    "caption": "Elie Medawar – Logs – Req 5 HTTP status codes – 500: unexpected server error",
+    "section": "r5",
+    "service": "Logs",
+    "code": 500,
+    "explanation": ""
+  },
+  {
+    "name": "r5_r5_newman_B_02",
+    "caption": "Elie Medawar – Users – Req 5 HTTP status codes – 503: database locked",
+    "section": "r5",
+    "service": "Users",
+    "code": 503,
+    "explanation": ""
+  },
+  {
+    "name": "r5_r5_newman_B_03",
+    "caption": "Elie Medawar – Users – Req 5 HTTP status codes – 503: readiness while the database is locked",
+    "section": "r5",
+    "service": "Users",
+    "code": 503,
+    "explanation": ""
+  },
+  {
+    "name": "r5_r5_newman_B_04",
+    "caption": "Elie Medawar – Logs – Req 5 HTTP status codes – 503: database locked",
+    "section": "r5",
+    "service": "Logs",
+    "code": 503,
+    "explanation": ""
+  },
+  {
+    "name": "r5_r5_newman_B_05",
+    "caption": "Elie Medawar – Logs – Req 5 HTTP status codes – 503: readiness while the database is locked",
+    "section": "r5",
+    "service": "Logs",
+    "code": 503,
+    "explanation": ""
+  },
+  {
+    "name": "r5_database_lock",
+    "caption": "Elie Medawar – Users, Logs – Req 5 HTTP status codes – 503: database held under an exclusive lock",
+    "explanation": "",
+    "section": "r5"
+  },
+  {
+    "name": "r5_server_logs",
+    "caption": "Elie Medawar – Users, Incidents, Logs – Req 5 HTTP status codes – server-side log of the 500s and 503s",
+    "explanation": "",
+    "section": "r5"
+  },
+  {
+    "name": "e1_rate_limit",
+    "caption": "Elie Medawar – Users – Enhancement: Rate limiting – 5 attempts allowed, 6th rejected with 429",
+    "explanation": "",
+    "section": "e1"
+  },
+  {
+    "name": "e1_rate_limit_config",
+    "caption": "Elie Medawar – Users – Enhancement: Rate limiting – configurable limit (3 per 30 s)",
+    "explanation": "",
+    "section": "e1"
+  },
+  {
+    "name": "e2_mfa",
+    "caption": "Elie Medawar – Users – Enhancement: MFA (TOTP) – enrollment, verification and enforcement",
+    "explanation": "",
+    "section": "e2"
+  },
+  {
+    "name": "e3_health",
+    "caption": "Elie Medawar – Users, Incidents, Logs – Enhancement: Health and readiness – healthy and unhealthy states",
+    "explanation": "",
+    "section": "e3"
+  }
+]

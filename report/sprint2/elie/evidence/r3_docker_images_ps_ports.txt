@@ -1,0 +1,20 @@
+$ docker images --format "table {{.Repository}}:{{.Tag}}\t{{.ID}}\t{{.Size}}\t{{.CreatedSince}}" | grep -E "REPOSITORY|sidrms-(users|incidents|logs)"
+REPOSITORY:TAG                          IMAGE ID       SIZE      CREATED
+sidrms-users:2.0                        6534be282de0   224MB     11 minutes ago
+sidrms-incidents:2.0                    005219801393   224MB     11 minutes ago
+sidrms-logs:2.0                         142108a89ebf   224MB     11 minutes ago
+
+$ docker compose ps --format "table {{.Name}}\t{{.Image}}\t{{.Status}}\t{{.Ports}}"
+NAME                          IMAGE                  STATUS                    PORTS
+eece435lproject-incidents-1   sidrms-incidents:2.0   Up 10 minutes (healthy)   0.0.0.0:6003->5003/tcp, [::]:6003->5003/tcp
+eece435lproject-logs-1        sidrms-logs:2.0        Up 10 minutes (healthy)   0.0.0.0:6005->5005/tcp, [::]:6005->5005/tcp
+eece435lproject-users-1       sidrms-users:2.0       Up 10 minutes (healthy)   0.0.0.0:6001->5001/tcp, [::]:6001->5001/tcp
+
+$ docker port eece435lproject-users-1; docker port eece435lproject-incidents-1; docker port eece435lproject-logs-1
+5001/tcp -> 0.0.0.0:6001
+5001/tcp -> [::]:6001
+5003/tcp -> 0.0.0.0:6003
+5003/tcp -> [::]:6003
+5005/tcp -> 0.0.0.0:6005
+5005/tcp -> [::]:6005
+

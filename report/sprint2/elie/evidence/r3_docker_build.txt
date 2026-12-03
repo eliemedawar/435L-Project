@@ -1,0 +1,41 @@
+$ docker compose build users incidents logs
+#31 [users 9/9] RUN useradd --create-home --uid 10001 appuser && mkdir -p /data && chown appuser /data
+#31 DONE 0.3s
+#34 [users] exporting to image
+#34 exporting layers
+#34 exporting layers 0.8s done
+#34 exporting manifest sha256:6c5fb89a7b3984daeec36e694ec21a505fe97072b26735dfb1d5bd1527ad7ac2 done
+#34 exporting config sha256:27b6fe4e5ca3680585582a63394d590ba3a6999f0e6f2b2ff9503d7ebb3ad147 0.0s done
+#34 exporting attestation manifest sha256:79d6eeba3374bf84682e9fd8f824e2559d8a183c428b62bb48f9848eef353d5c 0.0s done
+#34 exporting manifest list sha256:6534be282de0ffd5eee12c134a9e4010127a873b6d5e06bde23ed857164ad5fc 0.0s done
+#34 naming to docker.io/library/sidrms-users:2.0 done
+#34 unpacking to docker.io/library/sidrms-users:2.0
+#34 unpacking to docker.io/library/sidrms-users:2.0 0.2s done
+#34 DONE 1.2s
+#35 [logs] exporting to image
+#35 exporting layers 0.8s done
+#35 exporting manifest sha256:f315b665371859ab72a9ab308b73f2145ff0bd4196078e8c07395e442d3e5eaf 0.0s done
+#35 exporting config sha256:08d14f0d700c4ef24df077a2eba98357e200045248aaddc31c37f1e00a3fd2ee 0.0s done
+#35 exporting attestation manifest sha256:a4d5660aa2012e6217822cb8643e97e8972f8c7c456244f1b45e4700d25b92fa 0.0s done
+#35 exporting manifest list sha256:142108a89ebfd254e1b46d1f4e53cb1396ebda77c37ccf619e61f12ff6d3c1c3 0.0s done
+#35 naming to docker.io/library/sidrms-logs:2.0 done
+#35 unpacking to docker.io/library/sidrms-logs:2.0 0.2s done
+#35 DONE 1.2s
+#36 [incidents] exporting to image
+#36 exporting layers 0.8s done
+#36 exporting manifest sha256:5228df6b6c99466e1cb941dd6bd89fe93c7381830e23177e99d1b33029323f2b 0.0s done
+#36 exporting config sha256:3b1758dcd7a2a53541db2c966a18cde820dea88de5fab19d3d4af0345ca903ec 0.0s done
+#36 exporting attestation manifest sha256:7794a1b58b32299b0901af53d566c2c6041b2b3afa9c77962fca120f91be1bbc 0.0s done
+#36 exporting manifest list sha256:00521980139374e0fffeeebc951b009193961cc85f0178cac1ddb8b10fc7141f 0.0s done
+#36 naming to docker.io/library/sidrms-incidents:2.0 done
+#36 unpacking to docker.io/library/sidrms-incidents:2.0 0.3s done
+#36 DONE 1.2s
+#37 [logs] resolving provenance for metadata file
+#37 DONE 0.0s
+#38 [incidents] resolving provenance for metadata file
+#38 DONE 0.0s
+#39 [users] resolving provenance for metadata file
+#39 DONE 0.0s
+ sidrms-logs:2.0  Built
+ sidrms-users:2.0  Built
+ sidrms-incidents:2.0  Built

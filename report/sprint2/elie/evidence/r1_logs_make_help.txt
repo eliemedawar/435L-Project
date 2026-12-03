@@ -1,0 +1,13 @@
+$ cd services/logs && make help
+help - List the targets
+install - Install runtime + development dependencies (pytest, coverage, profilers, PyBuilder)
+build - PyBuilder: clean, run the tests, package the service (target/dist)
+test - Run this service's pytest suite on a temporary database
+coverage - pytest with line coverage of this service (terminal + target/htmlcov)
+profile - cProfile, line_profiler and memory_profiler on the repeatable workload
+docker-build - Build the container image (build context = repository root)
+docker-run - Run the image alone: secrets from .env, data in the sidrms-data volume, port $(HOST_PORT)->$(PORT)
+docker-logs - Show the container's logs
+docker-stop - Stop and remove the standalone container
+package - Source distribution only (no tests), via PyBuilder
+clean - Remove build output, coverage data and caches

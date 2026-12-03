@@ -1,0 +1,5 @@
+$ docker compose logs --tail 6 users incidents logs
+logs-1   |  * logs service on http://0.0.0.0:5005 (waitress)
+users-1  |  * users service on http://0.0.0.0:5001 (waitress)
+incidents-1  |  * incidents service on http://0.0.0.0:5003 (waitress)
+

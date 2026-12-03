@@ -1,0 +1,227 @@
+$ cd services/users && make coverage
+cd ../.. && "C:/Users/eliem/Desktop/EECE 435L Project/.venv/Scripts/python.exe" -m pytest services/users/tests -q --cov=services/users \
+	--cov-report=term-missing --cov-report=html:services/users/target/htmlcov
+........................................................................ [ 87%]
+..........C:\Users\eliem\AppData\Local\Programs\Python\Python313\Lib\collections\__init__.py:450: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001AE6AA40F40>
+  @classmethod
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\eliem\AppData\Local\Programs\Python\Python313\Lib\collections\__init__.py:450: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001AE6A8F45E0>
+  @classmethod
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\eliem\AppData\Local\Programs\Python\Python313\Lib\collections\__init__.py:450: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001AE6AA414E0>
+  @classmethod
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\eliem\AppData\Local\Programs\Python\Python313\Lib\collections\__init__.py:450: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001AE6A72E890>
+  @classmethod
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\eliem\AppData\Local\Programs\Python\Python313\Lib\collections\__init__.py:450: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001AE6AACD8A0>
+  @classmethod
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\eliem\AppData\Local\Programs\Python\Python313\Lib\collections\__init__.py:450: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001AE6AB66980>
+  @classmethod
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\eliem\AppData\Local\Programs\Python\Python313\Lib\collections\__init__.py:450: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001AE6AB64400>
+  @classmethod
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\eliem\AppData\Local\Programs\Python\Python313\Lib\collections\__init__.py:450: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001AE6AB656C0>
+  @classmethod
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\eliem\AppData\Local\Programs\Python\Python313\Lib\collections\__init__.py:450: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001AE6AA422F0>
+  @classmethod
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\eliem\AppData\Local\Programs\Python\Python313\Lib\collections\__init__.py:450: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001AE6AA432E0>
+  @classmethod
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\eliem\AppData\Local\Programs\Python\Python313\Lib\collections\__init__.py:450: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001AE6AA43D30>
+  @classmethod
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\eliem\AppData\Local\Programs\Python\Python313\Lib\collections\__init__.py:450: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001AE6AACF100>
+  @classmethod
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\eliem\AppData\Local\Programs\Python\Python313\Lib\collections\__init__.py:450: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001AE6AB64040>
+  @classmethod
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\eliem\AppData\Local\Programs\Python\Python313\Lib\collections\__init__.py:450: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001AE6AB64D60>
+  @classmethod
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\eliem\AppData\Local\Programs\Python\Python313\Lib\collections\__init__.py:450: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001AE6AA425C0>
+  @classmethod
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\eliem\AppData\Local\Programs\Python\Python313\Lib\collections\__init__.py:450: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001AE6AB671F0>
+  @classmethod
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\eliem\AppData\Local\Programs\Python\Python313\Lib\collections\__init__.py:450: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001AE6ACE5120>
+  @classmethod
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\eliem\AppData\Local\Programs\Python\Python313\Lib\collections\__init__.py:450: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001AE6AB65C60>
+  @classmethod
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\eliem\AppData\Local\Programs\Python\Python313\Lib\collections\__init__.py:450: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001AE6ACE62F0>
+  @classmethod
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\eliem\AppData\Local\Programs\Python\Python313\Lib\collections\__init__.py:450: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001AE6BDF1D50>
+  @classmethod
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\eliem\AppData\Local\Programs\Python\Python313\Lib\collections\__init__.py:450: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001AE6AB65990>
+  @classmethod
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\eliem\AppData\Local\Programs\Python\Python313\Lib\collections\__init__.py:450: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001AE6ACE44F0>
+  @classmethod
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\eliem\AppData\Local\Programs\Python\Python313\Lib\collections\__init__.py:450: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001AE6ACE5990>
+  @classmethod
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\eliem\AppData\Local\Programs\Python\Python313\Lib\collections\__init__.py:450: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001AE6ACE6E30>
+  @classmethod
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\eliem\AppData\Local\Programs\Python\Python313\Lib\collections\__init__.py:450: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001AE6ACE7100>
+  @classmethod
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\eliem\AppData\Local\Programs\Python\Python313\Lib\collections\__init__.py:450: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001AE6BDF25C0>
+  @classmethod
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\eliem\AppData\Local\Programs\Python\Python313\Lib\collections\__init__.py:450: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001AE6AACD4E0>
+  @classmethod
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\eliem\AppData\Local\Programs\Python\Python313\Lib\collections\__init__.py:450: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001AE6BDF2E30>
+  @classmethod
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\eliem\AppData\Local\Programs\Python\Python313\Lib\collections\__init__.py:450: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001AE6BE80400>
+  @classmethod
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\eliem\AppData\Local\Programs\Python\Python313\Lib\collections\__init__.py:450: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001AE6BE827A0>
+  @classmethod
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\eliem\AppData\Local\Programs\Python\Python313\Lib\collections\__init__.py:450: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001AE6BE83F10>
+  @classmethod
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\eliem\AppData\Local\Programs\Python\Python313\Lib\collections\__init__.py:450: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001AE6BDF35B0>
+  @classmethod
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\eliem\AppData\Local\Programs\Python\Python313\Lib\collections\__init__.py:450: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001AE6BE81990>
+  @classmethod
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\eliem\AppData\Local\Programs\Python\Python313\Lib\collections\__init__.py:450: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001AE6BF806D0>
+  @classmethod
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\eliem\AppData\Local\Programs\Python\Python313\Lib\collections\__init__.py:450: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001AE6BE80B80>
+  @classmethod
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\eliem\AppData\Local\Programs\Python\Python313\Lib\collections\__init__.py:450: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001AE6BE83010>
+  @classmethod
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\eliem\AppData\Local\Programs\Python\Python313\Lib\collections\__init__.py:450: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001AE6BF814E0>
+  @classmethod
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+                                                               [100%]C:\Users\eliem\Desktop\EECE 435L Project\.venv\Lib\site-packages\_pytest\unraisableexception.py:33: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001AE6AA418A0>
+  gc.collect()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\eliem\Desktop\EECE 435L Project\.venv\Lib\site-packages\_pytest\unraisableexception.py:33: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001AE6AB67100>
+  gc.collect()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\eliem\Desktop\EECE 435L Project\.venv\Lib\site-packages\_pytest\unraisableexception.py:33: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001AE6ACE45E0>
+  gc.collect()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\eliem\Desktop\EECE 435L Project\.venv\Lib\site-packages\_pytest\unraisableexception.py:33: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001AE6BE836A0>
+  gc.collect()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+
+============================== warnings summary ===============================
+services/users/tests/test_enhancements.py::TestMfa::test_malformed_codes[abcdef]
+  C:\Users\eliem\Desktop\EECE 435L Project\.venv\Lib\site-packages\sqlalchemy\util\langhelpers.py:527: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001AE6AA42E30>
+    ctr = cls.__dict__.get("__init__", False)
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+services/users/tests/test_enhancements.py::TestMfa::test_malformed_codes[abcdef]
+  C:\Users\eliem\Desktop\EECE 435L Project\.venv\Lib\site-packages\sqlalchemy\util\langhelpers.py:527: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001AE6AACD5D0>
+    ctr = cls.__dict__.get("__init__", False)
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+services/users/tests/test_enhancements.py::TestMfa::test_malformed_codes[abcdef]
+  C:\Users\eliem\Desktop\EECE 435L Project\.venv\Lib\site-packages\sqlalchemy\util\langhelpers.py:527: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001AE6AACE7A0>
+    ctr = cls.__dict__.get("__init__", False)
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+services/users/tests/test_enhancements.py::TestMfa::test_malformed_codes[abcdef]
+  C:\Users\eliem\Desktop\EECE 435L Project\.venv\Lib\site-packages\sqlalchemy\util\langhelpers.py:527: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001AE6AB66020>
+    ctr = cls.__dict__.get("__init__", False)
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+services/users/tests/test_service.py::TestRegister::test_duplicate_email
+  C:\Users\eliem\Desktop\EECE 435L Project\.venv\Lib\site-packages\werkzeug\routing\rules.py:836: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001AE6AA42890>
+    code = compile(module, "<werkzeug routing>", "exec")
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+services/users/tests/test_service.py::TestRegister::test_duplicate_email
+  C:\Users\eliem\Desktop\EECE 435L Project\.venv\Lib\site-packages\werkzeug\routing\rules.py:836: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001AE6AB674C0>
+    code = compile(module, "<werkzeug routing>", "exec")
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+services/users/tests/test_service.py::TestRegister::test_duplicate_email
+  C:\Users\eliem\Desktop\EECE 435L Project\.venv\Lib\site-packages\werkzeug\routing\rules.py:836: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001AE6ACE4C70>
+    code = compile(module, "<werkzeug routing>", "exec")
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+services/users/tests/test_service.py::TestQueries::test_stats_counts_by_role_and_status
+  C:\Users\eliem\AppData\Local\Programs\Python\Python313\Lib\ast.py:301: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001AE6AACE4D0>
+    yield item
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+services/users/tests/test_service.py::TestQueries::test_stats_counts_by_role_and_status
+  C:\Users\eliem\AppData\Local\Programs\Python\Python313\Lib\ast.py:301: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001AE6BDF17B0>
+    yield item
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+services/users/tests/test_service.py::TestQueries::test_stats_counts_by_role_and_status
+  C:\Users\eliem\AppData\Local\Programs\Python\Python313\Lib\ast.py:301: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001AE6BDF3D30>
+    yield item
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+services/users/tests/test_service.py::TestQueries::test_stats_counts_by_role_and_status
+  C:\Users\eliem\AppData\Local\Programs\Python\Python313\Lib\ast.py:301: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001AE6BE81300>
+    yield item
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+services/users/tests/test_service.py::TestQueries::test_stats_counts_by_role_and_status
+  C:\Users\eliem\AppData\Local\Programs\Python\Python313\Lib\ast.py:301: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001AE6BE82020>
+    yield item
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+services/users/tests/test_service.py::TestQueries::test_stats_counts_by_role_and_status
+  C:\Users\eliem\AppData\Local\Programs\Python\Python313\Lib\ast.py:301: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001AE6BE83790>
+    yield item
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+services/users/tests/test_service.py::TestQueries::test_stats_counts_by_role_and_status
+  C:\Users\eliem\AppData\Local\Programs\Python\Python313\Lib\ast.py:301: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001AE6BF80E50>
+    yield item
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.13.3-final-0 _______________
+
+Name                         Stmts   Miss  Cover   Missing
+----------------------------------------------------------
+services\users\__init__.py       0      0   100%
+services\users\app.py            9      9     0%   2-12
+services\users\routes.py        89      3    97%   94, 103, 110
+services\users\service.py      250     25    90%   75, 81, 117-119, 133, 178-179, 181-184, 193-194, 216-218, 225-228, 236, 309, 311, 327
+----------------------------------------------------------
+TOTAL                          348     37    89%
+Coverage HTML written to dir services/users/target/htmlcov
+82 passed, 14 warnings in 17.83s

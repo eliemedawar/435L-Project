@@ -1,0 +1,25 @@
+$ RATE_LIMIT_LOGIN=3/30 FAULT_INJECTION=1 docker compose up -d users   # same image, stricter limit from configuration
+ Container eece435lproject-users-1  Starting
+ Container eece435lproject-users-1  Started
+
+$ docker compose exec users printenv RATE_LIMIT_LOGIN
+3/30
+
+$ curl -s -w ' -> HTTP %{http_code}' -X POST localhost:6001/users/login -H 'Content-Type: application/json' -d '{"username": "lara", "password": "Wrong!Passw0rd"}'   # attempt 1
+{"status":"error","message":"Invalid username/email or password"}
+ -> HTTP 401
+
+$ curl -s -w ' -> HTTP %{http_code}' -X POST localhost:6001/users/login -H 'Content-Type: application/json' -d '{"username": "lara", "password": "Wrong!Passw0rd"}'   # attempt 2
+{"status":"error","message":"Invalid username/email or password"}
+ -> HTTP 401
+
+$ curl -s -w ' -> HTTP %{http_code}' -X POST localhost:6001/users/login -H 'Content-Type: application/json' -d '{"username": "lara", "password": "Wrong!Passw0rd"}'   # attempt 3
+{"status":"error","message":"Invalid username/email or password"}
+ -> HTTP 401
+
+$ curl -s -w ' -> HTTP %{http_code}' -X POST localhost:6001/users/login -H 'Content-Type: application/json' -d '{"username": "lara", "password": "Wrong!Passw0rd"}'   # attempt 4
+{"status":"error","message":"Too many login attempts. Try again in 30 seconds"}
+ -> HTTP 429
+
+$ FAULT_INJECTION=1 docker compose up -d users   # back to the default 5/60
+ Container eece435lproject-users-1  Started

@@ -1,0 +1,32 @@
+$ cd services/users && make build      # runs PyBuilder: clean, run_tests, package, publish
+../../.venv/Scripts/pyb.exe -C
+PyBuilder version 0.13.25
+Build started at 2026-12-03 19:04:06
+------------------------------------------------------------
+[INFO]  Building sidrms-users version 2.0.0
+[INFO]  Executing build in c:\users\eliem\desktop\eece 435l project\services\users
+[INFO]  Going to execute tasks: clean, run_tests, publish
+[INFO]  Removing target directory c:\users\eliem\desktop\eece 435l project\services\users\target
+[INFO]  Running: -m pytest services/users/tests -q (from C:\Users\eliem\Desktop\EECE 435L Project)
+[INFO]  ........................................................................ [ 87%]
+[INFO]  ..........                                                               [100%]
+[INFO]  82 passed in 17.40s
+[INFO]  Building distribution in c:\users\eliem\desktop\eece 435l project\services\users\target\dist\sidrms-users-2.0.0
+[INFO]  Copying scripts to c:\users\eliem\desktop\eece 435l project\services\users\target\dist\sidrms-users-2.0.0\scripts
+[INFO]  Writing setup.py as c:\users\eliem\desktop\eece 435l project\services\users\target\dist\sidrms-users-2.0.0\setup.py
+[INFO]  Building binary distribution in c:\users\eliem\desktop\eece 435l project\services\users\target\dist\sidrms-users-2.0.0
+[INFO]  Running Twine check for generated artifacts
+------------------------------------------------------------
+BUILD SUCCESSFUL
+------------------------------------------------------------
+Build Summary
+             Project: sidrms-users
+             Version: 2.0.0
+      Base directory: c:\users\eliem\desktop\eece 435l project\services\users
+        Environments: 
+               Tasks: clean [1629 ms] run_tests [18686 ms] prepare [52149 ms] compile_sources [0 ms] run_unit_tests [0 ms] package [39 ms] run_integration_tests [0 ms] verify [0 ms] publish [5000 ms]
+Build finished at 2026-12-03 19:05:25
+Build took 79 seconds (79130 ms)
+
+$ ls target/dist/sidrms-users-2.0.0/dist
+sidrms_users-2.0.0.tar.gz

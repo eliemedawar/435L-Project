@@ -1,0 +1,42 @@
+$ cd services/logs && make test
+cd ../.. && "C:/Users/eliem/Desktop/EECE 435L Project/.venv/Scripts/python.exe" -m pytest services/logs/tests -v
+============================= test session starts =============================
+platform win32 -- Python 3.13.3, pytest-8.4.2, pluggy-1.7.0 -- C:\Users\eliem\Desktop\EECE 435L Project\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\eliem\Desktop\EECE 435L Project
+plugins: cov-7.0.0
+collecting ... collected 31 items
+
+services/logs/tests/test_logs.py::TestValidator::test_action_is_normalized_to_upper_case PASSED [  3%]
+services/logs/tests/test_logs.py::TestValidator::test_invalid_actions[ab] PASSED [  6%]
+services/logs/tests/test_logs.py::TestValidator::test_invalid_actions[drop table;] PASSED [  9%]
+services/logs/tests/test_logs.py::TestValidator::test_invalid_actions[1STARTS_WITH_DIGIT] PASSED [ 12%]
+services/logs/tests/test_logs.py::TestValidator::test_invalid_actions[xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx] PASSED [ 16%]
+services/logs/tests/test_logs.py::TestValidator::test_invalid_actions[None] PASSED [ 19%]
+services/logs/tests/test_logs.py::TestValidator::test_related_service_must_be_one_of_the_nine PASSED [ 22%]
+services/logs/tests/test_logs.py::TestValidator::test_bad_dates[17/10/2026] PASSED [ 25%]
+services/logs/tests/test_logs.py::TestValidator::test_bad_dates[2026-13-01] PASSED [ 29%]
+services/logs/tests/test_logs.py::TestValidator::test_bad_dates[] PASSED [ 32%]
+services/logs/tests/test_logs.py::TestValidator::test_bad_dates[None] PASSED [ 35%]
+services/logs/tests/test_logs.py::TestCreate::test_admin_record_keeps_a_username_snapshot PASSED [ 38%]
+services/logs/tests/test_logs.py::TestCreate::test_admin_must_name_a_user PASSED [ 41%]
+services/logs/tests/test_logs.py::TestCreate::test_services_may_log_without_a_user PASSED [ 45%]
+services/logs/tests/test_logs.py::TestCreate::test_invalid_records[change0-does not exist] PASSED [ 48%]
+services/logs/tests/test_logs.py::TestCreate::test_invalid_records[change1-must be an integer] PASSED [ 51%]
+services/logs/tests/test_logs.py::TestCreate::test_invalid_records[change2-must be an integer] PASSED [ 54%]
+services/logs/tests/test_logs.py::TestCreate::test_invalid_records[change3-Invalid severity] PASSED [ 58%]
+services/logs/tests/test_logs.py::TestCreate::test_invalid_records[change4-Unexpected field] PASSED [ 61%]
+services/logs/tests/test_logs.py::TestQueriesAndProtection::test_search_filters_are_combined PASSED [ 64%]
+services/logs/tests/test_logs.py::TestQueriesAndProtection::test_search_by_date_and_range PASSED [ 67%]
+services/logs/tests/test_logs.py::TestQueriesAndProtection::test_bad_searches[params0-at least one] PASSED [ 70%]
+services/logs/tests/test_logs.py::TestQueriesAndProtection::test_bad_searches[params1-Unexpected] PASSED [ 74%]
+services/logs/tests/test_logs.py::TestQueriesAndProtection::test_bad_searches[params2-Invalid severity] PASSED [ 77%]
+services/logs/tests/test_logs.py::TestQueriesAndProtection::test_logs_by_user_is_empty_for_a_user_without_logs PASSED [ 80%]
+services/logs/tests/test_logs.py::TestQueriesAndProtection::test_records_cannot_be_modified PASSED [ 83%]
+services/logs/tests/test_logs.py::TestQueriesAndProtection::test_delete_is_itself_audited PASSED [ 87%]
+services/logs/tests/test_logs.py::TestQueriesAndProtection::test_deleting_a_user_keeps_their_history PASSED [ 90%]
+services/logs/tests/test_logs.py::TestQueriesAndProtection::test_stats PASSED [ 93%]
+services/logs/tests/test_logs.py::TestHttp::test_status_codes PASSED     [ 96%]
+services/logs/tests/test_logs.py::TestHttp::test_service_key_can_log_a_failed_login_without_a_user PASSED [100%]
+
+============================= 31 passed in 6.53s ==============================

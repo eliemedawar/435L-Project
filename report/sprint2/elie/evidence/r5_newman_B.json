@@ -1,0 +1,186 @@
+{
+  "source": "Actual Newman (Postman runtime) execution; secrets redacted",
+  "collection": "sprint2_elie_status_codes.postman_collection.json",
+  "folder": "B – 503 with the database locked",
+  "executed_at": "2026-12-03T17:15:06.929Z",
+  "requests": {
+    "total": 5,
+    "pending": 0,
+    "failed": 0
+  },
+  "assertions": {
+    "total": 14,
+    "pending": 0,
+    "failed": 0
+  },
+  "failures": [],
+  "records": [
+    {
+      "name": "Users – 200 – Setup: log in as admin",
+      "method": "POST",
+      "url": "http://localhost:6001/users/login",
+      "request_headers": {
+        "Content-Type": "application/json",
+        "User-Agent": "PostmanRuntime/7.39.1",
+        "Accept": "*/*",
+        "Cache-Control": "no-cache",
+        "Postman-Token": "[REDACTED]",
+        "Host": "localhost:6001",
+        "Accept-Encoding": "gzip, deflate, br",
+        "Connection": "keep-alive",
+        "Content-Length": "66"
+      },
+      "request": {
+        "username": "admin",
+        "password": "[REDACTED]"
+      },
+      "status": 200,
+      "status_text": "OK",
+      "response_time_ms": 228,
+      "response_headers": {
+        "Content-Type": "application/json"
+      },
+      "response": {
+        "status": "success",
+        "message": "Login successful",
+        "data": {
+          "token": "[REDACTED]",
+          "token_type": "[REDACTED]",
+          "user": {
+            "id": 1,
+            "full_name": "Elie Medawar",
+            "username": "admin",
+            "email": "admin@corp.test",
+            "department": "Security",
+            "role": "admin",
+            "account_status": "Active",
+            "created_at": "2026-12-03T17:10:00Z",
+            "last_login": "2026-12-03T17:14:40Z",
+            "mfa_enabled": false
+          }
+        }
+      },
+      "error": null
+    },
+    {
+      "name": "Users – 503 – database locked",
+      "method": "GET",
+      "url": "http://localhost:6001/users",
+      "request_headers": {
+        "Authorization": "[REDACTED]",
+        "User-Agent": "PostmanRuntime/7.39.1",
+        "Accept": "*/*",
+        "Cache-Control": "no-cache",
+        "Postman-Token": "[REDACTED]",
+        "Host": "localhost:6001",
+        "Accept-Encoding": "gzip, deflate, br",
+        "Connection": "keep-alive"
+      },
+      "request": null,
+      "status": 503,
+      "status_text": "SERVICE UNAVAILABLE",
+      "response_time_ms": 5024,
+      "response_headers": {
+        "Content-Type": "application/json"
+      },
+      "response": {
+        "status": "error",
+        "message": "Service temporarily unavailable: the database cannot be reached. Try again later"
+      },
+      "error": null
+    },
+    {
+      "name": "Users – 503 – readiness while the database is locked",
+      "method": "GET",
+      "url": "http://localhost:6001/ready",
+      "request_headers": {
+        "User-Agent": "PostmanRuntime/7.39.1",
+        "Accept": "*/*",
+        "Cache-Control": "no-cache",
+        "Postman-Token": "[REDACTED]",
+        "Host": "localhost:6001",
+        "Accept-Encoding": "gzip, deflate, br",
+        "Connection": "keep-alive"
+      },
+      "request": null,
+      "status": 503,
+      "status_text": "SERVICE UNAVAILABLE",
+      "response_time_ms": 5019,
+      "response_headers": {
+        "Content-Type": "application/json"
+      },
+      "response": {
+        "status": "not ready",
+        "service": "users",
+        "checks": {
+          "database": {
+            "status": "down",
+            "error": "database unreachable"
+          }
+        },
+        "message": "Service unavailable: database down"
+      },
+      "error": null
+    },
+    {
+      "name": "Logs – 503 – database locked",
+      "method": "GET",
+      "url": "http://localhost:6005/logs",
+      "request_headers": {
+        "Authorization": "[REDACTED]",
+        "User-Agent": "PostmanRuntime/7.39.1",
+        "Accept": "*/*",
+        "Cache-Control": "no-cache",
+        "Postman-Token": "[REDACTED]",
+        "Host": "localhost:6005",
+        "Accept-Encoding": "gzip, deflate, br",
+        "Connection": "keep-alive"
+      },
+      "request": null,
+      "status": 503,
+      "status_text": "SERVICE UNAVAILABLE",
+      "response_time_ms": 5029,
+      "response_headers": {
+        "Content-Type": "application/json"
+      },
+      "response": {
+        "status": "error",
+        "message": "Service temporarily unavailable: the database cannot be reached. Try again later"
+      },
+      "error": null
+    },
+    {
+      "name": "Logs – 503 – readiness while the database is locked",
+      "method": "GET",
+      "url": "http://localhost:6005/ready",
+      "request_headers": {
+        "User-Agent": "PostmanRuntime/7.39.1",
+        "Accept": "*/*",
+        "Cache-Control": "no-cache",
+        "Postman-Token": "[REDACTED]",
+        "Host": "localhost:6005",
+        "Accept-Encoding": "gzip, deflate, br",
+        "Connection": "keep-alive"
+      },
+      "request": null,
+      "status": 503,
+      "status_text": "SERVICE UNAVAILABLE",
+      "response_time_ms": 5022,
+      "response_headers": {
+        "Content-Type": "application/json"
+      },
+      "response": {
+        "status": "not ready",
+        "service": "logs",
+        "checks": {
+          "database": {
+            "status": "down",
+            "error": "database unreachable"
+          }
+        },
+        "message": "Service unavailable: database down"
+      },
+      "error": null
+    }
+  ]
+}

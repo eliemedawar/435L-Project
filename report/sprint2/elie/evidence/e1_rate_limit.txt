@@ -1,0 +1,47 @@
+$ python report/sprint2/elie/demo_enhancements.py ratelimit
+RATE LIMITING – Users service, POST /users/login (default 5 attempts per 60 s per client + account)
+
+>>> attempt 1: wrong password for 'nadia'
+    POST http://localhost:6001/users/login
+    request body: {"username": "nadia", "password": "[REDACTED]"}
+<<< HTTP 401 UNAUTHORIZED  (212 ms)
+    {"status": "error", "message": "Invalid username/email or password"}
+
+>>> attempt 2: wrong password for 'nadia'
+    POST http://localhost:6001/users/login
+    request body: {"username": "nadia", "password": "[REDACTED]"}
+<<< HTTP 401 UNAUTHORIZED  (183 ms)
+    {"status": "error", "message": "Invalid username/email or password"}
+
+>>> attempt 3: wrong password for 'nadia'
+    POST http://localhost:6001/users/login
+    request body: {"username": "nadia", "password": "[REDACTED]"}
+<<< HTTP 401 UNAUTHORIZED  (177 ms)
+    {"status": "error", "message": "Invalid username/email or password"}
+
+>>> attempt 4: wrong password for 'nadia'
+    POST http://localhost:6001/users/login
+    request body: {"username": "nadia", "password": "[REDACTED]"}
+<<< HTTP 401 UNAUTHORIZED  (178 ms)
+    {"status": "error", "message": "Invalid username/email or password"}
+
+>>> attempt 5: wrong password for 'nadia'
+    POST http://localhost:6001/users/login
+    request body: {"username": "nadia", "password": "[REDACTED]"}
+<<< HTTP 401 UNAUTHORIZED  (175 ms)
+    {"status": "error", "message": "Invalid username/email or password"}
+
+>>> attempt 6 (correct password, but the limit is reached)
+    POST http://localhost:6001/users/login
+    request body: {"username": "nadia", "password": "[REDACTED]"}
+<<< HTTP 429 TOO MANY REQUESTS  Retry-After: 60  (21 ms)
+    {"status": "error", "message": "Too many login attempts. Try again in 60 seconds"}
+
+>>> another account from the same client is not affected
+    POST http://localhost:6001/users/login
+    request body: {"username": "rami", "password": "[REDACTED]"}
+<<< HTTP 200 OK  (182 ms)
+    {"status": "success", "message": "Login successful"}
+
+>>> audit trail: GET http://localhost:6005/logs/search?action=RATE_LIMITED
+<<< HTTP 200: 1 RATE_LIMITED record(s); latest: Too many login requests from 172.19.0.1 (limit 5 per 60s)

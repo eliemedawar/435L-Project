@@ -1,0 +1,36 @@
+$ cd services/incidents && make test
+cd ../.. && "C:/Users/eliem/Desktop/EECE 435L Project/.venv/Scripts/python.exe" -m pytest services/incidents/tests -v
+============================= test session starts =============================
+platform win32 -- Python 3.13.3, pytest-8.4.2, pluggy-1.7.0 -- C:\Users\eliem\Desktop\EECE 435L Project\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\eliem\Desktop\EECE 435L Project
+plugins: cov-7.0.0
+collecting ... collected 25 items
+
+services/incidents/tests/test_incidents.py::TestWorkflow::test_full_lifecycle_sets_resolved_at PASSED [  4%]
+services/incidents/tests/test_incidents.py::TestWorkflow::test_steps_cannot_be_skipped_or_reversed[Mitigated] PASSED [  8%]
+services/incidents/tests/test_incidents.py::TestWorkflow::test_steps_cannot_be_skipped_or_reversed[Resolved] PASSED [ 12%]
+services/incidents/tests/test_incidents.py::TestWorkflow::test_steps_cannot_be_skipped_or_reversed[Closed] PASSED [ 16%]
+services/incidents/tests/test_incidents.py::TestWorkflow::test_steps_cannot_be_skipped_or_reversed[Open] PASSED [ 20%]
+services/incidents/tests/test_incidents.py::TestWorkflow::test_investigation_needs_an_analyst PASSED [ 24%]
+services/incidents/tests/test_incidents.py::TestWorkflow::test_closed_is_final PASSED [ 28%]
+services/incidents/tests/test_incidents.py::TestWorkflow::test_unknown_status PASSED [ 32%]
+services/incidents/tests/test_incidents.py::TestCreate::test_reporter_comes_from_the_token PASSED [ 36%]
+services/incidents/tests/test_incidents.py::TestCreate::test_unknown_asset_is_rejected PASSED [ 40%]
+services/incidents/tests/test_incidents.py::TestCreate::test_assets_service_down_is_503 PASSED [ 44%]
+services/incidents/tests/test_incidents.py::TestCreate::test_invalid_input[change0-Invalid severity] PASSED [ 48%]
+services/incidents/tests/test_incidents.py::TestCreate::test_invalid_input[change1-Invalid category] PASSED [ 52%]
+services/incidents/tests/test_incidents.py::TestCreate::test_invalid_input[change2-positive integer] PASSED [ 56%]
+services/incidents/tests/test_incidents.py::TestCreate::test_invalid_input[change3-positive integer] PASSED [ 60%]
+services/incidents/tests/test_incidents.py::TestCreate::test_invalid_input[change4-Unexpected field] PASSED [ 64%]
+services/incidents/tests/test_incidents.py::TestAssignAndAccess::test_assignment_notifies_the_analyst PASSED [ 68%]
+services/incidents/tests/test_incidents.py::TestAssignAndAccess::test_only_analysts_can_be_assigned PASSED [ 72%]
+services/incidents/tests/test_incidents.py::TestAssignAndAccess::test_users_service_down_is_503 PASSED [ 76%]
+services/incidents/tests/test_incidents.py::TestAssignAndAccess::test_missing_incident PASSED [ 80%]
+services/incidents/tests/test_incidents.py::TestAssignAndAccess::test_reporter_and_assigned_analyst_can_read_others_cannot PASSED [ 84%]
+services/incidents/tests/test_incidents.py::TestAssignAndAccess::test_notes_keep_order_and_stop_when_closed PASSED [ 88%]
+services/incidents/tests/test_incidents.py::TestAssignAndAccess::test_stats PASSED [ 92%]
+services/incidents/tests/test_incidents.py::TestHttp::test_status_codes PASSED [ 96%]
+services/incidents/tests/test_incidents.py::TestHttp::test_ready_is_503_when_required_services_are_down PASSED [100%]
+
+============================= 25 passed in 24.10s =============================

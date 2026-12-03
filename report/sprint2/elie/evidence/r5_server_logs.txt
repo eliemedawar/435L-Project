@@ -1,0 +1,17 @@
+$ docker compose logs users incidents logs | grep -A4 "Unhandled error"   # server-side record of the deliberate 500s
+logs-1   | ERROR:logs:Unhandled error
+users-1  | ERROR:users:Unhandled error
+users-1  | Traceback (most recent call last):
+logs-1   | Traceback (most recent call last):
+users-1  |   File "/usr/local/lib/python3.13/site-packages/flask/app.py", line 915, in full_dispatch_request
+logs-1   |   File "/usr/local/lib/python3.13/site-packages/flask/app.py", line 915, in full_dispatch_request
+--
+incidents-1  | ERROR:incidents:Unhandled error
+incidents-1  | Traceback (most recent call last):
+incidents-1  |   File "/usr/local/lib/python3.13/site-packages/flask/app.py", line 915, in full_dispatch_request
+incidents-1  |     rv = self.preprocess_request()
+incidents-1  |   File "/usr/local/lib/python3.13/site-packages/flask/app.py", line 1291, in preprocess_request
+
+$ docker compose logs users logs | grep "Database unavailable"   # server-side record of the 503s
+logs-1   | ERROR:logs:Database unavailable: database is locked
+users-1  | ERROR:users:Database unavailable: database is locked

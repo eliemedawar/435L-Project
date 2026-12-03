@@ -1,0 +1,58 @@
+$ python report/sprint2/elie/demo_enhancements.py mfa
+MULTI-FACTOR AUTHENTICATION (TOTP) – Users service
+
+    password-only admin token claims: {'mfa': False, 'user_id': 1, 'username': 'admin', 'role': 'admin', 'exp': 1796321825}
+
+>>> 1. enrollment: POST /users/mfa/setup
+    POST http://localhost:6001/users/mfa/setup
+<<< HTTP 200 OK  (13 ms)
+    {"status": "success", "message": "MFA secret created. Confirm it with POST /users/mfa/verify", "data": {"secret": "LCUL************************EGIB", "otpauth_uri": "otpauth://totp/SIDRMS:admin%40corp.test?secret=LCUL************************EGIB&issuer=SIDRMS", "digits": 6, "period_seconds": 30, "next_step": "Add the secret to an authenticator app, then POST /users/mfa/verify with a code"}}
+
+>>> 2. wrong confirmation code
+    POST http://localhost:6001/users/mfa/verify
+    request body: {"otp": "000000"}
+<<< HTTP 400 BAD REQUEST  (11 ms)
+    {"status": "error", "message": "Invalid code: check the authenticator app and the device clock"}
+
+>>> 3. confirmation with the app's current code
+    POST http://localhost:6001/users/mfa/verify
+    request body: {"otp": "132875"}
+<<< HTTP 200 OK  (23 ms)
+    {"status": "success", "message": "MFA enabled: future logins need a code from the authenticator app"}
+
+>>> 4. login with the password only
+    POST http://localhost:6001/users/login
+    request body: {"username": "admin", "password": "[REDACTED]"}
+<<< HTTP 401 UNAUTHORIZED  (191 ms)
+    {"status": "error", "message": "Multi-factor authentication code required: send 'otp' with the login"}
+
+>>> 5. login with a wrong code
+    POST http://localhost:6001/users/login
+    request body: {"username": "admin", "password": "[REDACTED]", "otp": "123456"}
+<<< HTTP 401 UNAUTHORIZED  (194 ms)
+    {"status": "error", "message": "Invalid multi-factor authentication code"}
+
+>>> 6. login with password + current code
+    POST http://localhost:6001/users/login
+    request body: {"username": "admin", "password": "[REDACTED]", "otp": "132875"}
+<<< HTTP 200 OK  (193 ms)
+    {"status": "success", "message": "Login successful"}
+    MFA token claims: {'mfa': True, 'user_id': 1, 'username': 'admin', 'role': 'admin', 'exp': 1796321826}
+
+ENFORCEMENT – deleting a user needs an administrator signed in with MFA
+
+>>> 7. DELETE /users/5 with the password-only admin token
+    DELETE http://localhost:6001/users/5
+<<< HTTP 403 FORBIDDEN  (7 ms)
+    {"status": "error", "message": "This operation requires an administrator signed in with multi-factor authentication. Set up MFA (POST /users/mfa/setup) and log in with your code"}
+
+>>> 8. DELETE /users/5 with the MFA admin token
+    DELETE http://localhost:6001/users/5
+<<< HTTP 200 OK  (10 ms)
+    {"status": "success", "message": "User 5 deleted successfully"}
+
+>>> 9. clean-up: disable MFA again with a current code (so other demos can log in with a password)
+    POST http://localhost:6001/users/mfa/disable
+    request body: {"otp": "132875"}
+<<< HTTP 200 OK  (10 ms)
+    {"status": "success", "message": "MFA disabled"}

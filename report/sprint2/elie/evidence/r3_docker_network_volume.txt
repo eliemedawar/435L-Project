@@ -1,0 +1,33 @@
+$ docker network inspect eece435lproject_sidrms-net --format "{{.Name}} ({{.Driver}}):{{range .Containers}} {{.Name}}={{.IPv4Address}}{{end}}"
+eece435lproject_sidrms-net (bridge): eece435lproject-incidents-1=172.19.0.2/16 eece435lproject-logs-1=172.19.0.4/16 eece435lproject-users-1=172.19.0.3/16
+
+$ docker compose exec users python -c "import urllib.request; print(urllib.request.urlopen(\"http://logs:5005/health\").read().decode())"   # users reaches logs by service name
+{"status":"up","service":"logs","uptime_seconds":22.4}
+
+
+$ docker volume inspect eece435lproject_sidrms-data --format "{{.Name}} driver={{.Driver}} mountpoint={{.Mountpoint}}"
+eece435lproject_sidrms-data driver=local mountpoint=/var/lib/docker/volumes/eece435lproject_sidrms-data/_data
+
+$ docker compose exec users python -c "import sqlite3; print(\"accounts before:\", sqlite3.connect(\"/data/sidrms.db\").execute(\"select group_concat(username) from users\").fetchone()[0])"
+accounts before: admin,lara,nadia,rami
+
+$ docker compose rm -sf users
+ Container eece435lproject-users-1  Stopping
+ Container eece435lproject-users-1  Stopped
+Going to remove eece435lproject-users-1
+ Container eece435lproject-users-1  Removing
+ Container eece435lproject-users-1  Removed
+
+$ docker compose up -d users
+ Container eece435lproject-users-1  Creating
+ Container eece435lproject-users-1  Created
+ Container eece435lproject-db-init-1  Starting
+ Container eece435lproject-db-init-1  Started
+ Container eece435lproject-db-init-1  Waiting
+ Container eece435lproject-db-init-1  Exited
+ Container eece435lproject-users-1  Starting
+ Container eece435lproject-users-1  Started
+
+$ sleep 10; docker compose exec users python -c "import sqlite3; print(\"accounts after removing and recreating the container:\", sqlite3.connect(\"/data/sidrms.db\").execute(\"select group_concat(username) from users\").fetchone()[0])"
+accounts after removing and recreating the container: admin,lara,nadia,rami
+

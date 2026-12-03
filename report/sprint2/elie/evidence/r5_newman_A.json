@@ -1,0 +1,668 @@
+{
+  "source": "Actual Newman (Postman runtime) execution; secrets redacted",
+  "collection": "sprint2_elie_status_codes.postman_collection.json",
+  "folder": "A – 400 401 403 404 500 503 (services up, Assets down)",
+  "executed_at": "2026-12-03T17:15:53.453Z",
+  "requests": {
+    "total": 20,
+    "pending": 0,
+    "failed": 0
+  },
+  "assertions": {
+    "total": 45,
+    "pending": 0,
+    "failed": 0
+  },
+  "failures": [],
+  "records": [
+    {
+      "name": "Users – 200 – Setup: log in as admin",
+      "method": "POST",
+      "url": "http://localhost:6001/users/login",
+      "request_headers": {
+        "Content-Type": "application/json",
+        "User-Agent": "PostmanRuntime/7.39.1",
+        "Accept": "*/*",
+        "Cache-Control": "no-cache",
+        "Postman-Token": "[REDACTED]",
+        "Host": "localhost:6001",
+        "Accept-Encoding": "gzip, deflate, br",
+        "Connection": "keep-alive",
+        "Content-Length": "66"
+      },
+      "request": {
+        "username": "admin",
+        "password": "[REDACTED]"
+      },
+      "status": 200,
+      "status_text": "OK",
+      "response_time_ms": 202,
+      "response_headers": {
+        "Content-Type": "application/json"
+      },
+      "response": {
+        "status": "success",
+        "message": "Login successful",
+        "data": {
+          "token": "[REDACTED]",
+          "token_type": "[REDACTED]",
+          "user": {
+            "id": 1,
+            "full_name": "Elie Medawar",
+            "username": "admin",
+            "email": "admin@corp.test",
+            "department": "Security",
+            "role": "admin",
+            "account_status": "Active",
+            "created_at": "2026-12-03T17:10:00Z",
+            "last_login": "2026-12-03T17:15:43Z",
+            "mfa_enabled": false
+          }
+        }
+      },
+      "error": null
+    },
+    {
+      "name": "Users – 200 – Setup: log in as user",
+      "method": "POST",
+      "url": "http://localhost:6001/users/login",
+      "request_headers": {
+        "Content-Type": "application/json",
+        "User-Agent": "PostmanRuntime/7.39.1",
+        "Accept": "*/*",
+        "Cache-Control": "no-cache",
+        "Postman-Token": "[REDACTED]",
+        "Host": "localhost:6001",
+        "Accept-Encoding": "gzip, deflate, br",
+        "Connection": "keep-alive",
+        "Content-Length": "65"
+      },
+      "request": {
+        "username": "rami",
+        "password": "[REDACTED]"
+      },
+      "status": 200,
+      "status_text": "OK",
+      "response_time_ms": 195,
+      "response_headers": {
+        "Content-Type": "application/json"
+      },
+      "response": {
+        "status": "success",
+        "message": "Login successful",
+        "data": {
+          "token": "[REDACTED]",
+          "token_type": "[REDACTED]",
+          "user": {
+            "id": 2,
+            "full_name": "Rami Haddad",
+            "username": "rami",
+            "email": "rami@corp.test",
+            "department": "Finance",
+            "role": "user",
+            "account_status": "Active",
+            "created_at": "2026-12-03T17:10:00Z",
+            "last_login": "2026-12-03T17:15:43Z",
+            "mfa_enabled": false
+          }
+        }
+      },
+      "error": null
+    },
+    {
+      "name": "Users – 200 – Setup: log in as analyst",
+      "method": "POST",
+      "url": "http://localhost:6001/users/login",
+      "request_headers": {
+        "Content-Type": "application/json",
+        "User-Agent": "PostmanRuntime/7.39.1",
+        "Accept": "*/*",
+        "Cache-Control": "no-cache",
+        "Postman-Token": "[REDACTED]",
+        "Host": "localhost:6001",
+        "Accept-Encoding": "gzip, deflate, br",
+        "Connection": "keep-alive",
+        "Content-Length": "65"
+      },
+      "request": {
+        "username": "lara",
+        "password": "[REDACTED]"
+      },
+      "status": 200,
+      "status_text": "OK",
+      "response_time_ms": 196,
+      "response_headers": {
+        "Content-Type": "application/json"
+      },
+      "response": {
+        "status": "success",
+        "message": "Login successful",
+        "data": {
+          "token": "[REDACTED]",
+          "token_type": "[REDACTED]",
+          "user": {
+            "id": 3,
+            "full_name": "Lara Khoury",
+            "username": "lara",
+            "email": "lara@corp.test",
+            "department": "SOC",
+            "role": "analyst",
+            "account_status": "Active",
+            "created_at": "2026-12-03T17:10:01Z",
+            "last_login": "2026-12-03T17:15:43Z",
+            "mfa_enabled": false
+          }
+        }
+      },
+      "error": null
+    },
+    {
+      "name": "Users – 400 – missing required fields",
+      "method": "POST",
+      "url": "http://localhost:6001/users/register",
+      "request_headers": {
+        "Content-Type": "application/json",
+        "User-Agent": "PostmanRuntime/7.39.1",
+        "Accept": "*/*",
+        "Cache-Control": "no-cache",
+        "Postman-Token": "[REDACTED]",
+        "Host": "localhost:6001",
+        "Accept-Encoding": "gzip, deflate, br",
+        "Connection": "keep-alive",
+        "Content-Length": "27"
+      },
+      "request": {
+        "username": "someone"
+      },
+      "status": 400,
+      "status_text": "BAD REQUEST",
+      "response_time_ms": 3,
+      "response_headers": {
+        "Content-Type": "application/json"
+      },
+      "response": {
+        "status": "error",
+        "message": "Missing required field(s): full_name, email, password, department"
+      },
+      "error": null
+    },
+    {
+      "name": "Users – 401 – no token",
+      "method": "GET",
+      "url": "http://localhost:6001/users",
+      "request_headers": {
+        "User-Agent": "PostmanRuntime/7.39.1",
+        "Accept": "*/*",
+        "Cache-Control": "no-cache",
+        "Postman-Token": "[REDACTED]",
+        "Host": "localhost:6001",
+        "Accept-Encoding": "gzip, deflate, br",
+        "Connection": "keep-alive"
+      },
+      "request": null,
+      "status": 401,
+      "status_text": "UNAUTHORIZED",
+      "response_time_ms": 3,
+      "response_headers": {
+        "Content-Type": "application/json"
+      },
+      "response": {
+        "status": "error",
+        "message": "Missing authentication token (use 'Authorization: Bearer <token>')"
+      },
+      "error": null
+    },
+    {
+      "name": "Users – 403 – regular user lists all users",
+      "method": "GET",
+      "url": "http://localhost:6001/users",
+      "request_headers": {
+        "Authorization": "[REDACTED]",
+        "User-Agent": "PostmanRuntime/7.39.1",
+        "Accept": "*/*",
+        "Cache-Control": "no-cache",
+        "Postman-Token": "[REDACTED]",
+        "Host": "localhost:6001",
+        "Accept-Encoding": "gzip, deflate, br",
+        "Connection": "keep-alive"
+      },
+      "request": null,
+      "status": 403,
+      "status_text": "FORBIDDEN",
+      "response_time_ms": 14,
+      "response_headers": {
+        "Content-Type": "application/json"
+      },
+      "response": {
+        "status": "error",
+        "message": "User does not have permission to perform this operation"
+      },
+      "error": null
+    },
+    {
+      "name": "Users – 404 – unknown username",
+      "method": "GET",
+      "url": "http://localhost:6001/users/ghost",
+      "request_headers": {
+        "Authorization": "[REDACTED]",
+        "User-Agent": "PostmanRuntime/7.39.1",
+        "Accept": "*/*",
+        "Cache-Control": "no-cache",
+        "Postman-Token": "[REDACTED]",
+        "Host": "localhost:6001",
+        "Accept-Encoding": "gzip, deflate, br",
+        "Connection": "keep-alive"
+      },
+      "request": null,
+      "status": 404,
+      "status_text": "NOT FOUND",
+      "response_time_ms": 5,
+      "response_headers": {
+        "Content-Type": "application/json"
+      },
+      "response": {
+        "status": "error",
+        "message": "User 'ghost' not found"
+      },
+      "error": null
+    },
+    {
+      "name": "Users – 500 – unexpected server error",
+      "method": "GET",
+      "url": "http://localhost:6001/users",
+      "request_headers": {
+        "Authorization": "[REDACTED]",
+        "X-Fault-Inject": "500",
+        "User-Agent": "PostmanRuntime/7.39.1",
+        "Accept": "*/*",
+        "Cache-Control": "no-cache",
+        "Postman-Token": "[REDACTED]",
+        "Host": "localhost:6001",
+        "Accept-Encoding": "gzip, deflate, br",
+        "Connection": "keep-alive"
+      },
+      "request": null,
+      "status": 500,
+      "status_text": "INTERNAL SERVER ERROR",
+      "response_time_ms": 5,
+      "response_headers": {
+        "Content-Type": "application/json"
+      },
+      "response": {
+        "status": "error",
+        "message": "Internal server error"
+      },
+      "error": null
+    },
+    {
+      "name": "Incidents – 400 – invalid severity",
+      "method": "POST",
+      "url": "http://localhost:6003/incidents",
+      "request_headers": {
+        "Content-Type": "application/json",
+        "Authorization": "[REDACTED]",
+        "User-Agent": "PostmanRuntime/7.39.1",
+        "Accept": "*/*",
+        "Cache-Control": "no-cache",
+        "Postman-Token": "[REDACTED]",
+        "Host": "localhost:6003",
+        "Accept-Encoding": "gzip, deflate, br",
+        "Connection": "keep-alive",
+        "Content-Length": "143"
+      },
+      "request": {
+        "title": "Phishing email",
+        "description": "Employee clicked a link",
+        "category": "Phishing",
+        "severity": "Extreme",
+        "asset_id": 1
+      },
+      "status": 400,
+      "status_text": "BAD REQUEST",
+      "response_time_ms": 9,
+      "response_headers": {
+        "Content-Type": "application/json"
+      },
+      "response": {
+        "status": "error",
+        "message": "Invalid severity 'Extreme'. Allowed values: Low, Medium, High, Critical"
+      },
+      "error": null
+    },
+    {
+      "name": "Incidents – 401 – no token",
+      "method": "POST",
+      "url": "http://localhost:6003/incidents",
+      "request_headers": {
+        "Content-Type": "application/json",
+        "User-Agent": "PostmanRuntime/7.39.1",
+        "Accept": "*/*",
+        "Cache-Control": "no-cache",
+        "Postman-Token": "[REDACTED]",
+        "Host": "localhost:6003",
+        "Accept-Encoding": "gzip, deflate, br",
+        "Connection": "keep-alive",
+        "Content-Length": "142"
+      },
+      "request": {
+        "title": "Phishing email",
+        "description": "Employee clicked a link",
+        "category": "Phishing",
+        "severity": "Medium",
+        "asset_id": 1
+      },
+      "status": 401,
+      "status_text": "UNAUTHORIZED",
+      "response_time_ms": 5,
+      "response_headers": {
+        "Content-Type": "application/json"
+      },
+      "response": {
+        "status": "error",
+        "message": "Missing authentication token (use 'Authorization: Bearer <token>')"
+      },
+      "error": null
+    },
+    {
+      "name": "Incidents – 403 – analyst creates an incident",
+      "method": "POST",
+      "url": "http://localhost:6003/incidents",
+      "request_headers": {
+        "Content-Type": "application/json",
+        "Authorization": "[REDACTED]",
+        "User-Agent": "PostmanRuntime/7.39.1",
+        "Accept": "*/*",
+        "Cache-Control": "no-cache",
+        "Postman-Token": "[REDACTED]",
+        "Host": "localhost:6003",
+        "Accept-Encoding": "gzip, deflate, br",
+        "Connection": "keep-alive",
+        "Content-Length": "142"
+      },
+      "request": {
+        "title": "Phishing email",
+        "description": "Employee clicked a link",
+        "category": "Phishing",
+        "severity": "Medium",
+        "asset_id": 1
+      },
+      "status": 403,
+      "status_text": "FORBIDDEN",
+      "response_time_ms": 20,
+      "response_headers": {
+        "Content-Type": "application/json"
+      },
+      "response": {
+        "status": "error",
+        "message": "User does not have permission to perform this operation"
+      },
+      "error": null
+    },
+    {
+      "name": "Incidents – 404 – unknown incident",
+      "method": "GET",
+      "url": "http://localhost:6003/incidents/99999",
+      "request_headers": {
+        "Authorization": "[REDACTED]",
+        "User-Agent": "PostmanRuntime/7.39.1",
+        "Accept": "*/*",
+        "Cache-Control": "no-cache",
+        "Postman-Token": "[REDACTED]",
+        "Host": "localhost:6003",
+        "Accept-Encoding": "gzip, deflate, br",
+        "Connection": "keep-alive"
+      },
+      "request": null,
+      "status": 404,
+      "status_text": "NOT FOUND",
+      "response_time_ms": 23,
+      "response_headers": {
+        "Content-Type": "application/json"
+      },
+      "response": {
+        "status": "error",
+        "message": "Incident with id 99999 not found"
+      },
+      "error": null
+    },
+    {
+      "name": "Incidents – 500 – unexpected server error",
+      "method": "GET",
+      "url": "http://localhost:6003/incidents",
+      "request_headers": {
+        "Authorization": "[REDACTED]",
+        "X-Fault-Inject": "500",
+        "User-Agent": "PostmanRuntime/7.39.1",
+        "Accept": "*/*",
+        "Cache-Control": "no-cache",
+        "Postman-Token": "[REDACTED]",
+        "Host": "localhost:6003",
+        "Accept-Encoding": "gzip, deflate, br",
+        "Connection": "keep-alive"
+      },
+      "request": null,
+      "status": 500,
+      "status_text": "INTERNAL SERVER ERROR",
+      "response_time_ms": 6,
+      "response_headers": {
+        "Content-Type": "application/json"
+      },
+      "response": {
+        "status": "error",
+        "message": "Internal server error"
+      },
+      "error": null
+    },
+    {
+      "name": "Incidents – 503 – Assets service down",
+      "method": "POST",
+      "url": "http://localhost:6003/incidents",
+      "request_headers": {
+        "Content-Type": "application/json",
+        "Authorization": "[REDACTED]",
+        "User-Agent": "PostmanRuntime/7.39.1",
+        "Accept": "*/*",
+        "Cache-Control": "no-cache",
+        "Postman-Token": "[REDACTED]",
+        "Host": "localhost:6003",
+        "Accept-Encoding": "gzip, deflate, br",
+        "Connection": "keep-alive",
+        "Content-Length": "142"
+      },
+      "request": {
+        "title": "Phishing email",
+        "description": "Employee clicked a link",
+        "category": "Phishing",
+        "severity": "Medium",
+        "asset_id": 1
+      },
+      "status": 503,
+      "status_text": "SERVICE UNAVAILABLE",
+      "response_time_ms": 4006,
+      "response_headers": {
+        "Content-Type": "application/json"
+      },
+      "response": {
+        "status": "error",
+        "message": "Asset Management Service is unavailable; cannot verify the affected asset"
+      },
+      "error": null
+    },
+    {
+      "name": "Incidents – 503 – readiness with Assets down",
+      "method": "GET",
+      "url": "http://localhost:6003/ready",
+      "request_headers": {
+        "User-Agent": "PostmanRuntime/7.39.1",
+        "Accept": "*/*",
+        "Cache-Control": "no-cache",
+        "Postman-Token": "[REDACTED]",
+        "Host": "localhost:6003",
+        "Accept-Encoding": "gzip, deflate, br",
+        "Connection": "keep-alive"
+      },
+      "request": null,
+      "status": 503,
+      "status_text": "SERVICE UNAVAILABLE",
+      "response_time_ms": 4011,
+      "response_headers": {
+        "Content-Type": "application/json"
+      },
+      "response": {
+        "status": "not ready",
+        "service": "incidents",
+        "checks": {
+          "database": {
+            "status": "up",
+            "latency_ms": 0.9
+          },
+          "users": {
+            "status": "up",
+            "latency_ms": 4.1
+          },
+          "assets": {
+            "status": "down",
+            "error": "not reachable"
+          }
+        },
+        "message": "Service unavailable: assets down"
+      },
+      "error": null
+    },
+    {
+      "name": "Logs – 400 – search without criteria",
+      "method": "GET",
+      "url": "http://localhost:6005/logs/search",
+      "request_headers": {
+        "Authorization": "[REDACTED]",
+        "User-Agent": "PostmanRuntime/7.39.1",
+        "Accept": "*/*",
+        "Cache-Control": "no-cache",
+        "Postman-Token": "[REDACTED]",
+        "Host": "localhost:6005",
+        "Accept-Encoding": "gzip, deflate, br",
+        "Connection": "keep-alive"
+      },
+      "request": null,
+      "status": 400,
+      "status_text": "BAD REQUEST",
+      "response_time_ms": 10,
+      "response_headers": {
+        "Content-Type": "application/json"
+      },
+      "response": {
+        "status": "error",
+        "message": "Provide at least one search criterion: user, action, severity, service, date, date_from, date_to"
+      },
+      "error": null
+    },
+    {
+      "name": "Logs – 401 – no token",
+      "method": "GET",
+      "url": "http://localhost:6005/logs",
+      "request_headers": {
+        "User-Agent": "PostmanRuntime/7.39.1",
+        "Accept": "*/*",
+        "Cache-Control": "no-cache",
+        "Postman-Token": "[REDACTED]",
+        "Host": "localhost:6005",
+        "Accept-Encoding": "gzip, deflate, br",
+        "Connection": "keep-alive"
+      },
+      "request": null,
+      "status": 401,
+      "status_text": "UNAUTHORIZED",
+      "response_time_ms": 3,
+      "response_headers": {
+        "Content-Type": "application/json"
+      },
+      "response": {
+        "status": "error",
+        "message": "Missing authentication token (use 'Authorization: Bearer <token>')"
+      },
+      "error": null
+    },
+    {
+      "name": "Logs – 403 – regular user reads audit logs",
+      "method": "GET",
+      "url": "http://localhost:6005/logs",
+      "request_headers": {
+        "Authorization": "[REDACTED]",
+        "User-Agent": "PostmanRuntime/7.39.1",
+        "Accept": "*/*",
+        "Cache-Control": "no-cache",
+        "Postman-Token": "[REDACTED]",
+        "Host": "localhost:6005",
+        "Accept-Encoding": "gzip, deflate, br",
+        "Connection": "keep-alive"
+      },
+      "request": null,
+      "status": 403,
+      "status_text": "FORBIDDEN",
+      "response_time_ms": 31,
+      "response_headers": {
+        "Content-Type": "application/json"
+      },
+      "response": {
+        "status": "error",
+        "message": "User does not have permission to perform this operation"
+      },
+      "error": null
+    },
+    {
+      "name": "Logs – 404 – unknown log",
+      "method": "GET",
+      "url": "http://localhost:6005/logs/99999",
+      "request_headers": {
+        "Authorization": "[REDACTED]",
+        "User-Agent": "PostmanRuntime/7.39.1",
+        "Accept": "*/*",
+        "Cache-Control": "no-cache",
+        "Postman-Token": "[REDACTED]",
+        "Host": "localhost:6005",
+        "Accept-Encoding": "gzip, deflate, br",
+        "Connection": "keep-alive"
+      },
+      "request": null,
+      "status": 404,
+      "status_text": "NOT FOUND",
+      "response_time_ms": 6,
+      "response_headers": {
+        "Content-Type": "application/json"
+      },
+      "response": {
+        "status": "error",
+        "message": "Log with id 99999 not found"
+      },
+      "error": null
+    },
+    {
+      "name": "Logs – 500 – unexpected server error",
+      "method": "GET",
+      "url": "http://localhost:6005/logs",
+      "request_headers": {
+        "Authorization": "[REDACTED]",
+        "X-Fault-Inject": "500",
+        "User-Agent": "PostmanRuntime/7.39.1",
+        "Accept": "*/*",
+        "Cache-Control": "no-cache",
+        "Postman-Token": "[REDACTED]",
+        "Host": "localhost:6005",
+        "Accept-Encoding": "gzip, deflate, br",
+        "Connection": "keep-alive"
+      },
+      "request": null,
+      "status": 500,
+      "status_text": "INTERNAL SERVER ERROR",
+      "response_time_ms": 3,
+      "response_headers": {
+        "Content-Type": "application/json"
+      },
+      "response": {
+        "status": "error",
+        "message": "Internal server error"
+      },
+      "error": null
+    }
+  ]
+}

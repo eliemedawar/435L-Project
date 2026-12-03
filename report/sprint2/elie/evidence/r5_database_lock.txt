@@ -1,0 +1,1 @@
+$ docker compose exec -d users python -c "import sqlite3, time; time.sleep(3); c = sqlite3.connect(\"/data/sidrms.db\", isolation_level=None); c.execute(\"BEGIN EXCLUSIVE\"); print(\"locked\"); time.sleep(60)"   # a maintenance job holds an exclusive lock for 60 s

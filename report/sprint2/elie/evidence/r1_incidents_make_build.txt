@@ -1,0 +1,31 @@
+$ cd services/incidents && make build      # runs PyBuilder: clean, run_tests, package, publish
+../../.venv/Scripts/pyb.exe -C
+PyBuilder version 0.13.25
+Build started at 2026-12-03 19:05:26
+------------------------------------------------------------
+[INFO]  Building sidrms-incidents version 2.0.0
+[INFO]  Executing build in c:\users\eliem\desktop\eece 435l project\services\incidents
+[INFO]  Going to execute tasks: clean, run_tests, publish
+[INFO]  Removing target directory c:\users\eliem\desktop\eece 435l project\services\incidents\target
+[INFO]  Running: -m pytest services/incidents/tests -q (from C:\Users\eliem\Desktop\EECE 435L Project)
+[INFO]  .........................                                                [100%]
+[INFO]  25 passed in 24.26s
+[INFO]  Building distribution in c:\users\eliem\desktop\eece 435l project\services\incidents\target\dist\sidrms-incidents-2.0.0
+[INFO]  Copying scripts to c:\users\eliem\desktop\eece 435l project\services\incidents\target\dist\sidrms-incidents-2.0.0\scripts
+[INFO]  Writing setup.py as c:\users\eliem\desktop\eece 435l project\services\incidents\target\dist\sidrms-incidents-2.0.0\setup.py
+[INFO]  Building binary distribution in c:\users\eliem\desktop\eece 435l project\services\incidents\target\dist\sidrms-incidents-2.0.0
+[INFO]  Running Twine check for generated artifacts
+------------------------------------------------------------
+BUILD SUCCESSFUL
+------------------------------------------------------------
+Build Summary
+             Project: sidrms-incidents
+             Version: 2.0.0
+      Base directory: c:\users\eliem\desktop\eece 435l project\services\incidents
+        Environments: 
+               Tasks: clean [1715 ms] run_tests [25378 ms] prepare [53252 ms] compile_sources [0 ms] run_unit_tests [0 ms] package [22 ms] run_integration_tests [0 ms] verify [0 ms] publish [5094 ms]
+Build finished at 2026-12-03 19:06:53
+Build took 87 seconds (87104 ms)
+
+$ ls target/dist/sidrms-incidents-2.0.0/dist
+sidrms_incidents-2.0.0.tar.gz

@@ -1,0 +1,36 @@
+$ docker compose stop logs
+ Container eece435lproject-logs-1  Stopping
+ Container eece435lproject-logs-1  Stopped
+
+$ docker compose ps --all --format "table {{.Service}}\t{{.Status}}" logs
+SERVICE   STATUS
+logs      Exited (143) Less than a second ago
+
+$ curl -s -o /dev/null -w "GET http://localhost:6005/health -> HTTP %{http_code} (container stopped)\n" http://localhost:6005/health || true
+GET http://localhost:6005/health -> HTTP 000 (container stopped)
+
+$ docker compose start logs
+ Container eece435lproject-db-init-1  Starting
+ Container eece435lproject-db-init-1  Started
+ Container eece435lproject-db-init-1  Waiting
+ Container eece435lproject-db-init-1  Exited
+ Container eece435lproject-logs-1  Starting
+ Container eece435lproject-logs-1  Started
+
+$ sleep 10; docker compose ps --format "table {{.Service}}\t{{.Status}}" logs
+SERVICE   STATUS
+logs      Up 10 seconds (healthy)
+
+$ curl -s http://localhost:6005/health
+{"status":"up","service":"logs","uptime_seconds":10.3}
+
+$ docker compose restart incidents
+ Container eece435lproject-incidents-1  Restarting
+ Container eece435lproject-incidents-1  Started
+
+$ sleep 10; docker compose ps --format "table {{.Service}}\t{{.Status}}\t{{.Ports}}"
+SERVICE     STATUS                    PORTS
+incidents   Up 10 seconds (healthy)   0.0.0.0:6003->5003/tcp, [::]:6003->5003/tcp
+logs        Up 22 seconds (healthy)   0.0.0.0:6005->5005/tcp, [::]:6005->5005/tcp
+users       Up 43 seconds (healthy)   0.0.0.0:6001->5001/tcp, [::]:6001->5001/tcp
+

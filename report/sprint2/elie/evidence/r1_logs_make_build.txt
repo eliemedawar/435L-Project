@@ -1,0 +1,31 @@
+$ cd services/logs && make build      # runs PyBuilder: clean, run_tests, package, publish
+../../.venv/Scripts/pyb.exe -C
+PyBuilder version 0.13.25
+Build started at 2026-12-03 19:06:53
+------------------------------------------------------------
+[INFO]  Building sidrms-logs version 2.0.0
+[INFO]  Executing build in c:\users\eliem\desktop\eece 435l project\services\logs
+[INFO]  Going to execute tasks: clean, run_tests, publish
+[INFO]  Removing target directory c:\users\eliem\desktop\eece 435l project\services\logs\target
+[INFO]  Running: -m pytest services/logs/tests -q (from C:\Users\eliem\Desktop\EECE 435L Project)
+[INFO]  ...............................                                          [100%]
+[INFO]  31 passed in 6.68s
+[INFO]  Building distribution in c:\users\eliem\desktop\eece 435l project\services\logs\target\dist\sidrms-logs-2.0.0
+[INFO]  Copying scripts to c:\users\eliem\desktop\eece 435l project\services\logs\target\dist\sidrms-logs-2.0.0\scripts
+[INFO]  Writing setup.py as c:\users\eliem\desktop\eece 435l project\services\logs\target\dist\sidrms-logs-2.0.0\setup.py
+[INFO]  Building binary distribution in c:\users\eliem\desktop\eece 435l project\services\logs\target\dist\sidrms-logs-2.0.0
+[INFO]  Running Twine check for generated artifacts
+------------------------------------------------------------
+BUILD SUCCESSFUL
+------------------------------------------------------------
+Build Summary
+             Project: sidrms-logs
+             Version: 2.0.0
+      Base directory: c:\users\eliem\desktop\eece 435l project\services\logs
+        Environments: 
+               Tasks: clean [10 ms] run_tests [7809 ms] prepare [65908 ms] compile_sources [0 ms] run_unit_tests [0 ms] package [39 ms] run_integration_tests [0 ms] verify [0 ms] publish [5591 ms]
+Build finished at 2026-12-03 19:08:14
+Build took 80 seconds (80658 ms)
+
+$ ls target/dist/sidrms-logs-2.0.0/dist
+sidrms_logs-2.0.0.tar.gz

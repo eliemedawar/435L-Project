@@ -1,0 +1,81 @@
+$ python report/sprint2/elie/demo_enhancements.py health "stage 1: Assets not running"
+HEALTH AND READINESS – stage 1: Assets not running
+
+>>> users: liveness
+    GET http://localhost:6001/health
+<<< HTTP 200 OK  (19 ms)
+    {"status": "up", "service": "users", "uptime_seconds": 24.3}
+
+>>> users: readiness
+    GET http://localhost:6001/ready
+<<< HTTP 200 OK  (5 ms)
+    {"status": "ready", "service": "users", "checks": {"database": {"status": "up", "latency_ms": 0.4}}}
+
+>>> incidents: liveness
+    GET http://localhost:6003/health
+<<< HTTP 200 OK  (5 ms)
+    {"status": "up", "service": "incidents", "uptime_seconds": 181.5}
+
+>>> incidents: readiness
+    GET http://localhost:6003/ready
+<<< HTTP 503 SERVICE UNAVAILABLE  (4009 ms)
+    {"status": "not ready", "service": "incidents", "checks": {"database": {"status": "up", "latency_ms": 0.3}, "users": {"status": "up", "latency_ms": 1.7}, "assets": {"status": "down", "error": "not reachable"}}, "message": "Service unavailable: assets down"}
+
+>>> logs: liveness
+    GET http://localhost:6005/health
+<<< HTTP 200 OK  (10 ms)
+    {"status": "up", "service": "logs", "uptime_seconds": 185.5}
+
+>>> logs: readiness
+    GET http://localhost:6005/ready
+<<< HTTP 200 OK  (20 ms)
+    {"status": "ready", "service": "logs", "checks": {"database": {"status": "up", "latency_ms": 0.5}}}
+
+$ docker run -d --name assets-standin --network eece435lproject_sidrms-net --network-alias assets --env-file .env -e HOST=0.0.0.0 -e DATABASE_URL=sqlite:////data/sidrms.db -v eece435lproject_sidrms-data:/data -v "<repo>/services:/app/services:ro" sidrms-users:2.0 python -m services.assets.app   # temporary stand-in until Marc adds the Assets container
+5aa4c08a6f60
+
+$ python report/sprint2/elie/demo_enhancements.py health "stage 2: Assets running"
+HEALTH AND READINESS – stage 2: Assets running
+
+>>> users: liveness
+    GET http://localhost:6001/health
+<<< HTTP 200 OK  (21 ms)
+    {"status": "up", "service": "users", "uptime_seconds": 37.3}
+
+>>> users: readiness
+    GET http://localhost:6001/ready
+<<< HTTP 200 OK  (5 ms)
+    {"status": "ready", "service": "users", "checks": {"database": {"status": "up", "latency_ms": 0.3}}}
+
+>>> incidents: liveness
+    GET http://localhost:6003/health
+<<< HTTP 200 OK  (26 ms)
+    {"status": "up", "service": "incidents", "uptime_seconds": 194.5}
+
+>>> incidents: readiness
+    GET http://localhost:6003/ready
+<<< HTTP 200 OK  (23 ms)
+    {"status": "ready", "service": "incidents", "checks": {"database": {"status": "up", "latency_ms": 0.5}, "users": {"status": "up", "latency_ms": 2.7}, "assets": {"status": "up", "latency_ms": 5.6}}}
+
+>>> logs: liveness
+    GET http://localhost:6005/health
+<<< HTTP 200 OK  (21 ms)
+    {"status": "up", "service": "logs", "uptime_seconds": 194.5}
+
+>>> logs: readiness
+    GET http://localhost:6005/ready
+<<< HTTP 200 OK  (16 ms)
+    {"status": "ready", "service": "logs", "checks": {"database": {"status": "up", "latency_ms": 0.2}}}
+
+$ docker stop assets-standin   # Assets goes down again
+assets-standin
+
+$ curl -s localhost:6003/ready
+{"status":"not ready","service":"incidents","checks":{"database":{"status":"up","latency_ms":0.3},"users":{"status":"up","latency_ms":1.7},"assets":{"status":"down","error":"not reachable"}},"message":"Service unavailable: assets down"}
+
+
+$ docker compose ps --format "table {{.Service}}\t{{.Status}}"   # Docker HEALTHCHECK uses /health
+SERVICE     STATUS
+incidents   Up 3 minutes (healthy)
+logs        Up 3 minutes (healthy)
+users       Up 54 seconds (healthy)
