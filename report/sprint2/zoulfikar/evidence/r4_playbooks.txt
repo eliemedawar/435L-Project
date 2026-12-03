@@ -1,0 +1,47 @@
+Zoulfikar Shokor – Playbooks – Req 4 Profiling
+recorded 2026-12-04T01:30:33 on Linux-6.18.44-fc-v1157-x86_64-with-glibc2.39 (build mode)
+
+=== make coverage: pytest-cov line coverage of the service code
+$ make -C services/playbooks --no-print-directory coverage
+cd ../.. && "/home/claude/435L-Project/.venv/bin/python" -m pytest services/playbooks/tests -q --cov=services/playbooks \
+	--cov-report=term-missing --cov-report=html:services/playbooks/target/htmlcov
+........................................................................ [ 63%]
+.........................................                                [100%]
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.13.18-final-0 _______________
+
+Name                                           Stmts   Miss  Cover   Missing
+----------------------------------------------------------------------------
+services/playbooks/__init__.py                     0      0   100%
+services/playbooks/app.py                          9      9     0%   2-14
+services/playbooks/recommendations.py            114      5    96%   48-53
+services/playbooks/routes.py                      32      0   100%
+services/playbooks/routes_recommendations.py      12      0   100%
+services/playbooks/service.py                    105      0   100%
+services/playbooks/test_integration.py            75     75     0%   2-96
+----------------------------------------------------------------------------
+TOTAL                                            347     89    74%
+Coverage HTML written to dir services/playbooks/target/htmlcov
+113 passed in 10.99s
+
+=== BEFORE: the same workload on the unchanged Sprint I code (git worktree of main)
+$ git -C /home/claude/435L-Project/.local/sprint1-baseline log --oneline -1
+ecfc13f Add Elie Medawar's Sprint II evidence: build, test, Docker, profiling, status-code and enhancement outputs with captioned captures
+$ cd /home/claude/435L-Project/.local/sprint1-baseline && /home/claude/435L-Project/.venv/bin/python services/playbooks/profiling/run_profiles.py before
+playbooks [before] workload median 199.0 ms (min 179.7, max 293.2), peak memory 70.8 MiB
+reports written to /home/claude/435L-Project/.local/sprint1-baseline/services/playbooks/profiling/results
+
+=== AFTER: the identical workload on the optimized code (make profile PHASE=after)
+$ make -C services/playbooks --no-print-directory profile PHASE=after
+cd ../.. && "/home/claude/435L-Project/.venv/bin/python" services/playbooks/profiling/run_profiles.py after
+playbooks [after] workload median 165.4 ms (min 147.5, max 171.9), peak memory 70.9 MiB
+reports written to /home/claude/435L-Project/services/playbooks/profiling/results
+
+=== before/after measurements (profiling/results/summary.csv)
+$ cat services/playbooks/profiling/results/summary.csv
+timestamp,service,phase,workload_median_s,workload_min_s,workload_max_s,peak_memory_mib,python
+2026-12-04T01:30:55,playbooks,before,0.1990,0.1797,0.2932,70.8,3.13.18
+2026-12-04T01:31:02,playbooks,after,0.1654,0.1475,0.1719,70.9,3.13.18
+$ grep -H 'function calls' services/playbooks/profiling/results/before_cprofile.txt services/playbooks/profiling/results/after_cprofile.txt
+services/playbooks/profiling/results/before_cprofile.txt:         359252 function calls (356312 primitive calls) in 0.394 seconds
+services/playbooks/profiling/results/after_cprofile.txt:         277202 function calls (272732 primitive calls) in 0.318 seconds

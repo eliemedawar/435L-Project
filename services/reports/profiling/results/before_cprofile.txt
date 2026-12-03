@@ -1,43 +1,43 @@
-Service: reports    Phase: before    Date: 2026-12-04 01:03
+Service: reports    Phase: before    Date: 2026-12-04 01:32
 Workload: 20 rounds x 6 reports (summary, incidents, activity, assets, threats, vulnerabilities) against the six real source services over HTTP (Waitress)
-Timing runs (s): 0.7255, 0.6730, 0.7428, 0.7513, 0.7811, 0.7831, 0.6495, 0.7857, 0.7372, 0.6845, 0.8388, 0.7555, 0.7144, 0.6776, 0.6551  median 0.7372
+Timing runs (s): 0.7795, 0.7575, 0.8589, 0.8157, 0.8613, 0.8649, 0.8556, 0.8395, 0.7739, 0.8753, 0.9746, 0.9137, 0.8699, 0.8747, 0.8760  median 0.8613
 Python 3.13.18 on linux
 ====================================================================================================
-         420950 function calls (418850 primitive calls) in 0.906 seconds
+         420960 function calls (418860 primitive calls) in 1.201 seconds
 
    Ordered by: cumulative time
    List reduced from 621 to 30 due to restriction <30>
 
    ncalls  tottime  percall  cumtime  percall filename:lineno(function)
-        1    0.001    0.001    0.907    0.907 run_profiles.py:94(workload)
-      120    0.001    0.000    0.900    0.007 test.py:1163(get)
-      120    0.001    0.000    0.899    0.007 testing.py:204(open)
-      120    0.001    0.000    0.868    0.007 test.py:1062(open)
-      120    0.001    0.000    0.865    0.007 test.py:984(run_wsgi_app)
-      120    0.001    0.000    0.841    0.007 test.py:1230(run_wsgi_app)
-      120    0.001    0.000    0.836    0.007 app.py:1529(__call__)
-      120    0.001    0.000    0.836    0.007 app.py:1479(wsgi_app)
-      120    0.001    0.000    0.810    0.007 app.py:904(full_dispatch_request)
-      120    0.001    0.000    0.804    0.007 app.py:879(dispatch_request)
-      120    0.001    0.000    0.800    0.007 auth.py:74(wrapper)
-      180    0.000    0.000    0.764    0.004 routes_a.py:30(collect)
-      180    0.001    0.000    0.764    0.004 clients.py:74(get_service)
-      180    0.001    0.000    0.762    0.004 clients.py:63(fetch_service)
-      180    0.001    0.000    0.754    0.004 sessions.py:593(get)
-      180    0.002    0.000    0.753    0.004 sessions.py:500(request)
-      180    0.004    0.000    0.667    0.004 sessions.py:673(send)
-      180    0.002    0.000    0.635    0.004 adapters.py:613(send)
-      180    0.003    0.000    0.593    0.003 connectionpool.py:598(urlopen)
-      180    0.002    0.000    0.578    0.003 connectionpool.py:383(_make_request)
-      180    0.003    0.000    0.536    0.003 connection.py:607(getresponse)
-      180    0.001    0.000    0.514    0.003 client.py:1434(getresponse)
-      180    0.002    0.000    0.510    0.003 client.py:336(begin)
-      180    0.002    0.000    0.472    0.003 client.py:303(_read_status)
-     1080    0.001    0.000    0.470    0.000 {method 'readline' of '_io.BufferedReader' objects}
-      186    0.001    0.000    0.469    0.003 socket.py:710(readinto)
-      186    0.468    0.003    0.468    0.003 {method 'recv_into' of '_socket.socket' objects}
-       20    0.000    0.000    0.338    0.017 routes_a.py:52(security_summary_report)
-       20    0.000    0.000    0.098    0.005 routes_a.py:73(incident_report)
-       20    0.000    0.000    0.091    0.005 routes_b.py:21(threats)
+        1    0.001    0.001    1.204    1.204 run_profiles.py:94(workload)
+      120    0.001    0.000    1.192    0.010 test.py:1163(get)
+      120    0.002    0.000    1.191    0.010 testing.py:204(open)
+      120    0.001    0.000    1.148    0.010 test.py:1062(open)
+      120    0.001    0.000    1.144    0.010 test.py:984(run_wsgi_app)
+      120    0.001    0.000    1.114    0.009 test.py:1230(run_wsgi_app)
+      120    0.001    0.000    1.107    0.009 app.py:1529(__call__)
+      120    0.001    0.000    1.106    0.009 app.py:1479(wsgi_app)
+      120    0.001    0.000    1.073    0.009 app.py:904(full_dispatch_request)
+      120    0.001    0.000    1.064    0.009 app.py:879(dispatch_request)
+      120    0.002    0.000    1.060    0.009 auth.py:74(wrapper)
+      180    0.000    0.000    1.013    0.006 routes_a.py:30(collect)
+      180    0.002    0.000    1.013    0.006 clients.py:74(get_service)
+      180    0.002    0.000    1.010    0.006 clients.py:63(fetch_service)
+      180    0.001    0.000    1.000    0.006 sessions.py:593(get)
+      180    0.003    0.000    0.999    0.006 sessions.py:500(request)
+      180    0.004    0.000    0.882    0.005 sessions.py:673(send)
+      180    0.003    0.000    0.841    0.005 adapters.py:613(send)
+      180    0.004    0.000    0.786    0.004 connectionpool.py:598(urlopen)
+      180    0.003    0.000    0.767    0.004 connectionpool.py:383(_make_request)
+      180    0.005    0.000    0.709    0.004 connection.py:607(getresponse)
+      180    0.001    0.000    0.681    0.004 client.py:1434(getresponse)
+      180    0.003    0.000    0.676    0.004 client.py:336(begin)
+      180    0.004    0.000    0.629    0.003 client.py:303(_read_status)
+     1080    0.002    0.000    0.624    0.001 {method 'readline' of '_io.BufferedReader' objects}
+      188    0.001    0.000    0.623    0.003 socket.py:710(readinto)
+      188    0.622    0.003    0.622    0.003 {method 'recv_into' of '_socket.socket' objects}
+       20    0.000    0.000    0.453    0.023 routes_a.py:52(security_summary_report)
+       20    0.000    0.000    0.139    0.007 routes_a.py:73(incident_report)
+       20    0.000    0.000    0.115    0.006 routes_b.py:11(assets)
 
 

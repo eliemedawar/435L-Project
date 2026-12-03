@@ -1,22 +1,22 @@
-Service: notifications    Phase: before    Date: 2026-12-04 00:58
+Service: notifications    Phase: before    Date: 2026-12-04 01:29
 Workload: 60 users x 50 notifications; 60x inbox, 60x unread inbox, 60x single notification, 20x search severity=Critical
-Timing runs (s): 0.4131, 0.4188, 0.3520, 0.3959, 0.3796, 0.3863, 0.4233, 0.3794, 0.4287, 0.3611, 0.4350, 0.3835, 0.4117, 0.3610, 0.4402  median 0.3959
+Timing runs (s): 0.5453, 0.5661, 0.3813, 0.4232, 0.3846, 0.3648, 0.3811, 0.3594, 0.3870, 0.3623, 0.4113, 0.3952, 0.4346, 0.3693, 0.4209  median 0.3870
 Python 3.13.18 on linux
 ====================================================================================================
 Peak process memory during one workload run: 73.1 MiB
 
-Filename: /home/claude/435L-Project/services/notifications/service.py
+Filename: /home/claude/435L-Project/.local/sprint1-baseline/services/notifications/service.py
 
 Line #    Mem usage    Increment  Occurrences   Line Contents
 =============================================================
-    66   73.133 MiB   73.133 MiB         120       @classmethod
+    66   73.117 MiB   73.117 MiB         120       @classmethod
     67                                             def for_user(cls, user_id, actor, status=None):
-    68   73.133 MiB    0.000 MiB         120           if not cls._sees_everything(actor) and user_id != actor["user_id"]:
+    68   73.117 MiB    0.000 MiB         120           if not cls._sees_everything(actor) and user_id != actor["user_id"]:
     69                                                     cls._deny(actor, "You can only view your own notifications",
     70                                                               f"'{actor['username']}' tried to view the notifications of user {user_id}")
-    71   73.133 MiB    0.000 MiB         120           query = Notification.query.filter_by(user_id=user_id)
-    72   73.133 MiB    0.000 MiB         120           if status:
-    73   73.133 MiB    0.000 MiB          60               query = query.filter_by(status=validate_enum(status, NOTIFICATION_STATUSES, "status"))
-    74   73.133 MiB    0.000 MiB         120           return query.order_by(Notification.created_at.desc(), Notification.id.desc()).all()
+    71   73.117 MiB    0.000 MiB         120           query = Notification.query.filter_by(user_id=user_id)
+    72   73.117 MiB    0.000 MiB         120           if status:
+    73   73.117 MiB    0.000 MiB          60               query = query.filter_by(status=validate_enum(status, NOTIFICATION_STATUSES, "status"))
+    74   73.117 MiB    0.000 MiB         120           return query.order_by(Notification.created_at.desc(), Notification.id.desc()).all()
 
 

@@ -1,0 +1,25 @@
+Zoulfikar Shokor – Notifications – Req 4 Profiling
+recorded 2026-12-04T01:32:37 on Linux-6.18.44-fc-v1157-x86_64-with-glibc2.39 (build mode)
+
+=== EXPLAIN QUERY PLAN on the before profiling database
+$ cd .local/sprint1-baseline && python  # EXPLAIN QUERY PLAN (before)
+indexes: ['ix_notifications_user_id']
+SELECT * FROM notifications WHERE user_id=5 ORDER BY created_at DESC, id DESC
+     SEARCH notifications USING INDEX ix_notifications_user_id (user_id=?)
+     USE TEMP B-TREE FOR ORDER BY
+SELECT * FROM notifications WHERE user_id=5 AND status='Unread' ORDER BY created_at DESC, id DESC
+     SEARCH notifications USING INDEX ix_notifications_user_id (user_id=?)
+     USE TEMP B-TREE FOR ORDER BY
+SELECT * FROM notifications WHERE severity='Critical' ORDER BY created_at DESC, id DESC
+     SCAN notifications
+     USE TEMP B-TREE FOR ORDER BY
+
+=== EXPLAIN QUERY PLAN on the after profiling database
+$ cd . && python  # EXPLAIN QUERY PLAN (after)
+indexes: ['ix_notifications_user_id', 'ix_notifications_user_created', 'ix_notifications_severity_created']
+SELECT * FROM notifications WHERE user_id=5 ORDER BY created_at DESC, id DESC
+     SEARCH notifications USING INDEX ix_notifications_user_created (user_id=?)
+SELECT * FROM notifications WHERE user_id=5 AND status='Unread' ORDER BY created_at DESC, id DESC
+     SEARCH notifications USING INDEX ix_notifications_user_created (user_id=?)
+SELECT * FROM notifications WHERE severity='Critical' ORDER BY created_at DESC, id DESC
+     SEARCH notifications USING INDEX ix_notifications_severity_created (severity=?)

@@ -1,43 +1,43 @@
-Service: playbooks    Phase: before    Date: 2026-12-04 00:58
+Service: playbooks    Phase: before    Date: 2026-12-04 01:30
 Workload: 120 playbooks x 6 actions (3 history events each); 30x GET /playbooks, 120x GET /playbooks/<id>
-Timing runs (s): 0.1989, 0.2377, 0.2442, 0.2932, 0.2471, 0.2015, 0.2669, 0.2041, 0.2103, 0.1887, 0.2185, 0.2186, 0.3300, 0.1984, 0.2043  median 0.2185
+Timing runs (s): 0.2369, 0.1857, 0.1957, 0.1863, 0.1982, 0.2931, 0.2932, 0.1990, 0.2115, 0.2362, 0.2233, 0.1834, 0.1990, 0.1797, 0.2183  median 0.1990
 Python 3.13.18 on linux
 ====================================================================================================
-         359252 function calls (356312 primitive calls) in 0.442 seconds
+         359252 function calls (356312 primitive calls) in 0.394 seconds
 
    Ordered by: cumulative time
    List reduced from 568 to 30 due to restriction <30>
 
    ncalls  tottime  percall  cumtime  percall filename:lineno(function)
-        1    0.001    0.001    0.445    0.445 run_profiles.py:68(workload)
-      150    0.001    0.000    0.443    0.003 test.py:1163(get)
-      150    0.001    0.000    0.443    0.003 testing.py:204(open)
-      150    0.001    0.000    0.398    0.003 test.py:1062(open)
-      150    0.001    0.000    0.395    0.003 test.py:984(run_wsgi_app)
-      150    0.001    0.000    0.361    0.002 test.py:1230(run_wsgi_app)
-      150    0.001    0.000    0.356    0.002 app.py:1529(__call__)
-      150    0.001    0.000    0.355    0.002 app.py:1479(wsgi_app)
-      150    0.001    0.000    0.321    0.002 app.py:904(full_dispatch_request)
-      150    0.001    0.000    0.314    0.002 app.py:879(dispatch_request)
-      150    0.004    0.000    0.310    0.002 auth.py:74(wrapper)
-      120    0.002    0.000    0.179    0.001 routes.py:27(get)
-     3720    0.014    0.000    0.118    0.000 playbooks.py:22(to_dict)
-       30    0.002    0.000    0.099    0.003 routes.py:19(list_all)
-    31950    0.011    0.000    0.093    0.000 attributes.py:552(__get__)
-      270    0.000    0.000    0.090    0.000 session.py:2305(execute)
-      270    0.003    0.000    0.090    0.000 session.py:2138(_execute_internal)
-  240/120    0.000    0.000    0.082    0.001 attributes.py:1063(get)
-      120    0.000    0.000    0.078    0.001 attributes.py:1108(_fire_loader_callables)
-      120    0.001    0.000    0.078    0.001 strategies.py:871(_load_for_state)
-      120    0.003    0.000    0.077    0.001 strategies.py:1005(_emit_lazyload)
-      270    0.001    0.000    0.074    0.000 context.py:296(orm_execute_statement)
-      120    0.000    0.000    0.072    0.001 service.py:32(get)
-      120    0.000    0.000    0.071    0.001 scoping.py:940(get)
-      120    0.000    0.000    0.071    0.001 session.py:3583(get)
-      120    0.003    0.000    0.070    0.001 session.py:3756(_get_impl)
-      150    0.000    0.000    0.067    0.000 result.py:1766(all)
-      150    0.003    0.000    0.066    0.000 result.py:543(_allrows)
-      120    0.002    0.000    0.062    0.001 loading.py:526(load_on_pk_identity)
-      540    0.003    0.000    0.062    0.000 loading.py:207(chunks)
+        1    0.001    0.001    0.397    0.397 run_profiles.py:68(workload)
+      150    0.000    0.000    0.395    0.003 test.py:1163(get)
+      150    0.001    0.000    0.395    0.003 testing.py:204(open)
+      150    0.001    0.000    0.357    0.002 test.py:1062(open)
+      150    0.001    0.000    0.353    0.002 test.py:984(run_wsgi_app)
+      150    0.001    0.000    0.322    0.002 test.py:1230(run_wsgi_app)
+      150    0.001    0.000    0.317    0.002 app.py:1529(__call__)
+      150    0.001    0.000    0.317    0.002 app.py:1479(wsgi_app)
+      150    0.001    0.000    0.285    0.002 app.py:904(full_dispatch_request)
+      150    0.001    0.000    0.278    0.002 app.py:879(dispatch_request)
+      150    0.003    0.000    0.275    0.002 auth.py:74(wrapper)
+      120    0.002    0.000    0.168    0.001 routes.py:27(get)
+     3720    0.009    0.000    0.104    0.000 playbooks.py:22(to_dict)
+    31950    0.009    0.000    0.086    0.000 attributes.py:552(__get__)
+      270    0.000    0.000    0.084    0.000 session.py:2305(execute)
+      270    0.002    0.000    0.084    0.000 session.py:2138(_execute_internal)
+       30    0.001    0.000    0.078    0.003 routes.py:19(list_all)
+  240/120    0.000    0.000    0.078    0.001 attributes.py:1063(get)
+      120    0.000    0.000    0.074    0.001 attributes.py:1108(_fire_loader_callables)
+      120    0.001    0.000    0.074    0.001 strategies.py:871(_load_for_state)
+      120    0.003    0.000    0.072    0.001 strategies.py:1005(_emit_lazyload)
+      270    0.001    0.000    0.069    0.000 context.py:296(orm_execute_statement)
+      120    0.000    0.000    0.067    0.001 service.py:32(get)
+      120    0.000    0.000    0.067    0.001 scoping.py:940(get)
+      120    0.000    0.000    0.066    0.001 session.py:3583(get)
+      120    0.002    0.000    0.066    0.001 session.py:3756(_get_impl)
+      120    0.002    0.000    0.059    0.000 loading.py:526(load_on_pk_identity)
+      150    0.000    0.000    0.058    0.000 result.py:1766(all)
+      150    0.003    0.000    0.057    0.000 result.py:543(_allrows)
+      540    0.003    0.000    0.054    0.000 loading.py:207(chunks)
 
 
