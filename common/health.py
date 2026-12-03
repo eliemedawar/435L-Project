@@ -26,7 +26,10 @@ CHECK_TIMEOUT = 1.5   # seconds per dependency, so /ready answers quickly even w
 def _check_database():
     started = time.perf_counter()
     try:
-        db.session.execute(text("SELECT 1"))
+        # Read the schema, not just "SELECT 1": that needs a shared lock on the database file, so a locked,
+        # missing or unreadable database is reported as down (SELECT 1 succeeds without touching the file).
+        db.session.execute(text("SELECT count(*) FROM sqlite_master" if db.engine.dialect.name == "sqlite"
+                                else "SELECT 1"))
         return {"status": "up", "latency_ms": round((time.perf_counter() - started) * 1000, 1)}
     except Exception:   # never echo the driver's error text: it can contain file paths
         db.session.rollback()

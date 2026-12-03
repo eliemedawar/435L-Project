@@ -1,0 +1,9 @@
+# Coverage measures service code only (not the tests, profiling workloads or build files). Owner: Elie Medawar.
+[run]
+omit =
+    */tests/*
+    */profiling/*
+    */build.py
+    */build_src/*
+    */target/*
+    services/users/create_admin.py

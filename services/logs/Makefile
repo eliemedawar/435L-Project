@@ -27,10 +27,10 @@ help:          ## List the targets
 	@grep -E '^[a-z-]+:.*##' Makefile | sed 's/:.*##/ -/'
 
 install:       ## Install runtime + development dependencies (pytest, coverage, profilers, PyBuilder)
-	"$(PYTHON)" -m pip install -r $(ROOT)/requirements-dev.txt
+	$(PYTHON) -m pip install -r $(ROOT)/requirements-dev.txt
 
 build:         ## PyBuilder: clean, run the tests, package the service (target/dist)
-	"$(PYB)"
+	$(PYB) -C
 
 test:          ## Run this service's pytest suite on a temporary database
 	cd $(ROOT) && "$(abspath $(PYTHON))" -m pytest services/$(SERVICE)/tests -v
@@ -56,7 +56,7 @@ docker-stop:   ## Stop and remove the standalone container
 	-docker rm -f $(CONTAINER)
 
 package:       ## Source distribution only (no tests), via PyBuilder
-	"$(PYB)" clean publish
+	$(PYB) -C clean publish
 
 clean:         ## Remove build output, coverage data and caches
-	"$(PYTHON)" -c "import shutil, glob; [shutil.rmtree(p, ignore_errors=True) for p in ['target', 'build_src', '.pybuilder'] + glob.glob('**/__pycache__', recursive=True)]"
+	$(PYTHON) -c "import shutil, glob; [shutil.rmtree(p, ignore_errors=True) for p in ['target', 'build_src', '.pybuilder'] + glob.glob('**/__pycache__', recursive=True)]"
