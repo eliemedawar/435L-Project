@@ -1,0 +1,69 @@
+Service: reports    Phase: after    Date: 2026-12-04 01:03
+Workload: 20 rounds x 6 reports (summary, incidents, activity, assets, threats, vulnerabilities) against the six real source services over HTTP (Waitress)
+Timing runs (s): 0.5665, 0.6100, 0.6027, 0.6227, 0.5744, 0.6068, 0.6682, 0.5615, 0.5300, 0.6253, 0.5826, 0.6605, 0.6103, 0.6321, 0.6456  median 0.6100
+Python 3.13.18 on linux
+====================================================================================================
+Timer unit: 0.001 s
+
+Total time: 0.558022 s
+File: /home/claude/435L-Project/services/reports/routes_a.py
+Function: ReportBuilder.collect at line 62
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    62                                               def collect(self, service_name, required=False):
+    63       100        558.0      5.6    100.0          return self._accept(service_name, self._guarded_fetch(service_name), required)
+
+Total time: 0.341861 s
+File: /home/claude/435L-Project/services/reports/routes_a.py
+Function: security_summary_report at line 86
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    86                                           @reports_a_bp.route("/reports/summary", methods=["GET"])
+    87                                           @require_auth(roles=[ADMIN, AUDITOR])
+    88                                           def security_summary_report():
+    89        20          0.1      0.0      0.0      builder = ReportBuilder("security summary")
+    90                                               # Sprint II (Zoulfikar Shokor): the four sources are fetched concurrently, each through its circuit breaker.
+    91        20        336.6     16.8     98.5      users, assets, incidents, threats = builder.collect_many(("users", "assets", "incidents", "threats"))
+    92        40          0.8      0.0      0.2      report = builder.build({
+    93        20          0.0      0.0      0.0          "users": users.get("total_users"),
+    94        20          0.0      0.0      0.0          "assets": assets.get("total_assets"),
+    95        20          0.0      0.0      0.0          "incidents": incidents.get("total_incidents"),
+    96        20          0.0      0.0      0.0          "open_incidents": incidents.get("open_incidents"),
+    97        20          0.0      0.0      0.0          "critical_incidents": incidents.get("by_severity", {}).get("Critical"),
+    98        20          0.0      0.0      0.0          "threats": threats.get("total_threats"),
+    99        20          0.0      0.0      0.0          "critical_threats": threats.get("by_severity", {}).get("Critical"),
+   100                                               })
+   101        20          4.2      0.2      1.2      return success(report, "Security summary report generated")
+
+Total time: 0.10328 s
+File: /home/claude/435L-Project/services/reports/routes_b.py
+Function: assets at line 11
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    11                                           @reports_b_bp.route('/reports/assets',methods=['GET'])
+    12                                           @require_auth(roles=['admin','auditor'])
+    13                                           def assets():
+    14        20          0.1      0.0      0.1      builder=ReportBuilder('asset')
+    15        20        100.1      5.0     97.0      stats=builder.collect('assets',required=True)
+    16        60          3.0      0.1      2.9      return success(builder.build(dict(total_assets=stats['total_assets'],critical_assets=stats['critical_assets'],
+    17        40          0.0      0.0      0.0                                       assets_by_type=stats['by_type'])),'Asset report generated')
+
+Total time: 1.36507 s
+File: /home/claude/435L-Project/common/clients.py
+Function: fetch_service at line 63
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    63                                           def fetch_service(service_name, path, params=None):
+    64                                               """GET another service's endpoint with the service key.
+    65                                               Returns (status_code, data): status_code is None when the service could not be reached."""
+    66       180          0.2      0.0      0.0      try:
+    67       360       1357.8      3.8     99.5          response = _http().get(f"{service_url(service_name)}{path}", params=params,
+    68       180          0.5      0.0      0.0                                  headers=_service_headers(), timeout=Config.HTTP_TIMEOUT)
+    69       180          6.5      0.0      0.5          return response.status_code, response.json().get("data")
+    70                                               except (requests.RequestException, ValueError):
+    71                                                   return None, None
+

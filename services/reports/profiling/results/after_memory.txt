@@ -1,0 +1,29 @@
+Service: reports    Phase: after    Date: 2026-12-04 01:03
+Workload: 20 rounds x 6 reports (summary, incidents, activity, assets, threats, vulnerabilities) against the six real source services over HTTP (Waitress)
+Timing runs (s): 0.5665, 0.6100, 0.6027, 0.6227, 0.5744, 0.6068, 0.6682, 0.5615, 0.5300, 0.6253, 0.5826, 0.6605, 0.6103, 0.6321, 0.6456  median 0.6100
+Python 3.13.18 on linux
+====================================================================================================
+Peak process memory during one workload run: 73.6 MiB
+
+Filename: /home/claude/435L-Project/services/reports/routes_a.py
+
+Line #    Mem usage    Increment  Occurrences   Line Contents
+=============================================================
+    86   73.785 MiB   73.746 MiB          20   @reports_a_bp.route("/reports/summary", methods=["GET"])
+    87                                         @require_auth(roles=[ADMIN, AUDITOR])
+    88                                         def security_summary_report():
+    89   73.785 MiB    0.000 MiB          20       builder = ReportBuilder("security summary")
+    90                                             # Sprint II (Zoulfikar Shokor): the four sources are fetched concurrently, each through its circuit breaker.
+    91   73.785 MiB    0.039 MiB          20       users, assets, incidents, threats = builder.collect_many(("users", "assets", "incidents", "threats"))
+    92   73.785 MiB    0.000 MiB          40       report = builder.build({
+    93   73.785 MiB    0.000 MiB          20           "users": users.get("total_users"),
+    94   73.785 MiB    0.000 MiB          20           "assets": assets.get("total_assets"),
+    95   73.785 MiB    0.000 MiB          20           "incidents": incidents.get("total_incidents"),
+    96   73.785 MiB    0.000 MiB          20           "open_incidents": incidents.get("open_incidents"),
+    97   73.785 MiB    0.000 MiB          20           "critical_incidents": incidents.get("by_severity", {}).get("Critical"),
+    98   73.785 MiB    0.000 MiB          20           "threats": threats.get("total_threats"),
+    99   73.785 MiB    0.000 MiB          20           "critical_threats": threats.get("by_severity", {}).get("Critical"),
+   100                                             })
+   101   73.785 MiB    0.000 MiB          20       return success(report, "Security summary report generated")
+
+

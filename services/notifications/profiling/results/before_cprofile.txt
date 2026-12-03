@@ -1,0 +1,43 @@
+Service: notifications    Phase: before    Date: 2026-12-04 00:58
+Workload: 60 users x 50 notifications; 60x inbox, 60x unread inbox, 60x single notification, 20x search severity=Critical
+Timing runs (s): 0.4131, 0.4188, 0.3520, 0.3959, 0.3796, 0.3863, 0.4233, 0.3794, 0.4287, 0.3611, 0.4350, 0.3835, 0.4117, 0.3610, 0.4402  median 0.3959
+Python 3.13.18 on linux
+====================================================================================================
+         848018 function calls (842358 primitive calls) in 0.741 seconds
+
+   Ordered by: cumulative time
+   List reduced from 574 to 30 due to restriction <30>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.001    0.001    0.744    0.744 run_profiles.py:70(workload)
+      200    0.001    0.000    0.736    0.004 test.py:1163(get)
+      200    0.001    0.000    0.735    0.004 testing.py:204(open)
+      200    0.001    0.000    0.686    0.003 test.py:1062(open)
+      200    0.001    0.000    0.681    0.003 test.py:984(run_wsgi_app)
+      200    0.001    0.000    0.638    0.003 test.py:1230(run_wsgi_app)
+      200    0.001    0.000    0.632    0.003 app.py:1529(__call__)
+      200    0.001    0.000    0.631    0.003 app.py:1479(wsgi_app)
+      200    0.001    0.000    0.591    0.003 app.py:904(full_dispatch_request)
+      200    0.001    0.000    0.582    0.003 app.py:879(dispatch_request)
+      200    0.013    0.000    0.578    0.003 auth.py:74(wrapper)
+       20    0.000    0.000    0.284    0.014 routes.py:36(search_notifications)
+      140    0.002    0.000    0.263    0.002 query.py:2682(all)
+      140    0.000    0.000    0.196    0.001 result.py:1766(all)
+      140    0.009    0.000    0.196    0.001 result.py:543(_allrows)
+      120    0.001    0.000    0.191    0.002 routes.py:26(get_user_notifications)
+      140    0.000    0.000    0.181    0.001 result.py:1680(_fetchall_impl)
+      140    0.002    0.000    0.180    0.001 result.py:2271(_fetchall_impl)
+      400    0.008    0.000    0.179    0.000 loading.py:207(chunks)
+      140    0.007    0.000    0.168    0.001 routes.py:13(_list_response)
+       20    0.000    0.000    0.167    0.008 service.py:97(search)
+    20060    0.050    0.000    0.136    0.000 loading.py:1067(_instance)
+      120    0.001    0.000    0.134    0.001 service.py:66(for_user)
+    20060    0.052    0.000    0.124    0.000 notifications.py:26(to_dict)
+      200    0.000    0.000    0.077    0.000 session.py:2305(execute)
+      200    0.002    0.000    0.077    0.000 session.py:2138(_execute_internal)
+      140    0.001    0.000    0.065    0.000 query.py:2852(_iter)
+      200    0.001    0.000    0.065    0.000 context.py:296(orm_execute_statement)
+      200    0.000    0.000    0.053    0.000 base.py:1371(execute)
+      200    0.000    0.000    0.053    0.000 elements.py:514(_execute_on_connection)
+
+

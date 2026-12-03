@@ -1,0 +1,43 @@
+Service: playbooks    Phase: after    Date: 2026-12-04 00:58
+Workload: 120 playbooks x 6 actions (3 history events each); 30x GET /playbooks, 120x GET /playbooks/<id>
+Timing runs (s): 0.1465, 0.1476, 0.1424, 0.1599, 0.1702, 0.1679, 0.1523, 0.1617, 0.1563, 0.2152, 0.1752, 0.2287, 0.1512, 0.1629, 0.1551  median 0.1599
+Python 3.13.18 on linux
+====================================================================================================
+         277202 function calls (272732 primitive calls) in 0.347 seconds
+
+   Ordered by: cumulative time
+   List reduced from 590 to 30 due to restriction <30>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.001    0.001    0.349    0.349 run_profiles.py:68(workload)
+      150    0.000    0.000    0.347    0.002 test.py:1163(get)
+      150    0.001    0.000    0.347    0.002 testing.py:204(open)
+      150    0.001    0.000    0.307    0.002 test.py:1062(open)
+      150    0.001    0.000    0.304    0.002 test.py:984(run_wsgi_app)
+      150    0.001    0.000    0.268    0.002 test.py:1230(run_wsgi_app)
+      150    0.001    0.000    0.263    0.002 app.py:1529(__call__)
+      150    0.001    0.000    0.263    0.002 app.py:1479(wsgi_app)
+      150    0.001    0.000    0.228    0.002 app.py:904(full_dispatch_request)
+      150    0.001    0.000    0.221    0.001 app.py:879(dispatch_request)
+      150    0.001    0.000    0.218    0.001 auth.py:74(wrapper)
+      120    0.002    0.000    0.152    0.001 routes.py:27(get)
+      120    0.001    0.000    0.128    0.001 service.py:33(get)
+      120    0.000    0.000    0.117    0.001 scoping.py:940(get)
+      120    0.000    0.000    0.116    0.001 session.py:3583(get)
+      120    0.003    0.000    0.116    0.001 session.py:3756(_get_impl)
+      120    0.002    0.000    0.105    0.001 loading.py:526(load_on_pk_identity)
+      150    0.000    0.000    0.063    0.000 session.py:2305(execute)
+      150    0.002    0.000    0.063    0.000 session.py:2138(_execute_internal)
+      150    0.000    0.000    0.052    0.000 context.py:296(orm_execute_statement)
+       30    0.000    0.000    0.043    0.001 routes.py:19(list_all)
+      300    0.004    0.000    0.042    0.000 loading.py:207(chunks)
+      120    0.000    0.000    0.040    0.000 result.py:1807(one)
+      120    0.001    0.000    0.040    0.000 result.py:749(_only_one_row)
+      150    0.001    0.000    0.038    0.000 testing.py:193(_request_from_builder_args)
+      840    0.000    0.000    0.038    0.000 result.py:1675(_fetchone_impl)
+      840    0.001    0.000    0.037    0.000 result.py:2258(_fetchone_impl)
+     1890    0.001    0.000    0.035    0.000 {built-in method builtins.next}
+       30    0.004    0.000    0.035    0.001 service.py:130(list_all)
+      150    0.000    0.000    0.034    0.000 base.py:1371(execute)
+
+

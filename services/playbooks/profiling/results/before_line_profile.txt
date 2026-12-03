@@ -1,0 +1,67 @@
+Service: playbooks    Phase: before    Date: 2026-12-04 00:58
+Workload: 120 playbooks x 6 actions (3 history events each); 30x GET /playbooks, 120x GET /playbooks/<id>
+Timing runs (s): 0.1989, 0.2377, 0.2442, 0.2932, 0.2471, 0.2015, 0.2669, 0.2041, 0.2103, 0.1887, 0.2185, 0.2186, 0.3300, 0.1984, 0.2043  median 0.2185
+Python 3.13.18 on linux
+====================================================================================================
+Timer unit: 0.001 s
+
+Total time: 0.247372 s
+File: /home/claude/435L-Project/services/playbooks/routes.py
+Function: list_all at line 19
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    19                                           @playbooks_bp.route('/playbooks',methods=['GET'])
+    20                                           @require_auth(roles=['admin','analyst','auditor'])
+    21                                           def list_all():
+    22        30        163.3      5.4     66.0      items=PlaybookService.list_all()
+    23        30         84.1      2.8     34.0      return success({'count':len(items),'playbooks':[i.to_dict() for i in items]})
+
+Total time: 0.392493 s
+File: /home/claude/435L-Project/services/playbooks/routes.py
+Function: get at line 27
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    27                                           @playbooks_bp.route('/playbooks/<int:record_id>',methods=['GET'])
+    28                                           @require_auth(roles=['admin','analyst','auditor'])
+    29                                           def get(record_id):
+    30       120        392.5      3.3    100.0      return success(PlaybookService.get(record_id).to_dict(include_actions=True))
+
+Total time: 0.151074 s
+File: /home/claude/435L-Project/services/playbooks/service.py
+Function: PlaybookService.get at line 32
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    32                                               @staticmethod
+    33                                               def get(record_id):
+    34       120        151.0      1.3     99.9          item=db.session.get(Playbook,record_id) if 0 < record_id < 2**63 else None
+    35       120          0.1      0.0      0.0          if item is None:
+    36                                                       raise NotFoundError(f'Playbook {record_id} not found')
+    37       120          0.0      0.0      0.0          return item
+
+Total time: 0.275871 s
+File: /home/claude/435L-Project/models/playbooks.py
+Function: Playbook.to_dict at line 22
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    22                                               def to_dict(self, include_actions=False):
+    23      7440         33.2      0.0     12.0          result=dict(id=self.id,name=self.name,description=self.description,incident_category=self.incident_category,
+    24      3720         32.5      0.0     11.8                      severity=self.severity,created_by=self.created_by,created_at=iso(self.created_at))
+    25      3720          1.4      0.0      0.5          if include_actions:
+    26       120        207.4      1.7     75.2              result['actions']=[a.to_dict() for a in self.actions]
+    27      3720          1.4      0.0      0.5          return result
+
+Total time: 0.013471 s
+File: /home/claude/435L-Project/models/playbooks.py
+Function: ResponseAction.to_dict at line 46
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    46                                               def to_dict(self):
+    47      1440          6.8      0.0     50.6          return dict(id=self.id,playbook_id=self.playbook_id,description=self.description,step_number=self.step_number,
+    48       720          5.1      0.0     37.6                      status=self.status,assigned_user_id=self.assigned_user_id,completion_date=iso(self.completion_date),
+    49       720          1.6      0.0     11.7                      execution_history=self.execution_history)
+

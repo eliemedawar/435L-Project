@@ -1,0 +1,79 @@
+Service: notifications    Phase: before    Date: 2026-12-04 00:58
+Workload: 60 users x 50 notifications; 60x inbox, 60x unread inbox, 60x single notification, 20x search severity=Critical
+Timing runs (s): 0.4131, 0.4188, 0.3520, 0.3959, 0.3796, 0.3863, 0.4233, 0.3794, 0.4287, 0.3611, 0.4350, 0.3835, 0.4117, 0.3610, 0.4402  median 0.3959
+Python 3.13.18 on linux
+====================================================================================================
+Timer unit: 0.001 s
+
+Total time: 0.289087 s
+File: /home/claude/435L-Project/services/notifications/service.py
+Function: NotificationService.for_user at line 66
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    66                                               @classmethod
+    67                                               def for_user(cls, user_id, actor, status=None):
+    68       120          0.3      0.0      0.1          if not cls._sees_everything(actor) and user_id != actor["user_id"]:
+    69                                                       cls._deny(actor, "You can only view your own notifications",
+    70                                                                 f"'{actor['username']}' tried to view the notifications of user {user_id}")
+    71       120         28.0      0.2      9.7          query = Notification.query.filter_by(user_id=user_id)
+    72       120          0.1      0.0      0.0          if status:
+    73        60          7.9      0.1      2.7              query = query.filter_by(status=validate_enum(status, NOTIFICATION_STATUSES, "status"))
+    74       120        252.8      2.1     87.5          return query.order_by(Notification.created_at.desc(), Notification.id.desc()).all()
+
+Total time: 0.536888 s
+File: /home/claude/435L-Project/services/notifications/service.py
+Function: NotificationService.search at line 97
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    97                                               @classmethod
+    98                                               def search(cls, params, actor):
+    99        20          0.2      0.0      0.0          reject_unknown_fields(params, cls.SEARCH_PARAMS)
+   100        20          0.1      0.0      0.0          if not any(v.strip() for v in params.values()):
+   101                                                       raise ValidationError(f"Provide at least one search criterion: {', '.join(cls.SEARCH_PARAMS)}")
+   102                                           
+   103        20          2.6      0.1      0.5          query = Notification.query
+   104        20          0.0      0.0      0.0          if params.get("user"):
+   105                                                       user = params["user"].strip()
+   106                                                       if not user.isdigit():
+   107                                                           raise ValidationError("'user' must be a user id")
+   108                                                       query = query.filter_by(user_id=int(user))
+   109        20          0.0      0.0      0.0          if params.get("type"):
+   110                                                       query = query.filter_by(notification_type=validate_enum(params["type"], NOTIFICATION_TYPES, "type"))
+   111        20          0.0      0.0      0.0          if params.get("severity"):
+   112        20          5.8      0.3      1.1              query = query.filter_by(severity=validate_enum(params["severity"], SEVERITIES, "severity"))
+   113        20          0.0      0.0      0.0          if params.get("status"):
+   114                                                       query = query.filter_by(status=validate_enum(params["status"], NOTIFICATION_STATUSES, "status"))
+   115        20          0.0      0.0      0.0          if actor["role"] == ANALYST:          # analysts only ever search their own notifications
+   116                                                       query = query.filter_by(user_id=actor["user_id"])
+   117        20        528.2     26.4     98.4          return query.order_by(Notification.created_at.desc(), Notification.id.desc()).all()
+
+Total time: 0.449453 s
+File: /home/claude/435L-Project/services/notifications/routes.py
+Function: _list_response at line 13
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    13                                           def _list_response(notifications, message):
+    14       140        449.5      3.2    100.0      return success({"count": len(notifications), "notifications": [n.to_dict() for n in notifications]}, message)
+
+Total time: 0.366766 s
+File: /home/claude/435L-Project/models/notifications.py
+Function: Notification.to_dict at line 26
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    26                                               def to_dict(self):
+    27     20060         11.6      0.0      3.2          return {
+    28     20060         36.2      0.0      9.9              "id": self.id,
+    29     20060         36.5      0.0     10.0              "user_id": self.user_id,
+    30     20060         33.3      0.0      9.1              "title": self.title,
+    31     20060         33.7      0.0      9.2              "message": self.message,
+    32     20060         32.8      0.0      9.0              "notification_type": self.notification_type,
+    33     20060         32.6      0.0      8.9              "severity": self.severity,
+    34     20060         34.5      0.0      9.4              "status": self.status,
+    35     20060         68.0      0.0     18.5              "created_at": iso(self.created_at),
+    36     20060         47.5      0.0     13.0              "read_at": iso(self.read_at),
+    37                                                   }
+

@@ -11,7 +11,8 @@ notifications_bp = Blueprint("notifications", __name__)
 
 
 def _list_response(notifications, message):
-    return success({"count": len(notifications), "notifications": [n.to_dict() for n in notifications]}, message)
+    # Sprint II (Zoulfikar Shokor): the service now returns ready-made dicts (see NotificationService._rows).
+    return success({"count": len(notifications), "notifications": notifications}, message)
 
 
 # Developed by: Elie Medawar
@@ -19,7 +20,9 @@ def _list_response(notifications, message):
 @require_auth(roles=[ADMIN], allow_service=True)
 def create_notification():
     notification = NotificationService.create(get_json_body(), g.user)
-    return success(notification.to_dict(), "Notification created successfully", 201)
+    # Sprint II (Zoulfikar Shokor): the response also reports the e-mail delivery status.
+    return success({**notification.to_dict(), "email_delivery": notification.email_delivery},
+                   "Notification created successfully", 201)
 
 
 # Developed by: Elie Medawar

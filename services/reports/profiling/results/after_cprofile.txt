@@ -1,0 +1,43 @@
+Service: reports    Phase: after    Date: 2026-12-04 01:03
+Workload: 20 rounds x 6 reports (summary, incidents, activity, assets, threats, vulnerabilities) against the six real source services over HTTP (Waitress)
+Timing runs (s): 0.5665, 0.6100, 0.6027, 0.6227, 0.5744, 0.6068, 0.6682, 0.5615, 0.5300, 0.6253, 0.5826, 0.6605, 0.6103, 0.6321, 0.6456  median 0.6100
+Python 3.13.18 on linux
+====================================================================================================
+         429755 function calls (425595 primitive calls) in 0.922 seconds
+
+   Ordered by: cumulative time
+   List reduced from 661 to 30 due to restriction <30>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+      2/1    0.001    0.001    0.923    0.923 run_profiles.py:94(workload)
+  121/120    0.001    0.000    0.913    0.008 test.py:1163(get)
+  121/120    0.001    0.000    0.913    0.008 testing.py:204(open)
+  121/120    0.001    0.000    0.876    0.007 test.py:1062(open)
+      120    0.001    0.000    0.872    0.007 test.py:984(run_wsgi_app)
+      120    0.001    0.000    0.844    0.007 test.py:1230(run_wsgi_app)
+      120    0.001    0.000    0.839    0.007 app.py:1529(__call__)
+      120    0.001    0.000    0.838    0.007 app.py:1479(wsgi_app)
+      120    0.001    0.000    0.810    0.007 app.py:904(full_dispatch_request)
+      120    0.001    0.000    0.803    0.007 app.py:879(dispatch_request)
+      120    0.001    0.000    0.800    0.007 auth.py:74(wrapper)
+  180/120    0.001    0.000    0.754    0.006 routes_a.py:40(_guarded_fetch)
+  180/120    0.001    0.000    0.753    0.006 circuit_breaker.py:127(call)
+  180/120    0.003    0.000    0.748    0.006 routes_a.py:44(<lambda>)
+  180/120    0.002    0.000    0.745    0.006 clients.py:63(fetch_service)
+  180/120    0.001    0.000    0.738    0.006 sessions.py:593(get)
+  180/120    0.002    0.000    0.737    0.006 sessions.py:500(request)
+  180/120    0.004    0.000    0.678    0.006 sessions.py:673(send)
+  180/120    0.003    0.000    0.651    0.005 adapters.py:613(send)
+  180/120    0.004    0.000    0.620    0.005 connectionpool.py:598(urlopen)
+  180/120    0.002    0.000    0.609    0.005 connectionpool.py:383(_make_request)
+  180/130    0.003    0.000    0.562    0.004 connection.py:607(getresponse)
+  180/130    0.001    0.000    0.544    0.004 client.py:1434(getresponse)
+      100    0.000    0.000    0.493    0.005 _base.py:618(result_iterator)
+       80    0.000    0.000    0.491    0.006 _base.py:315(_result_or_cancel)
+       80    0.001    0.000    0.490    0.006 _base.py:430(result)
+       52    0.001    0.000    0.488    0.009 threading.py:327(wait)
+      100    0.000    0.000    0.480    0.005 routes_a.py:62(collect)
+  180/130    0.003    0.000    0.439    0.003 client.py:336(begin)
+  180/130    0.002    0.000    0.409    0.003 client.py:303(_read_status)
+
+

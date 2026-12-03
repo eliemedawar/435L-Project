@@ -1,0 +1,43 @@
+Service: notifications    Phase: after    Date: 2026-12-04 00:58
+Workload: 60 users x 50 notifications; 60x inbox, 60x unread inbox, 60x single notification, 20x search severity=Critical
+Timing runs (s): 0.2737, 0.2937, 0.2901, 0.2652, 0.2623, 0.3330, 0.2656, 0.2830, 0.3249, 0.3113, 0.3115, 0.3834, 0.3426, 0.3675, 0.3777  median 0.3113
+Python 3.13.18 on linux
+====================================================================================================
+         394478 function calls (387558 primitive calls) in 0.520 seconds
+
+   Ordered by: cumulative time
+   List reduced from 580 to 30 due to restriction <30>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.002    0.002    0.525    0.525 run_profiles.py:70(workload)
+      200    0.001    0.000    0.516    0.003 test.py:1163(get)
+      200    0.001    0.000    0.515    0.003 testing.py:204(open)
+      200    0.001    0.000    0.462    0.002 test.py:1062(open)
+      200    0.001    0.000    0.458    0.002 test.py:984(run_wsgi_app)
+      200    0.002    0.000    0.413    0.002 test.py:1230(run_wsgi_app)
+      200    0.001    0.000    0.405    0.002 app.py:1529(__call__)
+      200    0.001    0.000    0.404    0.002 app.py:1479(wsgi_app)
+      200    0.001    0.000    0.362    0.002 app.py:904(full_dispatch_request)
+      200    0.001    0.000    0.353    0.002 app.py:879(dispatch_request)
+      200    0.003    0.000    0.348    0.002 auth.py:74(wrapper)
+      140    0.016    0.000    0.185    0.001 service.py:48(_rows)
+      120    0.001    0.000    0.163    0.001 routes.py:27(get_user_notifications)
+      120    0.002    0.000    0.140    0.001 service.py:80(for_user)
+      140    0.001    0.000    0.129    0.001 query.py:2682(all)
+       20    0.000    0.000    0.108    0.005 routes.py:37(search_notifications)
+       20    0.001    0.000    0.086    0.004 service.py:111(search)
+      200    0.000    0.000    0.075    0.000 session.py:2305(execute)
+      200    0.002    0.000    0.075    0.000 session.py:2138(_execute_internal)
+      140    0.000    0.000    0.067    0.000 result.py:1367(all)
+      140    0.003    0.000    0.066    0.000 result.py:543(_allrows)
+      200    0.000    0.000    0.063    0.000 context.py:296(orm_execute_statement)
+      140    0.002    0.000    0.063    0.000 result.py:2271(_fetchall_impl)
+      400    0.019    0.000    0.062    0.000 loading.py:207(chunks)
+      140    0.001    0.000    0.061    0.000 query.py:2852(_iter)
+      200    0.001    0.000    0.051    0.000 testing.py:193(_request_from_builder_args)
+      200    0.000    0.000    0.048    0.000 base.py:1371(execute)
+      200    0.000    0.000    0.048    0.000 elements.py:514(_execute_on_connection)
+      200    0.002    0.000    0.047    0.000 base.py:1587(_execute_clauseelement)
+      200    0.000    0.000    0.043    0.000 errors.py:44(success)
+
+

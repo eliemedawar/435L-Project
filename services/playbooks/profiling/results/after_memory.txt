@@ -1,0 +1,18 @@
+Service: playbooks    Phase: after    Date: 2026-12-04 00:58
+Workload: 120 playbooks x 6 actions (3 history events each); 30x GET /playbooks, 120x GET /playbooks/<id>
+Timing runs (s): 0.1465, 0.1476, 0.1424, 0.1599, 0.1702, 0.1679, 0.1523, 0.1617, 0.1563, 0.2152, 0.1752, 0.2287, 0.1512, 0.1629, 0.1551  median 0.1599
+Python 3.13.18 on linux
+====================================================================================================
+Peak process memory during one workload run: 70.9 MiB
+
+Filename: /home/claude/435L-Project/services/playbooks/routes.py
+
+Line #    Mem usage    Increment  Occurrences   Line Contents
+=============================================================
+    19   71.152 MiB   70.984 MiB          30   @playbooks_bp.route('/playbooks',methods=['GET'])
+    20                                         @require_auth(roles=['admin','analyst','auditor'])
+    21                                         def list_all():
+    22   71.152 MiB    0.129 MiB          30       items=PlaybookService.list_all()   # Sprint II (Zoulfikar Shokor): already dicts, see PlaybookService.list_all
+    23   71.152 MiB    0.039 MiB          30       return success({'count':len(items),'playbooks':items})
+
+
