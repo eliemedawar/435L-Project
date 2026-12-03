@@ -228,7 +228,11 @@ class BreakerRegistry:
                 "breakers": {name: self.get(name).snapshot() for name in names}}
 
     # Developed by: Zoulfikar Shokor
-    def reset(self):
+    def reset(self, name=None):
+        """Close one named breaker (created if needed) or every existing one. Returns how many were reset."""
+        if name is not None:
+            self.get(name).reset()
+            return 1
         with self._lock:
             breakers = list(self._breakers.values())
         for breaker in breakers:

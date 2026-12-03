@@ -269,3 +269,22 @@ class TestThroughTheApi:
         assert response.status_code == 200 and response.get_json()["data"]["reset"] == 1
         assert BREAKERS.get("logs").state == CLOSED
         assert recorder.actions()[-1] == "CIRCUIT_BREAKERS_RESET"
+
+    def test_reset_one_service(self, client, sources):
+        down(sources, "logs")
+        down(sources, "assets")
+        for _ in range(3):
+            get(client, "/reports/activity")
+            get(client, "/reports/assets")
+        response = client.post("/reports/circuit-breakers/reset", json={"service": "assets"},
+                               headers=auth_header("admin", 1))
+        assert response.status_code == 200 and response.get_json()["message"] == "Reset the assets circuit breaker to closed"
+        assert BREAKERS.get("assets").state == CLOSED and BREAKERS.get("logs").state == OPEN
+
+    @pytest.mark.parametrize("body,message", [
+        ({"service": "payroll"}, "Unknown source service 'payroll'"), ({"service": None}, "Unknown source service"),
+        ({"everything": True}, "Unexpected field"), ("[1, 2]", "valid JSON object"), ("{broken", "valid JSON object")])
+    def test_reset_bad_body_is_400(self, client, body, message):
+        kwargs = {"json": body} if isinstance(body, dict) else {"data": body, "content_type": "application/json"}
+        response = client.post("/reports/circuit-breakers/reset", headers=auth_header("admin", 1), **kwargs)
+        assert response.status_code == 400 and message in response.get_json()["message"]
