@@ -1,0 +1,70 @@
+Service: playbooks    Phase: after    Date: 2026-12-04 01:30
+Workload: 120 playbooks x 6 actions (3 history events each); 30x GET /playbooks, 120x GET /playbooks/<id>
+Timing runs (s): 0.1606, 0.1642, 0.1516, 0.1694, 0.1670, 0.1475, 0.1684, 0.1669, 0.1659, 0.1719, 0.1586, 0.1651, 0.1678, 0.1652, 0.1654  median 0.1654
+Python 3.13.18 on linux
+====================================================================================================
+Timer unit: 0.001 s
+
+Total time: 0.0539821 s
+File: /home/claude/435L-Project/services/playbooks/routes.py
+Function: list_all at line 19
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    19                                           @playbooks_bp.route('/playbooks',methods=['GET'])
+    20                                           @require_auth(roles=['admin','analyst','auditor'])
+    21                                           def list_all():
+    22        30         46.0      1.5     85.3      items=PlaybookService.list_all()   # Sprint II (Zoulfikar Shokor): already dicts, see PlaybookService.list_all
+    23        30          8.0      0.3     14.7      return success({'count':len(items),'playbooks':items})
+
+Total time: 0.25002 s
+File: /home/claude/435L-Project/services/playbooks/routes.py
+Function: get at line 27
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    27                                           @playbooks_bp.route('/playbooks/<int:record_id>',methods=['GET'])
+    28                                           @require_auth(roles=['admin','analyst','auditor'])
+    29                                           def get(record_id):
+    30       120        250.0      2.1    100.0      return success(PlaybookService.get(record_id,with_actions=True).to_dict(include_actions=True))
+
+Total time: 0.214402 s
+File: /home/claude/435L-Project/services/playbooks/service.py
+Function: PlaybookService.get at line 33
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    33                                               @staticmethod
+    34                                               def get(record_id, with_actions=False):
+    35                                                   # Sprint II optimization (Zoulfikar Shokor): with_actions loads the playbook and its ordered actions in
+    36                                                   # one LEFT OUTER JOIN instead of a primary-key query followed by a lazy load of the actions.
+    37       120         16.3      0.1      7.6          options=[joinedload(Playbook.actions)] if with_actions else None
+    38       120        198.0      1.6     92.3          item=db.session.get(Playbook,record_id,options=options) if 0 < record_id < 2**63 else None
+    39       120          0.1      0.0      0.0          if item is None:
+    40                                                       raise NotFoundError(f'Playbook {record_id} not found')
+    41       120          0.0      0.0      0.0          return item
+
+Total time: 0.0131696 s
+File: /home/claude/435L-Project/models/playbooks.py
+Function: Playbook.to_dict at line 22
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    22                                               def to_dict(self, include_actions=False):
+    23       240          1.2      0.0      8.9          result=dict(id=self.id,name=self.name,description=self.description,incident_category=self.incident_category,
+    24       120          1.4      0.0     11.0                      severity=self.severity,created_by=self.created_by,created_at=iso(self.created_at))
+    25       120          0.0      0.0      0.3          if include_actions:
+    26       120         10.5      0.1     79.4              result['actions']=[a.to_dict() for a in self.actions]
+    27       120          0.0      0.0      0.3          return result
+
+Total time: 0.00932759 s
+File: /home/claude/435L-Project/models/playbooks.py
+Function: ResponseAction.to_dict at line 46
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    46                                               def to_dict(self):
+    47      1440          4.7      0.0     50.4          return dict(id=self.id,playbook_id=self.playbook_id,description=self.description,step_number=self.step_number,
+    48       720          3.5      0.0     37.9                      status=self.status,assigned_user_id=self.assigned_user_id,completion_date=iso(self.completion_date),
+    49       720          1.1      0.0     11.7                      execution_history=self.execution_history)
+

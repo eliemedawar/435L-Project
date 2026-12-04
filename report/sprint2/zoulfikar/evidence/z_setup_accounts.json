@@ -1,0 +1,29 @@
+{
+  "name": "z_setup_accounts",
+  "service": "Users, Assets, Incidents",
+  "requirement": "Setup",
+  "author": "Zoulfikar Shokor",
+  "recorded_at": "2026-12-04T01:55:24",
+  "platform": "macOS-26.6-arm64-arm-64bit",
+  "mode": "docker",
+  "sections": [
+    {
+      "operation": "demo accounts (one per role), one Critical asset and two incidents",
+      "service": "Users, Assets, Incidents",
+      "lines": [
+        "# passwords are generated and passed on stdin; they are kept only in .local/zoulfikar/credentials.json",
+        "{",
+        "  \"ids\": {",
+        "    \"admin\": 1,",
+        "    \"analyst\": 2,",
+        "    \"auditor\": 3,",
+        "    \"user\": 4",
+        "  },",
+        "  \"asset_id\": 1,",
+        "  \"ransomware_incident\": 1,",
+        "  \"phishing_incident\": 2",
+        "}"
+      ]
+    }
+  ]
+}

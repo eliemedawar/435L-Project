@@ -1,0 +1,16 @@
+Zoulfikar Shokor – Playbooks – Req 4 Profiling
+recorded 2026-12-04T01:32:37 on Linux-6.18.44-fc-v1157-x86_64-with-glibc2.39 (build mode)
+
+=== one SQL statement to open a playbook with its actions (was two: query + lazy load)
+$ /home/claude/435L-Project/.venv/bin/python -m pytest services/playbooks/tests/test_service.py -v -k Sprint2Optimization
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-8.4.2, pluggy-1.7.0 -- /home/claude/435L-Project/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/claude/435L-Project
+plugins: cov-7.0.0
+collecting ... collected 44 items / 42 deselected / 2 selected
+
+services/playbooks/tests/test_service.py::TestSprint2Optimization::test_list_rows_match_to_dict PASSED [ 50%]
+services/playbooks/tests/test_service.py::TestSprint2Optimization::test_get_with_actions_uses_one_query PASSED [100%]
+
+======================= 2 passed, 42 deselected in 0.26s =======================

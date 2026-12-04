@@ -1,0 +1,27 @@
+{
+  "name": "r5_server_logs",
+  "service": "Notifications, Playbooks, Reports",
+  "requirement": "Req 5 HTTP status codes",
+  "author": "Zoulfikar Shokor",
+  "recorded_at": "2026-12-04T01:57:26",
+  "platform": "macOS-26.6-arm64-arm-64bit",
+  "mode": "docker",
+  "sections": [
+    {
+      "operation": "server side: the 500s are logged with their stack trace; clients only saw 'Internal server error'",
+      "service": "Notifications, Playbooks, Reports",
+      "lines": [
+        "$ docker compose logs --since 10m notifications playbooks reports | grep -E 'Unhandled error|RuntimeError'",
+        "reports-1    | ERROR:reports:Unhandled error",
+        "playbooks-1  | ERROR:playbooks:Unhandled error",
+        "playbooks-1  |     raise RuntimeError(\"Deliberate fault injected for the HTTP 500 demonstration\")",
+        "playbooks-1  | RuntimeError: Deliberate fault injected for the HTTP 500 demonstration",
+        "reports-1    |     raise RuntimeError(\"Deliberate fault injected for the HTTP 500 demonstration\")",
+        "reports-1    | RuntimeError: Deliberate fault injected for the HTTP 500 demonstration",
+        "notifications-1  | ERROR:notifications:Unhandled error",
+        "notifications-1  |     raise RuntimeError(\"Deliberate fault injected for the HTTP 500 demonstration\")",
+        "notifications-1  | RuntimeError: Deliberate fault injected for the HTTP 500 demonstration"
+      ]
+    }
+  ]
+}

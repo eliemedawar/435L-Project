@@ -1,0 +1,114 @@
+Zoulfikar Shokor – Playbooks, Reports – Req 3 Docker
+recorded 2026-12-04T01:55:26 on macOS-26.6-arm64-arm-64bit (docker mode)
+
+=== data written before stopping the container
+> POST http://localhost:6009/playbooks
+>   Authorization: Bearer [REDACTED JWT]
+>   body: {"name": "Persistence check", "description": "Must survive container restarts", "incident_category": "Other", "severity": "Low"}
+< HTTP 201 CREATED  (11 ms)
+{
+  "status": "success",
+  "message": "Playbook created",
+  "data": {
+    "id": 1,
+    "name": "Persistence check",
+    "description": "Must survive container restarts",
+    "incident_category": "Other",
+    "severity": "Low",
+    "created_by": 1,
+    "created_at": "2026-12-03T23:55:26Z"
+  }
+}
+
+=== docker compose stop playbooks: container exited, port closed
+$ docker compose stop playbooks
+ Container 435l-project-playbooks-1 Stopping 
+ Container 435l-project-playbooks-1 Stopped
+$ docker compose ps -a playbooks --format table {{.Service}}	{{.State}}	{{.Status}}
+SERVICE     STATE     STATUS
+playbooks   exited    Exited (143) Less than a second ago
+> GET http://localhost:6009/health
+< no HTTP response: [Errno 61] Connection refused (1 ms)
+
+=== docker compose start playbooks: same container back, data still there
+$ docker compose start playbooks
+ Container 435l-project-db-init-1 Starting 
+ Container 435l-project-db-init-1 Started 
+ Container 435l-project-db-init-1 Waiting 
+ Container 435l-project-db-init-1 Exited 
+ Container 435l-project-playbooks-1 Starting 
+ Container 435l-project-playbooks-1 Started
+$ docker compose ps playbooks --format table {{.Service}}	{{.State}}	{{.Status}}
+SERVICE     STATE     STATUS
+playbooks   running   Up 1 second (health: starting)
+> GET http://localhost:6009/playbooks/1
+>   Authorization: Bearer [REDACTED JWT]
+< HTTP 200 OK  (14 ms)
+{
+  "status": "success",
+  "message": "OK",
+  "data": {
+    "id": 1,
+    "name": "Persistence check",
+    "description": "Must survive container restarts",
+    "incident_category": "Other",
+    "severity": "Low",
+    "created_by": 1,
+    "created_at": "2026-12-03T23:55:26Z",
+    "actions": []
+  }
+}
+
+=== container removed and recreated: the data lives in the sidrms-data volume
+$ docker compose ps -q playbooks
+f5685607afb4d6ab9576968990ed6fb6165afe676b5794aead160fc3ca22acb2
+$ docker compose rm -sf playbooks
+Going to remove 435l-project-playbooks-1
+ Container 435l-project-playbooks-1 Stopping 
+ Container 435l-project-playbooks-1 Stopped 
+ Container 435l-project-playbooks-1 Removing 
+ Container 435l-project-playbooks-1 Removed
+$ docker compose up -d playbooks
+ Container 435l-project-playbooks-1 Creating 
+ Container 435l-project-playbooks-1 Created 
+ Container 435l-project-db-init-1 Starting 
+ Container 435l-project-db-init-1 Started 
+ Container 435l-project-db-init-1 Waiting 
+ Container 435l-project-db-init-1 Exited 
+ Container 435l-project-playbooks-1 Starting 
+ Container 435l-project-playbooks-1 Started
+$ docker compose ps -q playbooks
+0ab81dbe15ca4536290d35232cc1d823e7d0a472796121775b7d1c02778a9aab
+# container id before f5685607afb4 -> after 0ab81dbe15ca (a new container)
+> GET http://localhost:6009/playbooks/1
+>   Authorization: Bearer [REDACTED JWT]
+< HTTP 200 OK  (14 ms)
+{
+  "status": "success",
+  "message": "OK",
+  "data": {
+    "id": 1,
+    "name": "Persistence check",
+    "description": "Must survive container restarts",
+    "incident_category": "Other",
+    "severity": "Low",
+    "created_by": 1,
+    "created_at": "2026-12-03T23:55:26Z",
+    "actions": []
+  }
+}
+
+=== docker compose restart reports
+$ docker compose restart reports
+ Container 435l-project-reports-1 Restarting 
+ Container 435l-project-reports-1 Started
+$ docker compose ps reports --format table {{.Service}}	{{.State}}	{{.Status}}
+SERVICE   STATE     STATUS
+reports   running   Up 1 second (health: starting)
+> GET http://localhost:6006/health
+< HTTP 200 OK  (3 ms)
+{
+  "status": "up",
+  "service": "reports",
+  "uptime_seconds": 0.8
+}

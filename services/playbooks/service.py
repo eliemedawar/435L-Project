@@ -1,5 +1,6 @@
 """Response workflow and durable execution history. Developed by: Marc Bteich."""
 import json
+from sqlalchemy.orm import joinedload
 from common.clients import fetch_service, log_event
 from common.db import db, iso, utcnow
 from common.enums import ACTION_STATUSES, INCIDENT_CATEGORIES, SEVERITIES, next_status
@@ -30,8 +31,11 @@ class PlaybookValidator:
 
 class PlaybookService:
     @staticmethod
-    def get(record_id):
-        item=db.session.get(Playbook,record_id) if 0 < record_id < 2**63 else None
+    def get(record_id, with_actions=False):
+        # Sprint II optimization (Zoulfikar Shokor): with_actions loads the playbook and its ordered actions in
+        # one LEFT OUTER JOIN instead of a primary-key query followed by a lazy load of the actions.
+        options=[joinedload(Playbook.actions)] if with_actions else None
+        item=db.session.get(Playbook,record_id,options=options) if 0 < record_id < 2**63 else None
         if item is None:
             raise NotFoundError(f'Playbook {record_id} not found')
         return item
@@ -120,6 +124,12 @@ class PlaybookService:
         db.session.commit()
         log_event(actor['user_id'],'PLAYBOOK_DELETED',f'Deleted playbook {record_id} and its actions',service='playbooks')
 
-    @staticmethod
-    def list_all():
-        return Playbook.query.order_by(Playbook.id).all()
+    # Developed by: Zoulfikar Shokor
+    LIST_COLUMNS=('id','name','description','incident_category','severity','created_by','created_at')
+
+    @classmethod
+    def list_all(cls):
+        """Sprint II optimization: the catalogue is read-only, so select its columns and build the same dicts as
+        Playbook.to_dict() directly, without creating (and instrumenting) one ORM object per playbook."""
+        rows=db.session.query(*(getattr(Playbook,c) for c in cls.LIST_COLUMNS)).order_by(Playbook.id).all()
+        return [dict(zip(cls.LIST_COLUMNS[:-1],row[:-1]),created_at=iso(row[-1])) for row in rows]

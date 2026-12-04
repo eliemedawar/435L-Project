@@ -1,0 +1,22 @@
+Service: notifications    Phase: after    Date: 2026-12-04 01:29
+Workload: 60 users x 50 notifications; 60x inbox, 60x unread inbox, 60x single notification, 20x search severity=Critical
+Timing runs (s): 0.3531, 0.3647, 0.4028, 0.3314, 0.2996, 0.3395, 0.3276, 0.3460, 0.3110, 0.3101, 0.3023, 0.3070, 0.3491, 0.4385, 0.4850  median 0.3395
+Python 3.13.18 on linux
+====================================================================================================
+Peak process memory during one workload run: 74.8 MiB
+
+Filename: /home/claude/435L-Project/services/notifications/service.py
+
+Line #    Mem usage    Increment  Occurrences   Line Contents
+=============================================================
+    84   74.777 MiB   74.777 MiB         120       @classmethod
+    85                                             def for_user(cls, user_id, actor, status=None):
+    86   74.777 MiB    0.000 MiB         120           if not cls._sees_everything(actor) and user_id != actor["user_id"]:
+    87                                                     cls._deny(actor, "You can only view your own notifications",
+    88                                                               f"'{actor['username']}' tried to view the notifications of user {user_id}")
+    89   74.777 MiB    0.000 MiB         120           query = Notification.query.filter_by(user_id=user_id)
+    90   74.777 MiB    0.000 MiB         120           if status:
+    91   74.777 MiB    0.000 MiB          60               query = query.filter_by(status=validate_enum(status, NOTIFICATION_STATUSES, "status"))
+    92   74.777 MiB    0.000 MiB         120           return cls._rows(query.order_by(Notification.created_at.desc(), Notification.id.desc()))
+
+

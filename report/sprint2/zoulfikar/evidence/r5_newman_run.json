@@ -1,0 +1,108 @@
+{
+  "name": "r5_newman_run",
+  "service": "Notifications, Playbooks, Reports",
+  "requirement": "Req 5 HTTP status codes",
+  "author": "Zoulfikar Shokor",
+  "recorded_at": "2026-12-04T01:55:32",
+  "platform": "macOS-26.6-arm64-arm-64bit",
+  "mode": "docker",
+  "sections": [
+    {
+      "operation": "folder A: every service up (FAULT_INJECTION=1 for the 500 demo)",
+      "service": "Notifications, Playbooks, Reports",
+      "lines": [
+        "$ docker run --rm -v /Users/zoulfikar/SIDRMS/435L-Project:/work -w /work -e NODE_PATH=/usr/local/lib/node_modules --entrypoint node postman/newman:6-alpine postman/run_newman_zoulfikar.cjs postman/sprint2_zoulfikar_status_codes.postman_collection.json .local/zoulfikar/newman_env.json A – 400 401 403 404 500 (all services up) report/sprint2/zoulfikar/evidence/r5_newman_A.json",
+        "{",
+        " \"folder\": \"A – 400 401 403 404 500 (all services up)\",",
+        " \"requests\": 20,",
+        " \"assertions\": 58,",
+        " \"failed\": 0,",
+        " \"failures\": []",
+        "}",
+        "Unable to find image 'postman/newman:6-alpine' locally",
+        "6-alpine: Pulling from postman/newman",
+        "e8d77df97bba: Pulling fs layer",
+        "9d78f986cf6a: Pulling fs layer",
+        "9fda8d8052c6: Pulling fs layer",
+        "ec2c8699950e: Pulling fs layer",
+        "f3a6da3bd45f: Pulling fs layer",
+        "6574fa545208: Pulling fs layer",
+        "e8d77df97bba: Download complete",
+        "6574fa545208: Download complete",
+        "9fda8d8052c6: Download complete",
+        "9d78f986cf6a: Download complete",
+        "9fda8d8052c6: Pull complete",
+        "ae668a7d50c7: Download complete",
+        "f3a6da3bd45f: Download complete",
+        "ec2c8699950e: Download complete",
+        "6574fa545208: Pull complete",
+        "9d78f986cf6a: Pull complete",
+        "ec2c8699950e: Pull complete",
+        "e8d77df97bba: Pull complete",
+        "f3a6da3bd45f: Pull complete",
+        "Digest: sha256:d9b5e780ead0026bbb37f3759cd7b10fc8a88cd4030c8266a7c5e343d75a5198",
+        "Status: Downloaded newer image for postman/newman:6-alpine"
+      ]
+    },
+    {
+      "operation": "dependencies stopped for folder B: Users, Incidents and the Mailpit e-mail provider",
+      "service": "Notifications, Playbooks, Reports",
+      "lines": [
+        "$ docker compose restart reports",
+        " Container 435l-project-reports-1 Restarting ",
+        " Container 435l-project-reports-1 Started",
+        "$ docker compose stop users",
+        " Container 435l-project-users-1 Stopping ",
+        " Container 435l-project-users-1 Stopped",
+        "$ docker compose stop incidents",
+        " Container 435l-project-incidents-1 Stopping ",
+        " Container 435l-project-incidents-1 Stopped",
+        "$ docker compose stop mailpit",
+        " Container 435l-project-mailpit-1 Stopping ",
+        " Container 435l-project-mailpit-1 Stopped",
+        "$ docker compose ps -a users incidents mailpit --format table {{.Service}}\t{{.State}}\t{{.Status}}",
+        "SERVICE     STATE     STATUS",
+        "incidents   exited    Exited (143) Less than a second ago",
+        "mailpit     exited    Exited (0) Less than a second ago",
+        "users       exited    Exited (143) Less than a second ago"
+      ]
+    },
+    {
+      "operation": "folder B: 503 Service Unavailable",
+      "service": "Notifications, Playbooks, Reports",
+      "lines": [
+        "$ docker run --rm -v /Users/zoulfikar/SIDRMS/435L-Project:/work -w /work -e NODE_PATH=/usr/local/lib/node_modules --entrypoint node postman/newman:6-alpine postman/run_newman_zoulfikar.cjs postman/sprint2_zoulfikar_status_codes.postman_collection.json .local/zoulfikar/newman_env.json B – 503 (Users, Incidents and the e-mail provider stopped) report/sprint2/zoulfikar/evidence/r5_newman_B.json",
+        "{",
+        " \"folder\": \"B – 503 (Users, Incidents and the e-mail provider stopped)\",",
+        " \"requests\": 6,",
+        " \"assertions\": 20,",
+        " \"failed\": 0,",
+        " \"failures\": []",
+        "}"
+      ]
+    },
+    {
+      "operation": "dependencies started again",
+      "service": "Notifications, Playbooks, Reports",
+      "lines": [
+        "$ docker compose start users",
+        " Container 435l-project-db-init-1 Starting ",
+        " Container 435l-project-db-init-1 Started ",
+        " Container 435l-project-db-init-1 Waiting ",
+        " Container 435l-project-db-init-1 Exited ",
+        " Container 435l-project-users-1 Starting ",
+        " Container 435l-project-users-1 Started",
+        "$ docker compose start incidents",
+        " Container 435l-project-db-init-1 Starting ",
+        " Container 435l-project-db-init-1 Started ",
+        " Container 435l-project-db-init-1 Waiting ",
+        " Container 435l-project-db-init-1 Exited ",
+        " Container 435l-project-incidents-1 Starting ",
+        " Container 435l-project-incidents-1 Started",
+        "$ docker compose start mailpit",
+        " Container 435l-project-mailpit-1 Starting ",
+        " Container 435l-project-mailpit-1 Started"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+Zoulfikar Shokor – Notifications, Playbooks, Reports – Req 3 Docker
+recorded 2026-12-04T01:53:02 on macOS-26.6-arm64-arm-64bit (docker mode)
+
+=== tools and configuration used for this run
+Run by: Zoulfikar Shokor   Date: 2026-12-04 01:53   Host: macOS-26.6-arm64-arm-64bit
+$ /Library/Developer/CommandLineTools/usr/bin/python3 --version
+Python 3.9.6
+$ docker version --format Docker client {{.Client.Version}}, engine {{.Server.Version}} ({{.Server.Os}}/{{.Server.Arch}})
+Docker client 29.10.1, engine 29.10.1 (linux/arm64)
+$ docker compose version
+Docker Compose version v5.8.1
+$ git log --oneline -3
+416fb8f Merge remote-tracking branch 'origin/s2/marc-engineering' into evidence-run
+5908b9f Record build, test, coverage and before/after profiling evidence for Notifications, Playbooks and Reports
+6dba523 Add Zoulfikar's status-code collection, evidence collection and rendering tools
+# .env (git-ignored) provides JWT_SECRET, SERVICE_KEY, SMTP_USERNAME and SMTP_PASSWORD at run time; generated now: JWT_SECRET, SERVICE_KEY, SMTP_PASSWORD
+$ git check-ignore -v .env .local/zoulfikar/credentials.json
+.gitignore:9:.env	.env
+.gitignore:22:.local/	.local/zoulfikar/credentials.json

@@ -1,0 +1,73 @@
+{
+  "name": "r4_notifications",
+  "service": "Notifications",
+  "requirement": "Req 4 Profiling",
+  "author": "Zoulfikar Shokor",
+  "recorded_at": "2026-12-04T01:28:59",
+  "platform": "Linux-6.18.44-fc-v1157-x86_64-with-glibc2.39",
+  "mode": "build",
+  "sections": [
+    {
+      "operation": "make coverage: pytest-cov line coverage of the service code",
+      "service": "Notifications",
+      "lines": [
+        "$ make -C services/notifications --no-print-directory coverage",
+        "cd ../.. && \"/home/claude/435L-Project/.venv/bin/python\" -m pytest services/notifications/tests -q --cov=services/notifications \\",
+        "\t--cov-report=term-missing --cov-report=html:services/notifications/target/htmlcov",
+        "........................................................................ [ 71%]",
+        ".............................                                            [100%]",
+        "================================ tests coverage ================================",
+        "_______________ coverage: platform linux, python 3.13.18-final-0 _______________",
+        "",
+        "Name                                        Stmts   Miss  Cover   Missing",
+        "-------------------------------------------------------------------------",
+        "services/notifications/__init__.py              0      0   100%",
+        "services/notifications/app.py                   9      9     0%   2-13",
+        "services/notifications/delivery.py             54      0   100%",
+        "services/notifications/indexes.py              14      1    93%   27",
+        "services/notifications/provider.py             64      1    98%   90",
+        "services/notifications/routes.py               41      0   100%",
+        "services/notifications/routes_delivery.py      24      0   100%",
+        "services/notifications/service.py             102      1    99%   132",
+        "-------------------------------------------------------------------------",
+        "TOTAL                                         308     12    96%",
+        "Coverage HTML written to dir services/notifications/target/htmlcov",
+        "101 passed in 12.39s"
+      ]
+    },
+    {
+      "operation": "BEFORE: the same workload on the unchanged Sprint I code (git worktree of main)",
+      "service": "Notifications",
+      "lines": [
+        "$ git -C /home/claude/435L-Project/.local/sprint1-baseline log --oneline -1",
+        "ecfc13f Add Elie Medawar's Sprint II evidence: build, test, Docker, profiling, status-code and enhancement outputs with captioned captures",
+        "$ cd /home/claude/435L-Project/.local/sprint1-baseline && /home/claude/435L-Project/.venv/bin/python services/notifications/profiling/run_profiles.py before",
+        "notifications [before] workload median 387.0 ms (min 359.4, max 566.1), peak memory 73.1 MiB",
+        "reports written to /home/claude/435L-Project/.local/sprint1-baseline/services/notifications/profiling/results"
+      ]
+    },
+    {
+      "operation": "AFTER: the identical workload on the optimized code (make profile PHASE=after)",
+      "service": "Notifications",
+      "lines": [
+        "$ make -C services/notifications --no-print-directory profile PHASE=after",
+        "cd ../.. && \"/home/claude/435L-Project/.venv/bin/python\" services/notifications/profiling/run_profiles.py after",
+        "notifications [after] workload median 339.5 ms (min 299.6, max 485.0), peak memory 74.8 MiB",
+        "reports written to /home/claude/435L-Project/services/notifications/profiling/results"
+      ]
+    },
+    {
+      "operation": "before/after measurements (profiling/results/summary.csv)",
+      "service": "Notifications",
+      "lines": [
+        "$ cat services/notifications/profiling/results/summary.csv",
+        "timestamp,service,phase,workload_median_s,workload_min_s,workload_max_s,peak_memory_mib,python",
+        "2026-12-04T01:29:32,notifications,before,0.3870,0.3594,0.5661,73.1,3.13.18",
+        "2026-12-04T01:29:45,notifications,after,0.3395,0.2996,0.4850,74.8,3.13.18",
+        "$ grep -H 'function calls' services/notifications/profiling/results/before_cprofile.txt services/notifications/profiling/results/after_cprofile.txt",
+        "services/notifications/profiling/results/before_cprofile.txt:         848018 function calls (842358 primitive calls) in 0.853 seconds",
+        "services/notifications/profiling/results/after_cprofile.txt:         394478 function calls (387558 primitive calls) in 0.704 seconds"
+      ]
+    }
+  ]
+}

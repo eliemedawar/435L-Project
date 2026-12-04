@@ -1,0 +1,16 @@
+Zoulfikar Shokor – Users, Assets, Incidents – Setup
+recorded 2026-12-04T01:55:24 on macOS-26.6-arm64-arm-64bit (docker mode)
+
+=== demo accounts (one per role), one Critical asset and two incidents
+# passwords are generated and passed on stdin; they are kept only in .local/zoulfikar/credentials.json
+{
+  "ids": {
+    "admin": 1,
+    "analyst": 2,
+    "auditor": 3,
+    "user": 4
+  },
+  "asset_id": 1,
+  "ransomware_incident": 1,
+  "phishing_incident": 2
+}

@@ -1,0 +1,46 @@
+Zoulfikar Shokor – Notifications – Req 3 Docker
+recorded 2026-12-04T01:53:03 on macOS-26.6-arm64-arm-64bit (docker mode)
+
+=== docker build of the notifications image (repository root as build context)
+$ docker build -f services/notifications/Dockerfile -t sidrms-notifications:2.0 .
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.36kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.13-slim
+#2 ...
+
+#3 [auth] library/python:pull token for registry-1.docker.io
+#3 DONE 0.0s
+
+... (143 lines omitted) ...
+#9 15.83 [notice] To update, run: pip install --upgrade pip
+#9 DONE 15.9s
+
+#10 [5/9] COPY common/ common/
+#10 DONE 0.0s
+
+#11 [6/9] COPY models/ models/
+#11 DONE 0.0s
+
+#12 [7/9] COPY services/__init__.py services/
+#12 DONE 0.0s
+
+#13 [8/9] COPY services/notifications/ services/notifications/
+#13 DONE 0.0s
+
+#14 [9/9] RUN useradd --create-home --uid 10001 appuser && mkdir -p /data && chown appuser /data
+#14 DONE 0.1s
+
+#15 exporting to image
+#15 exporting layers
+#15 exporting layers 0.5s done
+#15 exporting manifest sha256:3ec960bf29ebb70648dc574b8034e77b17c3bd8f501bd5d5a463b494b8b56672 done
+#15 exporting config sha256:ff17d3afa4d3935ae602c0ca6bb79769cfda58813caf47f40432937c33828a9e done
+#15 exporting attestation manifest sha256:ebcef6eb0bd53b187839b90eadcd587b2397d3edb3219e414ac14ef1d40606e7 done
+#15 exporting manifest list sha256:0f0bcf6d27c26ef5cfb65cf240ddcd10d58e42c8e4386ce34beeeb4fffedbcf0 done
+#15 naming to docker.io/library/sidrms-notifications:2.0 done
+#15 unpacking to docker.io/library/sidrms-notifications:2.0 0.1s done
+#15 DONE 0.7s

@@ -1,0 +1,85 @@
+{
+  "name": "r3_logs",
+  "service": "Notifications, Playbooks, Reports",
+  "requirement": "Req 3 Docker",
+  "author": "Zoulfikar Shokor",
+  "recorded_at": "2026-12-04T01:58:32",
+  "platform": "macOS-26.6-arm64-arm-64bit",
+  "mode": "docker",
+  "sections": [
+    {
+      "operation": "docker compose logs notifications",
+      "service": "Notifications",
+      "lines": [
+        "$ docker compose logs --no-color --tail 14 notifications",
+        "notifications-1  |  * notifications service on http://0.0.0.0:5008 (waitress)",
+        "notifications-1  | ERROR:notifications:Unhandled error",
+        "notifications-1  | Traceback (most recent call last):",
+        "notifications-1  |   File \"/usr/local/lib/python3.13/site-packages/flask/app.py\", line 915, in full_dispatch_request",
+        "notifications-1  |     rv = self.preprocess_request()",
+        "notifications-1  |   File \"/usr/local/lib/python3.13/site-packages/flask/app.py\", line 1291, in preprocess_request",
+        "notifications-1  |     rv = self.ensure_sync(before_func)()",
+        "notifications-1  |   File \"/app/common/app_factory.py\", line 29, in inject_fault",
+        "notifications-1  |     raise RuntimeError(\"Deliberate fault injected for the HTTP 500 demonstration\")",
+        "notifications-1  | RuntimeError: Deliberate fault injected for the HTTP 500 demonstration"
+      ]
+    },
+    {
+      "operation": "docker compose logs playbooks",
+      "service": "Playbooks",
+      "lines": [
+        "$ docker compose logs --no-color --tail 14 playbooks",
+        "playbooks-1  |  * playbooks service on http://0.0.0.0:5009 (waitress)",
+        "playbooks-1  | ERROR:playbooks:Unhandled error",
+        "playbooks-1  | Traceback (most recent call last):",
+        "playbooks-1  |   File \"/usr/local/lib/python3.13/site-packages/flask/app.py\", line 915, in full_dispatch_request",
+        "playbooks-1  |     rv = self.preprocess_request()",
+        "playbooks-1  |   File \"/usr/local/lib/python3.13/site-packages/flask/app.py\", line 1291, in preprocess_request",
+        "playbooks-1  |     rv = self.ensure_sync(before_func)()",
+        "playbooks-1  |   File \"/app/common/app_factory.py\", line 29, in inject_fault",
+        "playbooks-1  |     raise RuntimeError(\"Deliberate fault injected for the HTTP 500 demonstration\")",
+        "playbooks-1  | RuntimeError: Deliberate fault injected for the HTTP 500 demonstration"
+      ]
+    },
+    {
+      "operation": "docker compose logs reports",
+      "service": "Reports",
+      "lines": [
+        "$ docker compose logs --no-color --tail 14 reports",
+        "reports-1  |     rv = self.ensure_sync(before_func)()",
+        "reports-1  |   File \"/app/common/app_factory.py\", line 29, in inject_fault",
+        "reports-1  |     raise RuntimeError(\"Deliberate fault injected for the HTTP 500 demonstration\")",
+        "reports-1  | RuntimeError: Deliberate fault injected for the HTTP 500 demonstration",
+        "reports-1  |  * reports service on http://0.0.0.0:5006 (waitress)",
+        "reports-1  |  * reports service on http://0.0.0.0:5006 (waitress)",
+        "reports-1  | WARNING:sidrms.reports.circuit_breaker:circuit breaker for incidents: closed -> open (3 consecutive failures (last: not reachable or timed out))",
+        "reports-1  | WARNING:sidrms.reports.circuit_breaker:circuit breaker for vulnerabilities: closed -> open (3 consecutive failures (last: not reachable or timed out))",
+        "reports-1  | WARNING:sidrms.reports.circuit_breaker:circuit breaker for incidents: open -> half-open (recovery timeout of 20 s elapsed)",
+        "reports-1  | WARNING:sidrms.reports.circuit_breaker:circuit breaker for vulnerabilities: open -> half-open (recovery timeout of 20 s elapsed)",
+        "reports-1  | WARNING:sidrms.reports.circuit_breaker:circuit breaker for vulnerabilities: half-open -> open (trial call failed: not reachable or timed out)",
+        "reports-1  | WARNING:sidrms.reports.circuit_breaker:circuit breaker for vulnerabilities: open -> half-open (recovery timeout of 20 s elapsed)",
+        "reports-1  | WARNING:sidrms.reports.circuit_breaker:circuit breaker for vulnerabilities: half-open -> closed (trial call succeeded)",
+        "reports-1  | WARNING:sidrms.reports.circuit_breaker:circuit breaker for incidents: half-open -> closed (trial call succeeded)"
+      ]
+    },
+    {
+      "operation": "final container status",
+      "service": "Notifications, Playbooks, Reports",
+      "lines": [
+        "$ docker compose ps --format table {{.Service}}\t{{.Status}}\t{{.Ports}}",
+        "SERVICE           STATUS                            PORTS",
+        "assets            Up 6 seconds (healthy)            0.0.0.0:6002->5002/tcp, [::]:6002->5002/tcp",
+        "incidents         Up 4 seconds (health: starting)   0.0.0.0:6003->5003/tcp, [::]:6003->5003/tcp",
+        "logs              Up 3 minutes (healthy)            0.0.0.0:6005->5005/tcp, [::]:6005->5005/tcp",
+        "mailpit           Up 1 second (healthy)             0.0.0.0:8025->8025/tcp, [::]:8025->8025/tcp",
+        "notifications     Up 3 minutes (healthy)            0.0.0.0:6008->5008/tcp, [::]:6008->5008/tcp",
+        "playbooks         Up 3 minutes (healthy)            0.0.0.0:6009->5009/tcp, [::]:6009->5009/tcp",
+        "reports           Up About a minute (healthy)       0.0.0.0:6006->5006/tcp, [::]:6006->5006/tcp",
+        "threat-feed       Up 3 minutes (healthy)            5010/tcp",
+        "threats           Up 3 minutes (healthy)            0.0.0.0:6004->5004/tcp, [::]:6004->5004/tcp",
+        "users             Up About a minute (healthy)       0.0.0.0:6001->5001/tcp, [::]:6001->5001/tcp",
+        "vulnerabilities   Up 3 minutes (healthy)            0.0.0.0:6007->5007/tcp, [::]:6007->5007/tcp"
+      ]
+    }
+  ]
+}

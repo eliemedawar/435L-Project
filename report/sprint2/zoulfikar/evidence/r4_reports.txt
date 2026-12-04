@@ -1,0 +1,47 @@
+Zoulfikar Shokor – Reports – Req 4 Profiling
+recorded 2026-12-04T01:31:42 on Linux-6.18.44-fc-v1157-x86_64-with-glibc2.39 (build mode)
+
+=== make coverage: pytest-cov line coverage of the service code
+$ make -C services/reports --no-print-directory coverage
+cd ../.. && "/home/claude/435L-Project/.venv/bin/python" -m pytest services/reports/tests -q --cov=services/reports \
+	--cov-report=term-missing --cov-report=html:services/reports/target/htmlcov
+........................................................................ [ 82%]
+...............                                                          [100%]
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.13.18-final-0 _______________
+
+Name                                     Stmts   Miss  Cover   Missing
+----------------------------------------------------------------------
+services/reports/__init__.py                 0      0   100%
+services/reports/app.py                      8      8     0%   2-11
+services/reports/circuit_breaker.py        149      0   100%
+services/reports/routes_a.py                67      0   100%
+services/reports/routes_b.py                23      0   100%
+services/reports/routes_breakers.py         29      0   100%
+services/reports/test_integration_b.py      33     33     0%   2-38
+----------------------------------------------------------------------
+TOTAL                                      309     41    87%
+Coverage HTML written to dir services/reports/target/htmlcov
+87 passed in 5.25s
+
+=== BEFORE: the same workload on the unchanged Sprint I code (git worktree of main)
+$ git -C /home/claude/435L-Project/.local/sprint1-baseline log --oneline -1
+ecfc13f Add Elie Medawar's Sprint II evidence: build, test, Docker, profiling, status-code and enhancement outputs with captioned captures
+$ cd /home/claude/435L-Project/.local/sprint1-baseline && /home/claude/435L-Project/.venv/bin/python services/reports/profiling/run_profiles.py before
+reports [before] workload median 861.3 ms (min 757.5, max 974.6), peak memory 72.6 MiB
+reports written to /home/claude/435L-Project/.local/sprint1-baseline/services/reports/profiling/results
+
+=== AFTER: the identical workload on the optimized code (make profile PHASE=after)
+$ make -C services/reports --no-print-directory profile PHASE=after
+cd ../.. && "/home/claude/435L-Project/.venv/bin/python" services/reports/profiling/run_profiles.py after
+reports [after] workload median 776.6 ms (min 681.8, max 892.4), peak memory 73.7 MiB
+reports written to /home/claude/435L-Project/services/reports/profiling/results
+
+=== before/after measurements (profiling/results/summary.csv)
+$ cat services/reports/profiling/results/summary.csv
+timestamp,service,phase,workload_median_s,workload_min_s,workload_max_s,peak_memory_mib,python
+2026-12-04T01:32:13,reports,before,0.8613,0.7575,0.9746,72.6,3.13.18
+2026-12-04T01:32:36,reports,after,0.7766,0.6818,0.8924,73.7,3.13.18
+$ grep -H 'function calls' services/reports/profiling/results/before_cprofile.txt services/reports/profiling/results/after_cprofile.txt
+services/reports/profiling/results/before_cprofile.txt:         420960 function calls (418860 primitive calls) in 1.201 seconds
+services/reports/profiling/results/after_cprofile.txt:         429635 function calls (425400 primitive calls) in 1.204 seconds

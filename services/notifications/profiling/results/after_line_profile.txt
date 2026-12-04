@@ -1,0 +1,93 @@
+Service: notifications    Phase: after    Date: 2026-12-04 01:29
+Workload: 60 users x 50 notifications; 60x inbox, 60x unread inbox, 60x single notification, 20x search severity=Critical
+Timing runs (s): 0.3531, 0.3647, 0.4028, 0.3314, 0.2996, 0.3395, 0.3276, 0.3460, 0.3110, 0.3101, 0.3023, 0.3070, 0.3491, 0.4385, 0.4850  median 0.3395
+Python 3.13.18 on linux
+====================================================================================================
+Timer unit: 0.001 s
+
+Total time: 0.259969 s
+File: /home/claude/435L-Project/services/notifications/service.py
+Function: NotificationService.for_user at line 84
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    84                                               @classmethod
+    85                                               def for_user(cls, user_id, actor, status=None):
+    86       120          0.4      0.0      0.1          if not cls._sees_everything(actor) and user_id != actor["user_id"]:
+    87                                                       cls._deny(actor, "You can only view your own notifications",
+    88                                                                 f"'{actor['username']}' tried to view the notifications of user {user_id}")
+    89       120         31.0      0.3     11.9          query = Notification.query.filter_by(user_id=user_id)
+    90       120          0.1      0.0      0.0          if status:
+    91        60          9.5      0.2      3.7              query = query.filter_by(status=validate_enum(status, NOTIFICATION_STATUSES, "status"))
+    92       120        219.0      1.8     84.2          return cls._rows(query.order_by(Notification.created_at.desc(), Notification.id.desc()))
+
+Total time: 0.176476 s
+File: /home/claude/435L-Project/services/notifications/service.py
+Function: NotificationService.search at line 115
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+   115                                               @classmethod
+   116                                               def search(cls, params, actor):
+   117        20          0.1      0.0      0.1          reject_unknown_fields(params, cls.SEARCH_PARAMS)
+   118        20          0.1      0.0      0.0          if not any(v.strip() for v in params.values()):
+   119                                                       raise ValidationError(f"Provide at least one search criterion: {', '.join(cls.SEARCH_PARAMS)}")
+   120                                           
+   121        20          1.9      0.1      1.1          query = Notification.query
+   122        20          0.0      0.0      0.0          if params.get("user"):
+   123                                                       user = params["user"].strip()
+   124                                                       if not user.isdigit():
+   125                                                           raise ValidationError("'user' must be a user id")
+   126                                                       query = query.filter_by(user_id=int(user))
+   127        20          0.0      0.0      0.0          if params.get("type"):
+   128                                                       query = query.filter_by(notification_type=validate_enum(params["type"], NOTIFICATION_TYPES, "type"))
+   129        20          0.0      0.0      0.0          if params.get("severity"):
+   130        20          5.1      0.3      2.9              query = query.filter_by(severity=validate_enum(params["severity"], SEVERITIES, "severity"))
+   131        20          0.0      0.0      0.0          if params.get("status"):
+   132                                                       query = query.filter_by(status=validate_enum(params["status"], NOTIFICATION_STATUSES, "status"))
+   133        20          0.0      0.0      0.0          if actor["role"] == ANALYST:          # analysts only ever search their own notifications
+   134                                                       query = query.filter_by(user_id=actor["user_id"])
+   135        20        169.2      8.5     95.9          return cls._rows(query.order_by(Notification.created_at.desc(), Notification.id.desc()))
+
+Total time: 0.0517663 s
+File: /home/claude/435L-Project/services/notifications/routes.py
+Function: _list_response at line 13
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    13                                           def _list_response(notifications, message):
+    14                                               # Sprint II (Zoulfikar Shokor): the service now returns ready-made dicts (see NotificationService._rows).
+    15       140         51.8      0.4    100.0      return success({"count": len(notifications), "notifications": notifications}, message)
+
+Total time: 0.00199302 s
+File: /home/claude/435L-Project/models/notifications.py
+Function: Notification.to_dict at line 26
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    26                                               def to_dict(self):
+    27        60          0.1      0.0      5.7          return {
+    28        60          0.3      0.0     14.8              "id": self.id,
+    29        60          0.1      0.0      6.6              "user_id": self.user_id,
+    30        60          0.2      0.0      8.9              "title": self.title,
+    31        60          0.1      0.0      6.0              "message": self.message,
+    32        60          0.1      0.0      5.4              "notification_type": self.notification_type,
+    33        60          0.1      0.0      5.3              "severity": self.severity,
+    34        60          0.1      0.0      5.6              "status": self.status,
+    35        60          0.6      0.0     32.5              "created_at": iso(self.created_at),
+    36        60          0.2      0.0      9.2              "read_at": iso(self.read_at),
+    37                                                   }
+
+Total time: 0.359614 s
+File: /home/claude/435L-Project/services/notifications/service.py
+Function: NotificationService._rows at line 49
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    49                                               @classmethod
+    50                                               def _rows(cls, query):
+    51                                                   """Run a Notification query and return the rows as dicts identical to Notification.to_dict()."""
+    52       140        268.2      1.9     74.6          rows = query.with_entities(*(getattr(Notification, c) for c in cls.LIST_COLUMNS)).all()
+    53     40280         23.6      0.0      6.6          return [{"id": r[0], "user_id": r[1], "title": r[2], "message": r[3], "notification_type": r[4],
+    54     40280         67.7      0.0     18.8                   "severity": r[5], "status": r[6], "created_at": iso(r[7]), "read_at": iso(r[8])} for r in rows]
+

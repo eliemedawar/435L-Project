@@ -1,0 +1,1159 @@
+{
+  "info": {
+    "name": "Sprint II – HTTP status codes – Notifications, Playbooks, Reports (Zoulfikar Shokor)",
+    "description": "Sprint II requirement 5. Developed by: Zoulfikar Shokor. Folder A: every service up with FAULT_INJECTION=1. Folder B: Users, Incidents and the Mailpit provider stopped.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_users",
+      "value": "http://localhost:6001"
+    },
+    {
+      "key": "base_notifications",
+      "value": "http://localhost:6008"
+    },
+    {
+      "key": "base_playbooks",
+      "value": "http://localhost:6009"
+    },
+    {
+      "key": "base_reports",
+      "value": "http://localhost:6006"
+    },
+    {
+      "key": "admin_username",
+      "value": ""
+    },
+    {
+      "key": "admin_password",
+      "value": ""
+    },
+    {
+      "key": "analyst_username",
+      "value": ""
+    },
+    {
+      "key": "analyst_password",
+      "value": ""
+    },
+    {
+      "key": "auditor_username",
+      "value": ""
+    },
+    {
+      "key": "auditor_password",
+      "value": ""
+    },
+    {
+      "key": "user_username",
+      "value": ""
+    },
+    {
+      "key": "user_password",
+      "value": ""
+    },
+    {
+      "key": "analyst_id",
+      "value": ""
+    },
+    {
+      "key": "token_admin",
+      "value": ""
+    },
+    {
+      "key": "token_analyst",
+      "value": ""
+    },
+    {
+      "key": "token_auditor",
+      "value": ""
+    },
+    {
+      "key": "token_user",
+      "value": ""
+    },
+    {
+      "key": "playbook_id",
+      "value": ""
+    },
+    {
+      "key": "critical_notification_id",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "A – 400 401 403 404 500 (all services up)",
+      "item": [
+        {
+          "name": "Users – 200 – Setup: log in as admin",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Users: HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"JSON body with status and message\", () => { const b = pm.response.json(); pm.expect(b).to.have.property(\"status\"); });",
+                  "const json = pm.response.json();",
+                  "pm.collectionVariables.set(\"token_admin\", json.data.token); pm.environment.set(\"token_admin\", json.data.token);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_users}}/users/login",
+              "host": [
+                "{{base_users}}"
+              ],
+              "path": [
+                "users",
+                "login"
+              ]
+            },
+            "description": "**Developed by: Zoulfikar Shokor** – Sprint II requirement 5.\n\nObtains a token for the demo.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"{{admin_username}}\",\n  \"password\": \"{{admin_password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Users – 200 – Setup: log in as analyst",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Users: HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"JSON body with status and message\", () => { const b = pm.response.json(); pm.expect(b).to.have.property(\"status\"); });",
+                  "const json = pm.response.json();",
+                  "pm.collectionVariables.set(\"token_analyst\", json.data.token); pm.environment.set(\"token_analyst\", json.data.token);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_users}}/users/login",
+              "host": [
+                "{{base_users}}"
+              ],
+              "path": [
+                "users",
+                "login"
+              ]
+            },
+            "description": "**Developed by: Zoulfikar Shokor** – Sprint II requirement 5.\n\nObtains a token for the demo.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"{{analyst_username}}\",\n  \"password\": \"{{analyst_password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Users – 200 – Setup: log in as auditor",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Users: HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"JSON body with status and message\", () => { const b = pm.response.json(); pm.expect(b).to.have.property(\"status\"); });",
+                  "const json = pm.response.json();",
+                  "pm.collectionVariables.set(\"token_auditor\", json.data.token); pm.environment.set(\"token_auditor\", json.data.token);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_users}}/users/login",
+              "host": [
+                "{{base_users}}"
+              ],
+              "path": [
+                "users",
+                "login"
+              ]
+            },
+            "description": "**Developed by: Zoulfikar Shokor** – Sprint II requirement 5.\n\nObtains a token for the demo.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"{{auditor_username}}\",\n  \"password\": \"{{auditor_password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Users – 200 – Setup: log in as user",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Users: HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"JSON body with status and message\", () => { const b = pm.response.json(); pm.expect(b).to.have.property(\"status\"); });",
+                  "const json = pm.response.json();",
+                  "pm.collectionVariables.set(\"token_user\", json.data.token); pm.environment.set(\"token_user\", json.data.token);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_users}}/users/login",
+              "host": [
+                "{{base_users}}"
+              ],
+              "path": [
+                "users",
+                "login"
+              ]
+            },
+            "description": "**Developed by: Zoulfikar Shokor** – Sprint II requirement 5.\n\nObtains a token for the demo.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"{{user_username}}\",\n  \"password\": \"{{user_password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Playbooks – 201 – Setup: create a playbook",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Playbooks: HTTP 201\", () => pm.response.to.have.status(201));",
+                  "pm.test(\"JSON body with status and message\", () => { const b = pm.response.json(); pm.expect(b).to.have.property(\"status\"); });",
+                  "const json = pm.response.json();",
+                  "pm.collectionVariables.set(\"playbook_id\", json.data.id); pm.environment.set(\"playbook_id\", json.data.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_admin}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_playbooks}}/playbooks",
+              "host": [
+                "{{base_playbooks}}"
+              ],
+              "path": [
+                "playbooks"
+              ]
+            },
+            "description": "**Developed by: Zoulfikar Shokor** – Sprint II requirement 5.\n\nA playbook reused by folder B.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Status-code demo playbook\",\n  \"description\": \"Used by the Sprint II status-code collection\",\n  \"incident_category\": \"Malware\",\n  \"severity\": \"High\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Notifications – 400 – invalid severity",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Notifications: HTTP 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"JSON body with status and message\", () => { const b = pm.response.json(); pm.expect(b).to.have.property(\"status\"); });",
+                  "pm.test(\"Consistent error shape\", () => { const b = pm.response.json(); pm.expect(b.status).to.eql(\"error\"); pm.expect(b.message).to.be.a(\"string\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_admin}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_notifications}}/notifications",
+              "host": [
+                "{{base_notifications}}"
+              ],
+              "path": [
+                "notifications"
+              ]
+            },
+            "description": "**Developed by: Zoulfikar Shokor** – Sprint II requirement 5.\n\nBad Request: 'Urgent' is not one of Low, Medium, High, Critical.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user_id\": {{analyst_id}},\n  \"title\": \"Ransomware detected on FS-01\",\n  \"message\": \"Encrypted files found on the file server\",\n  \"notification_type\": \"Security Alert\",\n  \"severity\": \"Urgent\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Notifications – 401 – no token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Notifications: HTTP 401\", () => pm.response.to.have.status(401));",
+                  "pm.test(\"JSON body with status and message\", () => { const b = pm.response.json(); pm.expect(b).to.have.property(\"status\"); });",
+                  "pm.test(\"Consistent error shape\", () => { const b = pm.response.json(); pm.expect(b.status).to.eql(\"error\"); pm.expect(b.message).to.be.a(\"string\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_notifications}}/notifications/user/{{analyst_id}}",
+              "host": [
+                "{{base_notifications}}"
+              ],
+              "path": [
+                "notifications",
+                "user",
+                "{{analyst_id}}"
+              ]
+            },
+            "description": "**Developed by: Zoulfikar Shokor** – Sprint II requirement 5.\n\nUnauthorized: no Authorization header on a protected endpoint."
+          }
+        },
+        {
+          "name": "Notifications – 403 – analyst creates a notification",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Notifications: HTTP 403\", () => pm.response.to.have.status(403));",
+                  "pm.test(\"JSON body with status and message\", () => { const b = pm.response.json(); pm.expect(b).to.have.property(\"status\"); });",
+                  "pm.test(\"Consistent error shape\", () => { const b = pm.response.json(); pm.expect(b.status).to.eql(\"error\"); pm.expect(b.message).to.be.a(\"string\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_analyst}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_notifications}}/notifications",
+              "host": [
+                "{{base_notifications}}"
+              ],
+              "path": [
+                "notifications"
+              ]
+            },
+            "description": "**Developed by: Zoulfikar Shokor** – Sprint II requirement 5.\n\nForbidden: only administrators (and other services, with the service key) create notifications.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user_id\": {{analyst_id}},\n  \"title\": \"Ransomware detected on FS-01\",\n  \"message\": \"Encrypted files found on the file server\",\n  \"notification_type\": \"Security Alert\",\n  \"severity\": \"Critical\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Notifications – 404 – unknown notification",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Notifications: HTTP 404\", () => pm.response.to.have.status(404));",
+                  "pm.test(\"JSON body with status and message\", () => { const b = pm.response.json(); pm.expect(b).to.have.property(\"status\"); });",
+                  "pm.test(\"Consistent error shape\", () => { const b = pm.response.json(); pm.expect(b.status).to.eql(\"error\"); pm.expect(b.message).to.be.a(\"string\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_admin}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_notifications}}/notifications/999999",
+              "host": [
+                "{{base_notifications}}"
+              ],
+              "path": [
+                "notifications",
+                "999999"
+              ]
+            },
+            "description": "**Developed by: Zoulfikar Shokor** – Sprint II requirement 5.\n\nNot Found: there is no notification 999999."
+          }
+        },
+        {
+          "name": "Notifications – 500 – unexpected server error",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Notifications: HTTP 500\", () => pm.response.to.have.status(500));",
+                  "pm.test(\"JSON body with status and message\", () => { const b = pm.response.json(); pm.expect(b).to.have.property(\"status\"); });",
+                  "pm.test(\"Consistent error shape\", () => { const b = pm.response.json(); pm.expect(b.status).to.eql(\"error\"); pm.expect(b.message).to.be.a(\"string\"); });",
+                  "pm.test(\"No internal details leaked\", () => pm.expect(pm.response.text()).to.not.match(/Traceback|File \\\"|sqlite3|Exception|RuntimeError|\\/app\\//));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_admin}}"
+              },
+              {
+                "key": "X-Fault-Inject",
+                "value": "500"
+              }
+            ],
+            "url": {
+              "raw": "{{base_notifications}}/notifications/search?severity=Critical",
+              "host": [
+                "{{base_notifications}}"
+              ],
+              "path": [
+                "notifications",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "severity",
+                  "value": "Critical"
+                }
+              ]
+            },
+            "description": "**Developed by: Zoulfikar Shokor** – Sprint II requirement 5.\n\nInternal Server Error: a deliberate fault (X-Fault-Inject, only when FAULT_INJECTION=1) shows the generic handler; no stack trace or internal detail is returned."
+          }
+        },
+        {
+          "name": "Playbooks – 400 – invalid incident category",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Playbooks: HTTP 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"JSON body with status and message\", () => { const b = pm.response.json(); pm.expect(b).to.have.property(\"status\"); });",
+                  "pm.test(\"Consistent error shape\", () => { const b = pm.response.json(); pm.expect(b.status).to.eql(\"error\"); pm.expect(b.message).to.be.a(\"string\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_admin}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_playbooks}}/playbooks",
+              "host": [
+                "{{base_playbooks}}"
+              ],
+              "path": [
+                "playbooks"
+              ]
+            },
+            "description": "**Developed by: Zoulfikar Shokor** – Sprint II requirement 5.\n\nBad Request: 'Ransomware' is not an incident category.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Status-code demo playbook\",\n  \"description\": \"Used by the Sprint II status-code collection\",\n  \"incident_category\": \"Ransomware\",\n  \"severity\": \"High\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Playbooks – 401 – no token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Playbooks: HTTP 401\", () => pm.response.to.have.status(401));",
+                  "pm.test(\"JSON body with status and message\", () => { const b = pm.response.json(); pm.expect(b).to.have.property(\"status\"); });",
+                  "pm.test(\"Consistent error shape\", () => { const b = pm.response.json(); pm.expect(b.status).to.eql(\"error\"); pm.expect(b.message).to.be.a(\"string\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_playbooks}}/playbooks",
+              "host": [
+                "{{base_playbooks}}"
+              ],
+              "path": [
+                "playbooks"
+              ]
+            },
+            "description": "**Developed by: Zoulfikar Shokor** – Sprint II requirement 5.\n\nUnauthorized: no token."
+          }
+        },
+        {
+          "name": "Playbooks – 403 – regular user reads the playbooks",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Playbooks: HTTP 403\", () => pm.response.to.have.status(403));",
+                  "pm.test(\"JSON body with status and message\", () => { const b = pm.response.json(); pm.expect(b).to.have.property(\"status\"); });",
+                  "pm.test(\"Consistent error shape\", () => { const b = pm.response.json(); pm.expect(b.status).to.eql(\"error\"); pm.expect(b.message).to.be.a(\"string\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_user}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_playbooks}}/playbooks",
+              "host": [
+                "{{base_playbooks}}"
+              ],
+              "path": [
+                "playbooks"
+              ]
+            },
+            "description": "**Developed by: Zoulfikar Shokor** – Sprint II requirement 5.\n\nForbidden: response playbooks are for administrators, analysts and auditors."
+          }
+        },
+        {
+          "name": "Playbooks – 404 – unknown playbook",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Playbooks: HTTP 404\", () => pm.response.to.have.status(404));",
+                  "pm.test(\"JSON body with status and message\", () => { const b = pm.response.json(); pm.expect(b).to.have.property(\"status\"); });",
+                  "pm.test(\"Consistent error shape\", () => { const b = pm.response.json(); pm.expect(b.status).to.eql(\"error\"); pm.expect(b.message).to.be.a(\"string\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_analyst}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_playbooks}}/playbooks/999999",
+              "host": [
+                "{{base_playbooks}}"
+              ],
+              "path": [
+                "playbooks",
+                "999999"
+              ]
+            },
+            "description": "**Developed by: Zoulfikar Shokor** – Sprint II requirement 5.\n\nNot Found: no playbook 999999."
+          }
+        },
+        {
+          "name": "Playbooks – 500 – unexpected server error",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Playbooks: HTTP 500\", () => pm.response.to.have.status(500));",
+                  "pm.test(\"JSON body with status and message\", () => { const b = pm.response.json(); pm.expect(b).to.have.property(\"status\"); });",
+                  "pm.test(\"Consistent error shape\", () => { const b = pm.response.json(); pm.expect(b.status).to.eql(\"error\"); pm.expect(b.message).to.be.a(\"string\"); });",
+                  "pm.test(\"No internal details leaked\", () => pm.expect(pm.response.text()).to.not.match(/Traceback|File \\\"|sqlite3|Exception|RuntimeError|\\/app\\//));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_analyst}}"
+              },
+              {
+                "key": "X-Fault-Inject",
+                "value": "500"
+              }
+            ],
+            "url": {
+              "raw": "{{base_playbooks}}/playbooks",
+              "host": [
+                "{{base_playbooks}}"
+              ],
+              "path": [
+                "playbooks"
+              ]
+            },
+            "description": "**Developed by: Zoulfikar Shokor** – Sprint II requirement 5.\n\nInternal Server Error: deliberate fault, generic message only."
+          }
+        },
+        {
+          "name": "Reports – 400 – reset an unknown circuit breaker",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Reports: HTTP 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"JSON body with status and message\", () => { const b = pm.response.json(); pm.expect(b).to.have.property(\"status\"); });",
+                  "pm.test(\"Consistent error shape\", () => { const b = pm.response.json(); pm.expect(b.status).to.eql(\"error\"); pm.expect(b.message).to.be.a(\"string\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_admin}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_reports}}/reports/circuit-breakers/reset",
+              "host": [
+                "{{base_reports}}"
+              ],
+              "path": [
+                "reports",
+                "circuit-breakers",
+                "reset"
+              ]
+            },
+            "description": "**Developed by: Zoulfikar Shokor** – Sprint II requirement 5.\n\nBad Request: 'payroll' is not a source service.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"service\": \"payroll\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Reports – 401 – no token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Reports: HTTP 401\", () => pm.response.to.have.status(401));",
+                  "pm.test(\"JSON body with status and message\", () => { const b = pm.response.json(); pm.expect(b).to.have.property(\"status\"); });",
+                  "pm.test(\"Consistent error shape\", () => { const b = pm.response.json(); pm.expect(b.status).to.eql(\"error\"); pm.expect(b.message).to.be.a(\"string\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_reports}}/reports/summary",
+              "host": [
+                "{{base_reports}}"
+              ],
+              "path": [
+                "reports",
+                "summary"
+              ]
+            },
+            "description": "**Developed by: Zoulfikar Shokor** – Sprint II requirement 5.\n\nUnauthorized: no token."
+          }
+        },
+        {
+          "name": "Reports – 403 – analyst reads a report",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Reports: HTTP 403\", () => pm.response.to.have.status(403));",
+                  "pm.test(\"JSON body with status and message\", () => { const b = pm.response.json(); pm.expect(b).to.have.property(\"status\"); });",
+                  "pm.test(\"Consistent error shape\", () => { const b = pm.response.json(); pm.expect(b.status).to.eql(\"error\"); pm.expect(b.message).to.be.a(\"string\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_analyst}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_reports}}/reports/summary",
+              "host": [
+                "{{base_reports}}"
+              ],
+              "path": [
+                "reports",
+                "summary"
+              ]
+            },
+            "description": "**Developed by: Zoulfikar Shokor** – Sprint II requirement 5.\n\nForbidden: reports are for administrators and auditors."
+          }
+        },
+        {
+          "name": "Reports – 404 – unknown report",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Reports: HTTP 404\", () => pm.response.to.have.status(404));",
+                  "pm.test(\"JSON body with status and message\", () => { const b = pm.response.json(); pm.expect(b).to.have.property(\"status\"); });",
+                  "pm.test(\"Consistent error shape\", () => { const b = pm.response.json(); pm.expect(b.status).to.eql(\"error\"); pm.expect(b.message).to.be.a(\"string\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_auditor}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_reports}}/reports/payroll",
+              "host": [
+                "{{base_reports}}"
+              ],
+              "path": [
+                "reports",
+                "payroll"
+              ]
+            },
+            "description": "**Developed by: Zoulfikar Shokor** – Sprint II requirement 5.\n\nNot Found: there is no payroll report."
+          }
+        },
+        {
+          "name": "Reports – 500 – unexpected server error",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Reports: HTTP 500\", () => pm.response.to.have.status(500));",
+                  "pm.test(\"JSON body with status and message\", () => { const b = pm.response.json(); pm.expect(b).to.have.property(\"status\"); });",
+                  "pm.test(\"Consistent error shape\", () => { const b = pm.response.json(); pm.expect(b.status).to.eql(\"error\"); pm.expect(b.message).to.be.a(\"string\"); });",
+                  "pm.test(\"No internal details leaked\", () => pm.expect(pm.response.text()).to.not.match(/Traceback|File \\\"|sqlite3|Exception|RuntimeError|\\/app\\//));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_auditor}}"
+              },
+              {
+                "key": "X-Fault-Inject",
+                "value": "500"
+              }
+            ],
+            "url": {
+              "raw": "{{base_reports}}/reports/summary",
+              "host": [
+                "{{base_reports}}"
+              ],
+              "path": [
+                "reports",
+                "summary"
+              ]
+            },
+            "description": "**Developed by: Zoulfikar Shokor** – Sprint II requirement 5.\n\nInternal Server Error: deliberate fault, generic message only."
+          }
+        }
+      ]
+    },
+    {
+      "name": "B – 503 (Users, Incidents and the e-mail provider stopped)",
+      "item": [
+        {
+          "name": "Notifications – 201 – Setup: Critical notification while the provider is down",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Notifications: HTTP 201\", () => pm.response.to.have.status(201));",
+                  "pm.test(\"JSON body with status and message\", () => { const b = pm.response.json(); pm.expect(b).to.have.property(\"status\"); });",
+                  "const json = pm.response.json();",
+                  "pm.collectionVariables.set(\"critical_notification_id\", json.data.id); pm.environment.set(\"critical_notification_id\", json.data.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_admin}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_notifications}}/notifications",
+              "host": [
+                "{{base_notifications}}"
+              ],
+              "path": [
+                "notifications"
+              ]
+            },
+            "description": "**Developed by: Zoulfikar Shokor** – Sprint II requirement 5.\n\nThe notification is still created (in-app delivery never depends on the e-mail provider); its e-mail delivery is recorded as failed.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user_id\": {{analyst_id}},\n  \"title\": \"Ransomware detected on FS-01\",\n  \"message\": \"Encrypted files found on the file server\",\n  \"notification_type\": \"Security Alert\",\n  \"severity\": \"Critical\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Notifications – 503 – e-mail provider down",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Notifications: HTTP 503\", () => pm.response.to.have.status(503));",
+                  "pm.test(\"JSON body with status and message\", () => { const b = pm.response.json(); pm.expect(b).to.have.property(\"status\"); });",
+                  "pm.test(\"Consistent error shape\", () => { const b = pm.response.json(); pm.expect(b.status).to.eql(\"error\"); pm.expect(b.message).to.be.a(\"string\"); });",
+                  "pm.test(\"No internal details leaked\", () => pm.expect(pm.response.text()).to.not.match(/Traceback|File \\\"|sqlite3|Exception|RuntimeError|\\/app\\//));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_admin}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_notifications}}/notifications/{{critical_notification_id}}/deliveries",
+              "host": [
+                "{{base_notifications}}"
+              ],
+              "path": [
+                "notifications",
+                "{{critical_notification_id}}",
+                "deliveries"
+              ]
+            },
+            "description": "**Developed by: Zoulfikar Shokor** – Sprint II requirement 5.\n\nService Unavailable: retrying the e-mail while the Mailpit provider is stopped; the failed attempt is recorded."
+          }
+        },
+        {
+          "name": "Playbooks – 503 – Users service down",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Playbooks: HTTP 503\", () => pm.response.to.have.status(503));",
+                  "pm.test(\"JSON body with status and message\", () => { const b = pm.response.json(); pm.expect(b).to.have.property(\"status\"); });",
+                  "pm.test(\"Consistent error shape\", () => { const b = pm.response.json(); pm.expect(b.status).to.eql(\"error\"); pm.expect(b.message).to.be.a(\"string\"); });",
+                  "pm.test(\"No internal details leaked\", () => pm.expect(pm.response.text()).to.not.match(/Traceback|File \\\"|sqlite3|Exception|RuntimeError|\\/app\\//));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_analyst}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_playbooks}}/playbooks/{{playbook_id}}/actions",
+              "host": [
+                "{{base_playbooks}}"
+              ],
+              "path": [
+                "playbooks",
+                "{{playbook_id}}",
+                "actions"
+              ]
+            },
+            "description": "**Developed by: Zoulfikar Shokor** – Sprint II requirement 5.\n\nService Unavailable: the Users service, which must confirm that the assigned user exists and is Active, is stopped.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"description\": \"Isolate the host\",\n  \"step_number\": 1,\n  \"assigned_user_id\": {{analyst_id}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Playbooks – 503 – readiness with Users and Incidents down",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Playbooks: HTTP 503\", () => pm.response.to.have.status(503));",
+                  "pm.test(\"JSON body with status and message\", () => { const b = pm.response.json(); pm.expect(b).to.have.property(\"status\"); });",
+                  "pm.test(\"No internal details leaked\", () => pm.expect(pm.response.text()).to.not.match(/Traceback|File \\\"|sqlite3|Exception|RuntimeError|\\/app\\//));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_playbooks}}/ready",
+              "host": [
+                "{{base_playbooks}}"
+              ],
+              "path": [
+                "ready"
+              ]
+            },
+            "description": "**Developed by: Zoulfikar Shokor** – Sprint II requirement 5.\n\nService Unavailable: /ready lists each dependency; users and incidents are down."
+          }
+        },
+        {
+          "name": "Reports – 503 – Incidents service down",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Reports: HTTP 503\", () => pm.response.to.have.status(503));",
+                  "pm.test(\"JSON body with status and message\", () => { const b = pm.response.json(); pm.expect(b).to.have.property(\"status\"); });",
+                  "pm.test(\"Consistent error shape\", () => { const b = pm.response.json(); pm.expect(b.status).to.eql(\"error\"); pm.expect(b.message).to.be.a(\"string\"); });",
+                  "pm.test(\"No internal details leaked\", () => pm.expect(pm.response.text()).to.not.match(/Traceback|File \\\"|sqlite3|Exception|RuntimeError|\\/app\\//));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_auditor}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_reports}}/reports/incidents",
+              "host": [
+                "{{base_reports}}"
+              ],
+              "path": [
+                "reports",
+                "incidents"
+              ]
+            },
+            "description": "**Developed by: Zoulfikar Shokor** – Sprint II requirement 5.\n\nService Unavailable: the incident report cannot be built without the Incidents service."
+          }
+        },
+        {
+          "name": "Reports – 503 – readiness with sources down",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Reports: HTTP 503\", () => pm.response.to.have.status(503));",
+                  "pm.test(\"JSON body with status and message\", () => { const b = pm.response.json(); pm.expect(b).to.have.property(\"status\"); });",
+                  "pm.test(\"No internal details leaked\", () => pm.expect(pm.response.text()).to.not.match(/Traceback|File \\\"|sqlite3|Exception|RuntimeError|\\/app\\//));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_reports}}/ready",
+              "host": [
+                "{{base_reports}}"
+              ],
+              "path": [
+                "ready"
+              ]
+            },
+            "description": "**Developed by: Zoulfikar Shokor** – Sprint II requirement 5.\n\nService Unavailable: /ready shows which source services are down."
+          }
+        }
+      ]
+    }
+  ]
+}

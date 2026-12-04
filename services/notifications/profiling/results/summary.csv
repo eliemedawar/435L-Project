@@ -1,0 +1,3 @@
+timestamp,service,phase,workload_median_s,workload_min_s,workload_max_s,peak_memory_mib,python
+2026-12-04T01:29:32,notifications,before,0.3870,0.3594,0.5661,73.1,3.13.18
+2026-12-04T01:29:45,notifications,after,0.3395,0.2996,0.4850,74.8,3.13.18
