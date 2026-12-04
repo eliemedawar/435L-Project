@@ -1,0 +1,46 @@
+Zoulfikar Shokor – Reports – Req 3 Docker
+recorded 2026-12-04T01:54:32 on macOS-26.6-arm64-arm-64bit (docker mode)
+
+=== docker build of the reports image (repository root as build context)
+$ docker build -f services/reports/Dockerfile -t sidrms-reports:2.0 .
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.32kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.13-slim
+#2 DONE 0.2s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 374B done
+#3 DONE 0.0s
+... (14 lines omitted) ...
+
+#8 [6/9] COPY models/ models/
+#8 CACHED
+
+#9 [3/9] COPY requirements.txt .
+#9 CACHED
+
+#10 [2/9] WORKDIR /app
+#10 CACHED
+
+#11 [7/9] COPY services/__init__.py services/
+#11 CACHED
+
+#12 [8/9] COPY services/reports/ services/reports/
+#12 DONE 0.0s
+
+#13 [9/9] RUN useradd --create-home --uid 10001 appuser && mkdir -p /data && chown appuser /data
+#13 DONE 0.1s
+
+#14 exporting to image
+#14 exporting layers 0.0s done
+#14 exporting manifest sha256:2a57fb73b681494f75657edae86fdcb702bbf30630477d498fa7d0ff4645e956 done
+#14 exporting config sha256:d83b4f03065f6f78258213c9d47acdb6eb4df333421859d14750439428ed42be done
+#14 exporting attestation manifest sha256:7fb7061c0f8b018f0db8b109d5583987213c32b1549e904a13ed918bc5cf8c9b done
+#14 exporting manifest list sha256:0355624c59432a412772108188be83d995d2bd93932ceb4ed81eff2c3d542363 done
+#14 naming to docker.io/library/sidrms-reports:2.0 done
+#14 unpacking to docker.io/library/sidrms-reports:2.0 done
+#14 DONE 0.0s

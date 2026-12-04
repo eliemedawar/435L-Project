@@ -1,0 +1,322 @@
+Zoulfikar Shokor – Notifications – Enhancement 3: Third-party notification provider
+recorded 2026-12-04T01:58:30 on macOS-26.6-arm64-arm-64bit (docker mode)
+
+=== secure configuration: SMTP credentials only in .env, injected at run time
+$ docker image inspect sidrms-notifications:2.0 --format {{json .Config.Env}}
+["PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin","LANG=C.UTF-8","GPG_KEY=7169605F62C751356D054A26A821E680E5FA6305","PYTHON_VERSION=3.13.18","PYTHON_SHA256=abb0102e6d4ae027509bcb82327d9dd85515b44a3ba8ad538cfc5e9847029f68","PYTHONDONTWRITEBYTECODE=1","PYTHONUNBUFFERED=1","HOST=0.0.0.0","DATABASE_URL=sqlite:////data/sidrms.db"]
+$ docker compose exec -T notifications python -c import os; [print(f'{k:24} = {os.getenv(k)}') for k in ('SMTP_HOST','SMTP_PORT','SMTP_USERNAME','EMAIL_ALERT_MIN_SEVERITY')]; print('SMTP_PASSWORD            set:', bool(os.getenv('SMTP_PASSWORD')))
+SMTP_HOST                = mailpit
+SMTP_PORT                = 1025
+SMTP_USERNAME            = sidrms-alerts
+EMAIL_ALERT_MIN_SEVERITY = Critical
+SMTP_PASSWORD            set: True
+$ git grep -c -F [REDACTED]
+(exit code 1)
+# git grep found no file containing the SMTP password (exit code 1 = no match)
+
+=== below the threshold: a High notification is not e-mailed
+> POST http://localhost:6008/notifications
+>   Authorization: Bearer [REDACTED JWT]
+>   body: {"user_id": 2, "title": "Suspicious login", "message": "Files on FS-01 are being encrypted. Isolate the server now.", "notification_type": "Security Alert", "severity": "High"}
+< HTTP 201 CREATED  (6 ms)
+{
+  "status": "success",
+  "message": "Notification created successfully",
+  "data": {
+    "id": 2,
+    "user_id": 2,
+    "title": "Suspicious login",
+    "message": "Files on FS-01 are being encrypted. Isolate the server now.",
+    "notification_type": "Security Alert",
+    "severity": "High",
+    "status": "Unread",
+    "created_at": "2026-12-03T23:58:30Z",
+    "read_at": null,
+    "email_delivery": {
+      "channel": "email",
+      "status": "not_required",
+      "reason": "only Critical and above are e-mailed"
+    }
+  }
+}
+
+=== Critical notification: delivered to the provider and recorded as sent
+> POST http://localhost:6008/notifications
+>   Authorization: Bearer [REDACTED JWT]
+>   body: {"user_id": 2, "title": "Ransomware detected on FS-01", "message": "Files on FS-01 are being encrypted. Isolate the server now.", "notification_type": "Security Alert", "severity": "Critical"}
+< HTTP 201 CREATED  (11 ms)
+{
+  "status": "success",
+  "message": "Notification created successfully",
+  "data": {
+    "id": 3,
+    "user_id": 2,
+    "title": "Ransomware detected on FS-01",
+    "message": "Files on FS-01 are being encrypted. Isolate the server now.",
+    "notification_type": "Security Alert",
+    "severity": "Critical",
+    "status": "Unread",
+    "created_at": "2026-12-03T23:58:30Z",
+    "read_at": null,
+    "email_delivery": {
+      "id": 3,
+      "notification_id": 3,
+      "channel": "email",
+      "recipient": "z_analyst@sidrms.lab",
+      "status": "sent",
+      "attempt": 1,
+      "error": null,
+      "provider_message_id": "<179634231048.6.1478603284102607621.notification-3@sidrms.local>",
+      "attempted_at": "2026-12-03T23:58:30Z"
+    }
+  }
+}
+
+=== the e-mail in the provider's inbox (Mailpit REST API)
+> GET http://localhost:8025/api/v1/messages?limit=1
+< HTTP 200 OK  (1 ms)
+{
+  "total": 1,
+  "latest": {
+    "ID": "3fwPpvYK4cDQMwDxYU0Qpy",
+    "From": {
+      "Name": "SIDRMS Alerts",
+      "Address": "alerts@sidrms.local"
+    },
+    "To": [
+      {
+        "Name": "",
+        "Address": "z_analyst@sidrms.lab"
+      }
+    ],
+    "Subject": "[SIDRMS Critical] Ransomware detected on FS-01",
+    "Created": "2026-12-03T23:58:30.484Z",
+    "Snippet": "Files on FS-01 are being encrypted. Isolate the server now. Type: Security Alert Severity: Critical Notification #3. Sign in to SIDRMS to view and acknowledge it."
+  }
+}
+> GET http://localhost:8025/api/v1/message/3fwPpvYK4cDQMwDxYU0Qpy/headers
+< HTTP 200 OK  (1 ms)
+{
+  "Subject": [
+    "[SIDRMS Critical] Ransomware detected on FS-01"
+  ],
+  "From": [
+    "SIDRMS Alerts <alerts@sidrms.local>"
+  ],
+  "To": [
+    "z_analyst@sidrms.lab"
+  ],
+  "Message-Id": [
+    "<179634231048.6.1478603284102607621.notification-3@sidrms.local>"
+  ],
+  "X-Sidrms-Notification-Id": [
+    "3"
+  ]
+}
+
+=== provider down: the notification is still created; the e-mail is recorded as failed
+$ docker compose stop mailpit
+ Container 435l-project-mailpit-1 Stopping 
+ Container 435l-project-mailpit-1 Stopped
+> POST http://localhost:6008/notifications
+>   Authorization: Bearer [REDACTED JWT]
+>   body: {"user_id": 2, "title": "Ransomware spreading", "message": "Files on FS-01 are being encrypted. Isolate the server now.", "notification_type": "Security Alert", "severity": "Critical"}
+< HTTP 201 CREATED  (16 ms)
+{
+  "status": "success",
+  "message": "Notification created successfully",
+  "data": {
+    "id": 4,
+    "user_id": 2,
+    "title": "Ransomware spreading",
+    "message": "Files on FS-01 are being encrypted. Isolate the server now.",
+    "notification_type": "Security Alert",
+    "severity": "Critical",
+    "status": "Unread",
+    "created_at": "2026-12-03T23:58:30Z",
+    "read_at": null,
+    "email_delivery": {
+      "id": 4,
+      "notification_id": 4,
+      "channel": "email",
+      "recipient": "z_analyst@sidrms.lab",
+      "status": "failed",
+      "attempt": 1,
+      "error": "provider unreachable or refused the message (gaierror)",
+      "provider_message_id": null,
+      "attempted_at": "2026-12-03T23:58:30Z"
+    }
+  }
+}
+> GET http://localhost:6008/notifications/deliveries?status=failed
+>   Authorization: Bearer [REDACTED JWT]
+< HTTP 200 OK  (2 ms)
+{
+  "status": "success",
+  "message": "3 delivery attempt(s)",
+  "data": {
+    "count": 3,
+    "deliveries": [
+      {
+        "id": 4,
+        "notification_id": 4,
+        "channel": "email",
+        "recipient": "z_analyst@sidrms.lab",
+        "status": "failed",
+        "attempt": 1,
+        "error": "provider unreachable or refused the message (gaierror)",
+        "provider_message_id": null,
+        "attempted_at": "2026-12-03T23:58:30Z"
+      },
+      {
+        "id": 2,
+        "notification_id": 1,
+        "channel": "email",
+        "recipient": "z_analyst@sidrms.lab",
+        "status": "failed",
+        "attempt": 2,
+        "error": "provider unreachable or refused the message (gaierror)",
+        "provider_message_id": null,
+        "attempted_at": "2026-12-03T23:57:22Z"
+      },
+      {
+        "id": 1,
+        "notification_id": 1,
+        "channel": "email",
+        "recipient": "z_analyst@sidrms.lab",
+        "status": "failed",
+        "attempt": 1,
+        "error": "provider unreachable or refused the message (gaierror)",
+        "provider_message_id": null,
+        "attempted_at": "2026-12-03T23:57:21Z"
+      }
+    ]
+  }
+}
+
+=== retry while the provider is still down: 503 and a second failed attempt
+> POST http://localhost:6008/notifications/4/deliveries
+>   Authorization: Bearer [REDACTED JWT]
+< HTTP 503 SERVICE UNAVAILABLE  (9 ms)
+{
+  "status": "error",
+  "message": "Notification provider unavailable: provider unreachable or refused the message (gaierror). The failed attempt 2 was recorded; try again later"
+}
+
+=== provider back: the retry is delivered (attempt 3); history keeps every attempt
+$ docker compose start mailpit
+ Container 435l-project-mailpit-1 Starting 
+ Container 435l-project-mailpit-1 Started
+> POST http://localhost:6008/notifications/4/deliveries
+>   Authorization: Bearer [REDACTED JWT]
+< HTTP 201 CREATED  (19 ms)
+{
+  "status": "success",
+  "message": "Notification 4 delivered by e-mail",
+  "data": {
+    "id": 6,
+    "notification_id": 4,
+    "channel": "email",
+    "recipient": "z_analyst@sidrms.lab",
+    "status": "sent",
+    "attempt": 3,
+    "error": null,
+    "provider_message_id": "<179634231219.6.15383184126819943541.notification-4@sidrms.local>",
+    "attempted_at": "2026-12-03T23:58:32Z"
+  }
+}
+> GET http://localhost:6008/notifications/4/deliveries
+>   Authorization: Bearer [REDACTED JWT]
+< HTTP 200 OK  (2 ms)
+{
+  "status": "success",
+  "message": "3 delivery attempt(s) for notification 4",
+  "data": {
+    "notification_id": 4,
+    "count": 3,
+    "deliveries": [
+      {
+        "id": 4,
+        "notification_id": 4,
+        "channel": "email",
+        "recipient": "z_analyst@sidrms.lab",
+        "status": "failed",
+        "attempt": 1,
+        "error": "provider unreachable or refused the message (gaierror)",
+        "provider_message_id": null,
+        "attempted_at": "2026-12-03T23:58:30Z"
+      },
+      {
+        "id": 5,
+        "notification_id": 4,
+        "channel": "email",
+        "recipient": "z_analyst@sidrms.lab",
+        "status": "failed",
+        "attempt": 2,
+        "error": "provider unreachable or refused the message (gaierror)",
+        "provider_message_id": null,
+        "attempted_at": "2026-12-03T23:58:30Z"
+      },
+      {
+        "id": 6,
+        "notification_id": 4,
+        "channel": "email",
+        "recipient": "z_analyst@sidrms.lab",
+        "status": "sent",
+        "attempt": 3,
+        "error": null,
+        "provider_message_id": "<179634231219.6.15383184126819943541.notification-4@sidrms.local>",
+        "attempted_at": "2026-12-03T23:58:32Z"
+      }
+    ]
+  }
+}
+
+=== already delivered (409), not allowed (403), unknown notification (404)
+> POST http://localhost:6008/notifications/3/deliveries
+>   Authorization: Bearer [REDACTED JWT]
+< HTTP 409 CONFLICT  (2 ms)
+{
+  "status": "error",
+  "message": "Notification 3 was already delivered by e-mail"
+}
+> POST http://localhost:6008/notifications/4/deliveries
+>   Authorization: Bearer [REDACTED JWT]
+< HTTP 403 FORBIDDEN  (4 ms)
+{
+  "status": "error",
+  "message": "User does not have permission to perform this operation"
+}
+> GET http://localhost:6008/notifications/999999/deliveries
+>   Authorization: Bearer [REDACTED JWT]
+< HTTP 404 NOT FOUND  (1 ms)
+{
+  "status": "error",
+  "message": "Notification with id 999999 not found"
+}
+
+=== the provider checks the credentials: a wrong SMTP password is rejected
+$ docker compose exec -T -e SMTP_PASSWORD=wrong-password-for-demo notifications python -c 
+import os
+from types import SimpleNamespace
+from services.notifications.provider import EmailProvider, EmailSettings
+settings = EmailSettings()
+print("settings:", settings)
+note = SimpleNamespace(id=0, severity="Critical", title="Credential check", message="SMTP login test",
+                       notification_type="System Notification")
+outcome = EmailProvider(settings).send(note, "nobody@sidrms.lab")
+print("sent:", outcome.sent, "| error:", outcome.error)
+settings: EmailSettings(host='mailpit', port=1025, username='sidrms-alerts', password='***', starttls=False)
+sent: False | error: provider rejected the SMTP credentials
+$ docker compose exec -T notifications python -c 
+import os
+from types import SimpleNamespace
+from services.notifications.provider import EmailProvider, EmailSettings
+settings = EmailSettings()
+print("settings:", settings)
+note = SimpleNamespace(id=0, severity="Critical", title="Credential check", message="SMTP login test",
+                       notification_type="System Notification")
+outcome = EmailProvider(settings).send(note, "nobody@sidrms.lab")
+print("sent:", outcome.sent, "| error:", outcome.error)
+settings: EmailSettings(host='mailpit', port=1025, username='sidrms-alerts', password='***', starttls=False)
+sent: True | error: None

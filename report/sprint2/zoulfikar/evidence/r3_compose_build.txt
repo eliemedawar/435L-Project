@@ -1,0 +1,49 @@
+Zoulfikar Shokor – Notifications, Playbooks, Reports – Req 3 Docker
+recorded 2026-12-04T01:54:33 on macOS-26.6-arm64-arm-64bit (docker mode)
+
+=== docker compose build: the other services my services depend on
+$ docker compose build users logs incidents assets threats vulnerabilities
+#1 [internal] load local bake definitions
+#1 reading from stdin 3.35kB done
+#1 DONE 0.0s
+
+#2 [threats internal] load build definition from Dockerfile
+#2 transferring dockerfile: 1.35kB done
+#2 DONE 0.0s
+
+#3 [logs internal] load build definition from Dockerfile
+#3 transferring dockerfile: 1.30kB done
+#3 DONE 0.0s
+
+... (268 lines omitted) ...
+
+#73 [vulnerabilities] resolving provenance for metadata file
+#73 DONE 0.0s
+
+#74 [assets] resolving provenance for metadata file
+#74 DONE 0.0s
+ Image sidrms-logs:2.0 Building 
+ Image sidrms-vulnerabilities:2.0 Building 
+ Image sidrms-incidents:2.0 Building 
+ Image sidrms-users:2.0 Building 
+ Image sidrms-threats:2.0 Building 
+ Image sidrms-assets:2.0 Building 
+ Image sidrms-vulnerabilities:2.0 Built 
+ Image sidrms-users:2.0 Built 
+ Image sidrms-logs:2.0 Built 
+ Image sidrms-incidents:2.0 Built 
+ Image sidrms-assets:2.0 Built 
+ Image sidrms-threats:2.0 Built
+
+=== images
+$ docker images   (SIDRMS images)
+REPOSITORY:TAG	IMAGE ID	CREATED	SIZE
+sidrms-users:2.0	fb59342d5173	Less than a second ago	251MB
+sidrms-incidents:2.0	209cb6b6f0ff	Less than a second ago	251MB
+sidrms-logs:2.0	059ca3d64b5b	Less than a second ago	251MB
+sidrms-threats:2.0	30ff7a8ce630	Less than a second ago	251MB
+sidrms-vulnerabilities:2.0	47cbe2da094e	Less than a second ago	251MB
+sidrms-assets:2.0	e796416eafd1	Less than a second ago	251MB
+sidrms-reports:2.0	0355624c5943	1 second ago	251MB
+sidrms-playbooks:2.0	5f8db276d44a	2 seconds ago	251MB
+sidrms-notifications:2.0	0f0bcf6d27c2	4 seconds ago	251MB

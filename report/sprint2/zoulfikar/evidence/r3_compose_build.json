@@ -1,0 +1,66 @@
+{
+  "name": "r3_compose_build",
+  "service": "Notifications, Playbooks, Reports",
+  "requirement": "Req 3 Docker",
+  "author": "Zoulfikar Shokor",
+  "recorded_at": "2026-12-04T01:54:33",
+  "platform": "macOS-26.6-arm64-arm-64bit",
+  "mode": "docker",
+  "sections": [
+    {
+      "operation": "docker compose build: the other services my services depend on",
+      "service": "Notifications, Playbooks, Reports",
+      "lines": [
+        "$ docker compose build users logs incidents assets threats vulnerabilities",
+        "#1 [internal] load local bake definitions",
+        "#1 reading from stdin 3.35kB done",
+        "#1 DONE 0.0s",
+        "",
+        "#2 [threats internal] load build definition from Dockerfile",
+        "#2 transferring dockerfile: 1.35kB done",
+        "#2 DONE 0.0s",
+        "",
+        "#3 [logs internal] load build definition from Dockerfile",
+        "#3 transferring dockerfile: 1.30kB done",
+        "#3 DONE 0.0s",
+        "",
+        "... (268 lines omitted) ...",
+        "",
+        "#73 [vulnerabilities] resolving provenance for metadata file",
+        "#73 DONE 0.0s",
+        "",
+        "#74 [assets] resolving provenance for metadata file",
+        "#74 DONE 0.0s",
+        " Image sidrms-logs:2.0 Building ",
+        " Image sidrms-vulnerabilities:2.0 Building ",
+        " Image sidrms-incidents:2.0 Building ",
+        " Image sidrms-users:2.0 Building ",
+        " Image sidrms-threats:2.0 Building ",
+        " Image sidrms-assets:2.0 Building ",
+        " Image sidrms-vulnerabilities:2.0 Built ",
+        " Image sidrms-users:2.0 Built ",
+        " Image sidrms-logs:2.0 Built ",
+        " Image sidrms-incidents:2.0 Built ",
+        " Image sidrms-assets:2.0 Built ",
+        " Image sidrms-threats:2.0 Built"
+      ]
+    },
+    {
+      "operation": "images",
+      "service": "Notifications, Playbooks, Reports",
+      "lines": [
+        "$ docker images   (SIDRMS images)",
+        "REPOSITORY:TAG\tIMAGE ID\tCREATED\tSIZE",
+        "sidrms-users:2.0\tfb59342d5173\tLess than a second ago\t251MB",
+        "sidrms-incidents:2.0\t209cb6b6f0ff\tLess than a second ago\t251MB",
+        "sidrms-logs:2.0\t059ca3d64b5b\tLess than a second ago\t251MB",
+        "sidrms-threats:2.0\t30ff7a8ce630\tLess than a second ago\t251MB",
+        "sidrms-vulnerabilities:2.0\t47cbe2da094e\tLess than a second ago\t251MB",
+        "sidrms-assets:2.0\te796416eafd1\tLess than a second ago\t251MB",
+        "sidrms-reports:2.0\t0355624c5943\t1 second ago\t251MB",
+        "sidrms-playbooks:2.0\t5f8db276d44a\t2 seconds ago\t251MB",
+        "sidrms-notifications:2.0\t0f0bcf6d27c2\t4 seconds ago\t251MB"
+      ]
+    }
+  ]
+}

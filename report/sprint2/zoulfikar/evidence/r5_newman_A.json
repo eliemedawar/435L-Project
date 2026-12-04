@@ -1,0 +1,682 @@
+{
+  "source": "Actual Newman (Postman runtime) execution; secrets redacted",
+  "collection": "sprint2_zoulfikar_status_codes.postman_collection.json",
+  "folder": "A – 400 401 403 404 500 (all services up)",
+  "executed_at": "2026-12-03T23:57:19.113Z",
+  "requests": {
+    "total": 20,
+    "pending": 0,
+    "failed": 0
+  },
+  "assertions": {
+    "total": 58,
+    "pending": 0,
+    "failed": 0
+  },
+  "failures": [],
+  "records": [
+    {
+      "name": "Users – 200 – Setup: log in as admin",
+      "method": "POST",
+      "url": "http://host.docker.internal:6001/users/login",
+      "request_headers": {
+        "Content-Type": "application/json",
+        "User-Agent": "PostmanRuntime/7.39.0",
+        "Accept": "*/*",
+        "Cache-Control": "no-cache",
+        "Postman-Token": "[REDACTED]",
+        "Host": "host.docker.internal:6001",
+        "Accept-Encoding": "gzip, deflate, br",
+        "Connection": "keep-alive",
+        "Content-Length": "63"
+      },
+      "request": {
+        "username": "z_admin",
+        "password": "[REDACTED]"
+      },
+      "status": 200,
+      "status_text": "OK",
+      "response_time_ms": 192,
+      "response_headers": {
+        "Content-Type": "application/json"
+      },
+      "response": {
+        "status": "success",
+        "message": "Login successful",
+        "data": {
+          "token": "[REDACTED]",
+          "token_type": "[REDACTED]",
+          "user": {
+            "id": 1,
+            "full_name": "Demo Admin (Zoulfikar)",
+            "username": "z_admin",
+            "email": "z_admin@sidrms.lab",
+            "department": "Security Operations",
+            "role": "admin",
+            "account_status": "Active",
+            "created_at": "2026-12-03T23:55:24Z",
+            "last_login": "2026-12-03T23:57:18Z",
+            "mfa_enabled": false
+          }
+        }
+      },
+      "error": null
+    },
+    {
+      "name": "Users – 200 – Setup: log in as analyst",
+      "method": "POST",
+      "url": "http://host.docker.internal:6001/users/login",
+      "request_headers": {
+        "Content-Type": "application/json",
+        "User-Agent": "PostmanRuntime/7.39.0",
+        "Accept": "*/*",
+        "Cache-Control": "no-cache",
+        "Postman-Token": "[REDACTED]",
+        "Host": "host.docker.internal:6001",
+        "Accept-Encoding": "gzip, deflate, br",
+        "Connection": "keep-alive",
+        "Content-Length": "65"
+      },
+      "request": {
+        "username": "z_analyst",
+        "password": "[REDACTED]"
+      },
+      "status": 200,
+      "status_text": "OK",
+      "response_time_ms": 167,
+      "response_headers": {
+        "Content-Type": "application/json"
+      },
+      "response": {
+        "status": "success",
+        "message": "Login successful",
+        "data": {
+          "token": "[REDACTED]",
+          "token_type": "[REDACTED]",
+          "user": {
+            "id": 2,
+            "full_name": "Demo Analyst (Zoulfikar)",
+            "username": "z_analyst",
+            "email": "z_analyst@sidrms.lab",
+            "department": "Security Operations",
+            "role": "analyst",
+            "account_status": "Active",
+            "created_at": "2026-12-03T23:55:25Z",
+            "last_login": "2026-12-03T23:57:18Z",
+            "mfa_enabled": false
+          }
+        }
+      },
+      "error": null
+    },
+    {
+      "name": "Users – 200 – Setup: log in as auditor",
+      "method": "POST",
+      "url": "http://host.docker.internal:6001/users/login",
+      "request_headers": {
+        "Content-Type": "application/json",
+        "User-Agent": "PostmanRuntime/7.39.0",
+        "Accept": "*/*",
+        "Cache-Control": "no-cache",
+        "Postman-Token": "[REDACTED]",
+        "Host": "host.docker.internal:6001",
+        "Accept-Encoding": "gzip, deflate, br",
+        "Connection": "keep-alive",
+        "Content-Length": "65"
+      },
+      "request": {
+        "username": "z_auditor",
+        "password": "[REDACTED]"
+      },
+      "status": 200,
+      "status_text": "OK",
+      "response_time_ms": 169,
+      "response_headers": {
+        "Content-Type": "application/json"
+      },
+      "response": {
+        "status": "success",
+        "message": "Login successful",
+        "data": {
+          "token": "[REDACTED]",
+          "token_type": "[REDACTED]",
+          "user": {
+            "id": 3,
+            "full_name": "Demo Auditor (Zoulfikar)",
+            "username": "z_auditor",
+            "email": "z_auditor@sidrms.lab",
+            "department": "Security Operations",
+            "role": "auditor",
+            "account_status": "Active",
+            "created_at": "2026-12-03T23:55:25Z",
+            "last_login": "2026-12-03T23:57:18Z",
+            "mfa_enabled": false
+          }
+        }
+      },
+      "error": null
+    },
+    {
+      "name": "Users – 200 – Setup: log in as user",
+      "method": "POST",
+      "url": "http://host.docker.internal:6001/users/login",
+      "request_headers": {
+        "Content-Type": "application/json",
+        "User-Agent": "PostmanRuntime/7.39.0",
+        "Accept": "*/*",
+        "Cache-Control": "no-cache",
+        "Postman-Token": "[REDACTED]",
+        "Host": "host.docker.internal:6001",
+        "Accept-Encoding": "gzip, deflate, br",
+        "Connection": "keep-alive",
+        "Content-Length": "62"
+      },
+      "request": {
+        "username": "z_user",
+        "password": "[REDACTED]"
+      },
+      "status": 200,
+      "status_text": "OK",
+      "response_time_ms": 167,
+      "response_headers": {
+        "Content-Type": "application/json"
+      },
+      "response": {
+        "status": "success",
+        "message": "Login successful",
+        "data": {
+          "token": "[REDACTED]",
+          "token_type": "[REDACTED]",
+          "user": {
+            "id": 4,
+            "full_name": "Demo User (Zoulfikar)",
+            "username": "z_user",
+            "email": "z_user@sidrms.lab",
+            "department": "Security Operations",
+            "role": "user",
+            "account_status": "Active",
+            "created_at": "2026-12-03T23:55:25Z",
+            "last_login": "2026-12-03T23:57:18Z",
+            "mfa_enabled": false
+          }
+        }
+      },
+      "error": null
+    },
+    {
+      "name": "Playbooks – 201 – Setup: create a playbook",
+      "method": "POST",
+      "url": "http://host.docker.internal:6009/playbooks",
+      "request_headers": {
+        "Content-Type": "application/json",
+        "Authorization": "[REDACTED]",
+        "User-Agent": "PostmanRuntime/7.39.0",
+        "Accept": "*/*",
+        "Cache-Control": "no-cache",
+        "Postman-Token": "[REDACTED]",
+        "Host": "host.docker.internal:6009",
+        "Accept-Encoding": "gzip, deflate, br",
+        "Connection": "keep-alive",
+        "Content-Length": "162"
+      },
+      "request": {
+        "name": "Status-code demo playbook",
+        "description": "Used by the Sprint II status-code collection",
+        "incident_category": "Malware",
+        "severity": "High"
+      },
+      "status": 201,
+      "status_text": "CREATED",
+      "response_time_ms": 10,
+      "response_headers": {
+        "Content-Type": "application/json"
+      },
+      "response": {
+        "status": "success",
+        "message": "Playbook created",
+        "data": {
+          "id": 2,
+          "name": "Status-code demo playbook",
+          "description": "Used by the Sprint II status-code collection",
+          "incident_category": "Malware",
+          "severity": "High",
+          "created_by": 1,
+          "created_at": "2026-12-03T23:57:18Z"
+        }
+      },
+      "error": null
+    },
+    {
+      "name": "Notifications – 400 – invalid severity",
+      "method": "POST",
+      "url": "http://host.docker.internal:6008/notifications",
+      "request_headers": {
+        "Content-Type": "application/json",
+        "Authorization": "[REDACTED]",
+        "User-Agent": "PostmanRuntime/7.39.0",
+        "Accept": "*/*",
+        "Cache-Control": "no-cache",
+        "Postman-Token": "[REDACTED]",
+        "Host": "host.docker.internal:6008",
+        "Accept-Encoding": "gzip, deflate, br",
+        "Connection": "keep-alive",
+        "Content-Length": "183"
+      },
+      "request": {
+        "user_id": 2,
+        "title": "Ransomware detected on FS-01",
+        "message": "Encrypted files found on the file server",
+        "notification_type": "Security Alert",
+        "severity": "Urgent"
+      },
+      "status": 400,
+      "status_text": "BAD REQUEST",
+      "response_time_ms": 8,
+      "response_headers": {
+        "Content-Type": "application/json"
+      },
+      "response": {
+        "status": "error",
+        "message": "Invalid severity 'Urgent'. Allowed values: Low, Medium, High, Critical"
+      },
+      "error": null
+    },
+    {
+      "name": "Notifications – 401 – no token",
+      "method": "GET",
+      "url": "http://host.docker.internal:6008/notifications/user/2",
+      "request_headers": {
+        "User-Agent": "PostmanRuntime/7.39.0",
+        "Accept": "*/*",
+        "Cache-Control": "no-cache",
+        "Postman-Token": "[REDACTED]",
+        "Host": "host.docker.internal:6008",
+        "Accept-Encoding": "gzip, deflate, br",
+        "Connection": "keep-alive"
+      },
+      "request": null,
+      "status": 401,
+      "status_text": "UNAUTHORIZED",
+      "response_time_ms": 2,
+      "response_headers": {
+        "Content-Type": "application/json"
+      },
+      "response": {
+        "status": "error",
+        "message": "Missing authentication token (use 'Authorization: Bearer <token>')"
+      },
+      "error": null
+    },
+    {
+      "name": "Notifications – 403 – analyst creates a notification",
+      "method": "POST",
+      "url": "http://host.docker.internal:6008/notifications",
+      "request_headers": {
+        "Content-Type": "application/json",
+        "Authorization": "[REDACTED]",
+        "User-Agent": "PostmanRuntime/7.39.0",
+        "Accept": "*/*",
+        "Cache-Control": "no-cache",
+        "Postman-Token": "[REDACTED]",
+        "Host": "host.docker.internal:6008",
+        "Accept-Encoding": "gzip, deflate, br",
+        "Connection": "keep-alive",
+        "Content-Length": "185"
+      },
+      "request": {
+        "user_id": 2,
+        "title": "Ransomware detected on FS-01",
+        "message": "Encrypted files found on the file server",
+        "notification_type": "Security Alert",
+        "severity": "Critical"
+      },
+      "status": 403,
+      "status_text": "FORBIDDEN",
+      "response_time_ms": 6,
+      "response_headers": {
+        "Content-Type": "application/json"
+      },
+      "response": {
+        "status": "error",
+        "message": "User does not have permission to perform this operation"
+      },
+      "error": null
+    },
+    {
+      "name": "Notifications – 404 – unknown notification",
+      "method": "GET",
+      "url": "http://host.docker.internal:6008/notifications/999999",
+      "request_headers": {
+        "Authorization": "[REDACTED]",
+        "User-Agent": "PostmanRuntime/7.39.0",
+        "Accept": "*/*",
+        "Cache-Control": "no-cache",
+        "Postman-Token": "[REDACTED]",
+        "Host": "host.docker.internal:6008",
+        "Accept-Encoding": "gzip, deflate, br",
+        "Connection": "keep-alive"
+      },
+      "request": null,
+      "status": 404,
+      "status_text": "NOT FOUND",
+      "response_time_ms": 3,
+      "response_headers": {
+        "Content-Type": "application/json"
+      },
+      "response": {
+        "status": "error",
+        "message": "Notification with id 999999 not found"
+      },
+      "error": null
+    },
+    {
+      "name": "Notifications – 500 – unexpected server error",
+      "method": "GET",
+      "url": "http://host.docker.internal:6008/notifications/search?severity=Critical",
+      "request_headers": {
+        "Authorization": "[REDACTED]",
+        "X-Fault-Inject": "500",
+        "User-Agent": "PostmanRuntime/7.39.0",
+        "Accept": "*/*",
+        "Cache-Control": "no-cache",
+        "Postman-Token": "[REDACTED]",
+        "Host": "host.docker.internal:6008",
+        "Accept-Encoding": "gzip, deflate, br",
+        "Connection": "keep-alive"
+      },
+      "request": null,
+      "status": 500,
+      "status_text": "INTERNAL SERVER ERROR",
+      "response_time_ms": 2,
+      "response_headers": {
+        "Content-Type": "application/json"
+      },
+      "response": {
+        "status": "error",
+        "message": "Internal server error"
+      },
+      "error": null
+    },
+    {
+      "name": "Playbooks – 400 – invalid incident category",
+      "method": "POST",
+      "url": "http://host.docker.internal:6009/playbooks",
+      "request_headers": {
+        "Content-Type": "application/json",
+        "Authorization": "[REDACTED]",
+        "User-Agent": "PostmanRuntime/7.39.0",
+        "Accept": "*/*",
+        "Cache-Control": "no-cache",
+        "Postman-Token": "[REDACTED]",
+        "Host": "host.docker.internal:6009",
+        "Accept-Encoding": "gzip, deflate, br",
+        "Connection": "keep-alive",
+        "Content-Length": "165"
+      },
+      "request": {
+        "name": "Status-code demo playbook",
+        "description": "Used by the Sprint II status-code collection",
+        "incident_category": "Ransomware",
+        "severity": "High"
+      },
+      "status": 400,
+      "status_text": "BAD REQUEST",
+      "response_time_ms": 2,
+      "response_headers": {
+        "Content-Type": "application/json"
+      },
+      "response": {
+        "status": "error",
+        "message": "Invalid incident_category 'Ransomware'. Allowed values: Malware, Unauthorized Access, Phishing, Data Leakage, Account Compromise, Denial of Service, Other"
+      },
+      "error": null
+    },
+    {
+      "name": "Playbooks – 401 – no token",
+      "method": "GET",
+      "url": "http://host.docker.internal:6009/playbooks",
+      "request_headers": {
+        "User-Agent": "PostmanRuntime/7.39.0",
+        "Accept": "*/*",
+        "Cache-Control": "no-cache",
+        "Postman-Token": "[REDACTED]",
+        "Host": "host.docker.internal:6009",
+        "Accept-Encoding": "gzip, deflate, br",
+        "Connection": "keep-alive"
+      },
+      "request": null,
+      "status": 401,
+      "status_text": "UNAUTHORIZED",
+      "response_time_ms": 2,
+      "response_headers": {
+        "Content-Type": "application/json"
+      },
+      "response": {
+        "status": "error",
+        "message": "Missing authentication token (use 'Authorization: Bearer <token>')"
+      },
+      "error": null
+    },
+    {
+      "name": "Playbooks – 403 – regular user reads the playbooks",
+      "method": "GET",
+      "url": "http://host.docker.internal:6009/playbooks",
+      "request_headers": {
+        "Authorization": "[REDACTED]",
+        "User-Agent": "PostmanRuntime/7.39.0",
+        "Accept": "*/*",
+        "Cache-Control": "no-cache",
+        "Postman-Token": "[REDACTED]",
+        "Host": "host.docker.internal:6009",
+        "Accept-Encoding": "gzip, deflate, br",
+        "Connection": "keep-alive"
+      },
+      "request": null,
+      "status": 403,
+      "status_text": "FORBIDDEN",
+      "response_time_ms": 7,
+      "response_headers": {
+        "Content-Type": "application/json"
+      },
+      "response": {
+        "status": "error",
+        "message": "User does not have permission to perform this operation"
+      },
+      "error": null
+    },
+    {
+      "name": "Playbooks – 404 – unknown playbook",
+      "method": "GET",
+      "url": "http://host.docker.internal:6009/playbooks/999999",
+      "request_headers": {
+        "Authorization": "[REDACTED]",
+        "User-Agent": "PostmanRuntime/7.39.0",
+        "Accept": "*/*",
+        "Cache-Control": "no-cache",
+        "Postman-Token": "[REDACTED]",
+        "Host": "host.docker.internal:6009",
+        "Accept-Encoding": "gzip, deflate, br",
+        "Connection": "keep-alive"
+      },
+      "request": null,
+      "status": 404,
+      "status_text": "NOT FOUND",
+      "response_time_ms": 1,
+      "response_headers": {
+        "Content-Type": "application/json"
+      },
+      "response": {
+        "status": "error",
+        "message": "Playbook 999999 not found"
+      },
+      "error": null
+    },
+    {
+      "name": "Playbooks – 500 – unexpected server error",
+      "method": "GET",
+      "url": "http://host.docker.internal:6009/playbooks",
+      "request_headers": {
+        "Authorization": "[REDACTED]",
+        "X-Fault-Inject": "500",
+        "User-Agent": "PostmanRuntime/7.39.0",
+        "Accept": "*/*",
+        "Cache-Control": "no-cache",
+        "Postman-Token": "[REDACTED]",
+        "Host": "host.docker.internal:6009",
+        "Accept-Encoding": "gzip, deflate, br",
+        "Connection": "keep-alive"
+      },
+      "request": null,
+      "status": 500,
+      "status_text": "INTERNAL SERVER ERROR",
+      "response_time_ms": 2,
+      "response_headers": {
+        "Content-Type": "application/json"
+      },
+      "response": {
+        "status": "error",
+        "message": "Internal server error"
+      },
+      "error": null
+    },
+    {
+      "name": "Reports – 400 – reset an unknown circuit breaker",
+      "method": "POST",
+      "url": "http://host.docker.internal:6006/reports/circuit-breakers/reset",
+      "request_headers": {
+        "Content-Type": "application/json",
+        "Authorization": "[REDACTED]",
+        "User-Agent": "PostmanRuntime/7.39.0",
+        "Accept": "*/*",
+        "Cache-Control": "no-cache",
+        "Postman-Token": "[REDACTED]",
+        "Host": "host.docker.internal:6006",
+        "Accept-Encoding": "gzip, deflate, br",
+        "Connection": "keep-alive",
+        "Content-Length": "26"
+      },
+      "request": {
+        "service": "payroll"
+      },
+      "status": 400,
+      "status_text": "BAD REQUEST",
+      "response_time_ms": 3,
+      "response_headers": {
+        "Content-Type": "application/json"
+      },
+      "response": {
+        "status": "error",
+        "message": "Unknown source service 'payroll'. Allowed values: users, assets, incidents, threats, logs, vulnerabilities"
+      },
+      "error": null
+    },
+    {
+      "name": "Reports – 401 – no token",
+      "method": "GET",
+      "url": "http://host.docker.internal:6006/reports/summary",
+      "request_headers": {
+        "User-Agent": "PostmanRuntime/7.39.0",
+        "Accept": "*/*",
+        "Cache-Control": "no-cache",
+        "Postman-Token": "[REDACTED]",
+        "Host": "host.docker.internal:6006",
+        "Accept-Encoding": "gzip, deflate, br",
+        "Connection": "keep-alive"
+      },
+      "request": null,
+      "status": 401,
+      "status_text": "UNAUTHORIZED",
+      "response_time_ms": 1,
+      "response_headers": {
+        "Content-Type": "application/json"
+      },
+      "response": {
+        "status": "error",
+        "message": "Missing authentication token (use 'Authorization: Bearer <token>')"
+      },
+      "error": null
+    },
+    {
+      "name": "Reports – 403 – analyst reads a report",
+      "method": "GET",
+      "url": "http://host.docker.internal:6006/reports/summary",
+      "request_headers": {
+        "Authorization": "[REDACTED]",
+        "User-Agent": "PostmanRuntime/7.39.0",
+        "Accept": "*/*",
+        "Cache-Control": "no-cache",
+        "Postman-Token": "[REDACTED]",
+        "Host": "host.docker.internal:6006",
+        "Accept-Encoding": "gzip, deflate, br",
+        "Connection": "keep-alive"
+      },
+      "request": null,
+      "status": 403,
+      "status_text": "FORBIDDEN",
+      "response_time_ms": 8,
+      "response_headers": {
+        "Content-Type": "application/json"
+      },
+      "response": {
+        "status": "error",
+        "message": "User does not have permission to perform this operation"
+      },
+      "error": null
+    },
+    {
+      "name": "Reports – 404 – unknown report",
+      "method": "GET",
+      "url": "http://host.docker.internal:6006/reports/payroll",
+      "request_headers": {
+        "Authorization": "[REDACTED]",
+        "User-Agent": "PostmanRuntime/7.39.0",
+        "Accept": "*/*",
+        "Cache-Control": "no-cache",
+        "Postman-Token": "[REDACTED]",
+        "Host": "host.docker.internal:6006",
+        "Accept-Encoding": "gzip, deflate, br",
+        "Connection": "keep-alive"
+      },
+      "request": null,
+      "status": 404,
+      "status_text": "NOT FOUND",
+      "response_time_ms": 2,
+      "response_headers": {
+        "Content-Type": "application/json"
+      },
+      "response": {
+        "status": "error",
+        "message": "Resource not found"
+      },
+      "error": null
+    },
+    {
+      "name": "Reports – 500 – unexpected server error",
+      "method": "GET",
+      "url": "http://host.docker.internal:6006/reports/summary",
+      "request_headers": {
+        "Authorization": "[REDACTED]",
+        "X-Fault-Inject": "500",
+        "User-Agent": "PostmanRuntime/7.39.0",
+        "Accept": "*/*",
+        "Cache-Control": "no-cache",
+        "Postman-Token": "[REDACTED]",
+        "Host": "host.docker.internal:6006",
+        "Accept-Encoding": "gzip, deflate, br",
+        "Connection": "keep-alive"
+      },
+      "request": null,
+      "status": 500,
+      "status_text": "INTERNAL SERVER ERROR",
+      "response_time_ms": 2,
+      "response_headers": {
+        "Content-Type": "application/json"
+      },
+      "response": {
+        "status": "error",
+        "message": "Internal server error"
+      },
+      "error": null
+    }
+  ]
+}

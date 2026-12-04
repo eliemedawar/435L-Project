@@ -1,0 +1,266 @@
+{
+  "source": "Actual Newman (Postman runtime) execution; secrets redacted",
+  "collection": "sprint2_zoulfikar_status_codes.postman_collection.json",
+  "folder": "B – 503 (Users, Incidents and the e-mail provider stopped)",
+  "executed_at": "2026-12-03T23:57:22.495Z",
+  "requests": {
+    "total": 6,
+    "pending": 0,
+    "failed": 0
+  },
+  "assertions": {
+    "total": 20,
+    "pending": 0,
+    "failed": 0
+  },
+  "failures": [],
+  "records": [
+    {
+      "name": "Notifications – 201 – Setup: Critical notification while the provider is down",
+      "method": "POST",
+      "url": "http://host.docker.internal:6008/notifications",
+      "request_headers": {
+        "Content-Type": "application/json",
+        "Authorization": "[REDACTED]",
+        "User-Agent": "PostmanRuntime/7.39.0",
+        "Accept": "*/*",
+        "Cache-Control": "no-cache",
+        "Postman-Token": "[REDACTED]",
+        "Host": "host.docker.internal:6008",
+        "Accept-Encoding": "gzip, deflate, br",
+        "Connection": "keep-alive",
+        "Content-Length": "185"
+      },
+      "request": {
+        "user_id": 2,
+        "title": "Ransomware detected on FS-01",
+        "message": "Encrypted files found on the file server",
+        "notification_type": "Security Alert",
+        "severity": "Critical"
+      },
+      "status": 201,
+      "status_text": "CREATED",
+      "response_time_ms": 150,
+      "response_headers": {
+        "Content-Type": "application/json"
+      },
+      "response": {
+        "status": "success",
+        "message": "Notification created successfully",
+        "data": {
+          "id": 1,
+          "user_id": 2,
+          "title": "Ransomware detected on FS-01",
+          "message": "Encrypted files found on the file server",
+          "notification_type": "Security Alert",
+          "severity": "Critical",
+          "status": "Unread",
+          "created_at": "2026-12-03T23:57:21Z",
+          "read_at": null,
+          "email_delivery": {
+            "id": 1,
+            "notification_id": 1,
+            "channel": "email",
+            "recipient": "z_analyst@sidrms.lab",
+            "status": "failed",
+            "attempt": 1,
+            "error": "provider unreachable or refused the message (gaierror)",
+            "provider_message_id": null,
+            "attempted_at": "2026-12-03T23:57:21Z"
+          }
+        }
+      },
+      "error": null
+    },
+    {
+      "name": "Notifications – 503 – e-mail provider down",
+      "method": "POST",
+      "url": "http://host.docker.internal:6008/notifications/1/deliveries",
+      "request_headers": {
+        "Authorization": "[REDACTED]",
+        "User-Agent": "PostmanRuntime/7.39.0",
+        "Accept": "*/*",
+        "Cache-Control": "no-cache",
+        "Postman-Token": "[REDACTED]",
+        "Host": "host.docker.internal:6008",
+        "Accept-Encoding": "gzip, deflate, br",
+        "Connection": "keep-alive",
+        "Content-Length": "0"
+      },
+      "request": null,
+      "status": 503,
+      "status_text": "SERVICE UNAVAILABLE",
+      "response_time_ms": 11,
+      "response_headers": {
+        "Content-Type": "application/json"
+      },
+      "response": {
+        "status": "error",
+        "message": "Notification provider unavailable: provider unreachable or refused the message (gaierror). The failed attempt 2 was recorded; try again later"
+      },
+      "error": null
+    },
+    {
+      "name": "Playbooks – 503 – Users service down",
+      "method": "POST",
+      "url": "http://host.docker.internal:6009/playbooks/2/actions",
+      "request_headers": {
+        "Content-Type": "application/json",
+        "Authorization": "[REDACTED]",
+        "User-Agent": "PostmanRuntime/7.39.0",
+        "Accept": "*/*",
+        "Cache-Control": "no-cache",
+        "Postman-Token": "[REDACTED]",
+        "Host": "host.docker.internal:6009",
+        "Accept-Encoding": "gzip, deflate, br",
+        "Connection": "keep-alive",
+        "Content-Length": "84"
+      },
+      "request": {
+        "description": "Isolate the host",
+        "step_number": 1,
+        "assigned_user_id": 2
+      },
+      "status": 503,
+      "status_text": "SERVICE UNAVAILABLE",
+      "response_time_ms": 363,
+      "response_headers": {
+        "Content-Type": "application/json"
+      },
+      "response": {
+        "status": "error",
+        "message": "Cannot verify assigned user: Users Service unavailable"
+      },
+      "error": null
+    },
+    {
+      "name": "Playbooks – 503 – readiness with Users and Incidents down",
+      "method": "GET",
+      "url": "http://host.docker.internal:6009/ready",
+      "request_headers": {
+        "User-Agent": "PostmanRuntime/7.39.0",
+        "Accept": "*/*",
+        "Cache-Control": "no-cache",
+        "Postman-Token": "[REDACTED]",
+        "Host": "host.docker.internal:6009",
+        "Accept-Encoding": "gzip, deflate, br",
+        "Connection": "keep-alive"
+      },
+      "request": null,
+      "status": 503,
+      "status_text": "SERVICE UNAVAILABLE",
+      "response_time_ms": 25,
+      "response_headers": {
+        "Content-Type": "application/json"
+      },
+      "response": {
+        "status": "not ready",
+        "service": "playbooks",
+        "checks": {
+          "database": {
+            "status": "up",
+            "latency_ms": 0.5
+          },
+          "users": {
+            "status": "down",
+            "error": "not reachable"
+          },
+          "logs": {
+            "status": "up",
+            "latency_ms": 1.7
+          },
+          "incidents": {
+            "status": "down",
+            "error": "not reachable"
+          }
+        },
+        "message": "Service unavailable: incidents, users down"
+      },
+      "error": null
+    },
+    {
+      "name": "Reports – 503 – Incidents service down",
+      "method": "GET",
+      "url": "http://host.docker.internal:6006/reports/incidents",
+      "request_headers": {
+        "Authorization": "[REDACTED]",
+        "User-Agent": "PostmanRuntime/7.39.0",
+        "Accept": "*/*",
+        "Cache-Control": "no-cache",
+        "Postman-Token": "[REDACTED]",
+        "Host": "host.docker.internal:6006",
+        "Accept-Encoding": "gzip, deflate, br",
+        "Connection": "keep-alive"
+      },
+      "request": null,
+      "status": 503,
+      "status_text": "SERVICE UNAVAILABLE",
+      "response_time_ms": 11,
+      "response_headers": {
+        "Content-Type": "application/json"
+      },
+      "response": {
+        "status": "error",
+        "message": "Cannot generate the incident report: the incidents service is unavailable"
+      },
+      "error": null
+    },
+    {
+      "name": "Reports – 503 – readiness with sources down",
+      "method": "GET",
+      "url": "http://host.docker.internal:6006/ready",
+      "request_headers": {
+        "User-Agent": "PostmanRuntime/7.39.0",
+        "Accept": "*/*",
+        "Cache-Control": "no-cache",
+        "Postman-Token": "[REDACTED]",
+        "Host": "host.docker.internal:6006",
+        "Accept-Encoding": "gzip, deflate, br",
+        "Connection": "keep-alive"
+      },
+      "request": null,
+      "status": 503,
+      "status_text": "SERVICE UNAVAILABLE",
+      "response_time_ms": 10,
+      "response_headers": {
+        "Content-Type": "application/json"
+      },
+      "response": {
+        "status": "not ready",
+        "service": "reports",
+        "checks": {
+          "database": {
+            "status": "up",
+            "latency_ms": 0.4
+          },
+          "users": {
+            "status": "down",
+            "error": "not reachable"
+          },
+          "assets": {
+            "status": "up",
+            "latency_ms": 1.1
+          },
+          "incidents": {
+            "status": "down",
+            "error": "not reachable"
+          },
+          "threats": {
+            "status": "up",
+            "latency_ms": 0.9
+          },
+          "logs": {
+            "status": "up",
+            "latency_ms": 0.9
+          },
+          "vulnerabilities": {
+            "status": "up",
+            "latency_ms": 0.8
+          }
+        },
+        "message": "Service unavailable: incidents, users down"
+      },
+      "error": null
+    }
+  ]
+}

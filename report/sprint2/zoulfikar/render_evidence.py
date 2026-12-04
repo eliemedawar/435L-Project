@@ -78,6 +78,9 @@ def capture(page, html_text, png, width=1180):
 
 # Developed by: Zoulfikar Shokor
 def terminal(page, name, caption, lines, meta, group):
+    if len(lines) > 2 * MAX_LINES:              # very long output: beginning and end; the .txt keeps every line
+        lines = lines[:40] + [f"# ... {len(lines) - 100} lines omitted here (complete output in "
+                              f"report/sprint2/zoulfikar/evidence/{group}.txt) ..."] + lines[-60:]
     chunks = [lines[i:i + MAX_LINES] for i in range(0, len(lines), MAX_LINES)] or [[]]
     for number, chunk in enumerate(chunks, 1):
         part = f" (part {number} of {len(chunks)})" if len(chunks) > 1 else ""
@@ -91,9 +94,9 @@ def terminal(page, name, caption, lines, meta, group):
 # Developed by: Zoulfikar Shokor
 def transcripts(page):
     for file in sorted(EVIDENCE.glob("*.json")):
-        if file.name.startswith("r5_newman_"):
-            continue
         record = json.loads(file.read_text(encoding="utf-8"))
+        if "records" in record:                                   # Newman request/response records: see newman()
+            continue
         where = {"docker": "services running in Docker Desktop containers",
                  "build": "build, test and profiling tools run from the service folder"}.get(record["mode"], record["mode"])
         meta = f"Recorded {record['recorded_at'].replace('T', ' ')} on {record['platform']} – {where}"
@@ -106,6 +109,8 @@ def transcripts(page):
 def newman(page):
     for file in sorted(EVIDENCE.glob("r5_newman_*.json")):
         data = json.loads(file.read_text(encoding="utf-8"))
+        if "records" not in data:                                 # the run transcript, rendered by transcripts()
+            continue
         for number, record in enumerate(data["records"], 1):
             if "Setup:" in record["name"] and "provider is down" not in record["name"]:
                 continue
