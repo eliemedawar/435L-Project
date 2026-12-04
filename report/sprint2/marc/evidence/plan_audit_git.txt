@@ -1,0 +1,24 @@
+Marc Bteich | started 2026-12-03T21:19:58.130942+02:00
+Working directory: .
+Command: git ls-remote --heads --tags origin
+Exit code: 0
+
+ea3660e84f340cf3912fea74175da330bebd2fbe	refs/heads/a/common
+eccf64f7b14294a9b690a1ba666f37b9ffbedc2f	refs/heads/a/incidents
+aea1d1ba651da8390bbff46c1993c3803b826155	refs/heads/a/logs
+6803b302a4beab2e1d991b9a941ee345f264841f	refs/heads/a/notifications
+73d4f6bb23f7df16ef644b136ad033e24a522271	refs/heads/a/reports
+631e39d8f80d9cf2af4b47c820d049c5ede17430	refs/heads/b/assets
+9e5c32eea2cc945844d5f56e3acaf830fcbe82f6	refs/heads/b/database
+4aa6bf3d275913ef261160caf2e4f4ee46fd629d	refs/heads/b/integration
+8cda771a8dce0b681c08ecc7bf49245fcd757120	refs/heads/b/playbooks
+974299aef4bd7d50975bb5defeb0b3e5ca0bc369	refs/heads/b/reports
+0a390110afabf08860765add0a9c77a6e4a7fec7	refs/heads/b/threats
+feacdec96ac3ca83df3cb3eeaca8c60f0ddc8a2d	refs/heads/b/vulnerabilities
+ecfc13f4ffe383f925534f0f2a690add874fa406	refs/heads/main
+894694616645afd83488813e96e57009c79e036e	refs/heads/s2/elie-common
+ecfc13f4ffe383f925534f0f2a690add874fa406	refs/heads/s2/elie-services
+8ba8ad588849698f827a15ccdb8487effa170cda	refs/heads/s2/marc-engineering
+e639228053fa6588ca9091fca1b3defeaa5c1a18	refs/heads/sprint2-zoulfikar
+217a0eb7c30a3ac548de51ee99f3746654430e4e	refs/tags/sprint1-final
+e639228053fa6588ca9091fca1b3defeaa5c1a18	refs/tags/sprint1-final^{}

@@ -1,0 +1,21 @@
+Marc Bteich | started 2026-12-03T21:00:08.954736+02:00
+Working directory: .
+Command: docker volume inspect marc-sprint2_sidrms-data
+Exit code: 0
+
+[
+    {
+        "CreatedAt": "2026-12-03T18:39:49Z",
+        "Driver": "local",
+        "Labels": {
+            "com.docker.compose.config-hash": "b1b250c7a2d2644b79be09a9c031a523a197d44f5eedd65aacc6e507c3ab2fd8",
+            "com.docker.compose.project": "marc-sprint2",
+            "com.docker.compose.version": "2.39.4",
+            "com.docker.compose.volume": "sidrms-data"
+        },
+        "Mountpoint": "/var/lib/docker/volumes/marc-sprint2_sidrms-data/_data",
+        "Name": "marc-sprint2_sidrms-data",
+        "Options": null,
+        "Scope": "local"
+    }
+]

@@ -1,0 +1,64 @@
+Marc Bteich | started 2026-12-03T20:47:30.173989+02:00
+Working directory: services\vulnerabilities
+Command: C:/msys64/usr/bin/make.exe test
+Exit code: 0
+
+cd ../.. && "/c/Users/User/Desktop/EECE 435L Project/435L-Project/.venv/Scripts/python.exe" -m pytest services/vulnerabilities/tests -v
+============================= test session starts =============================
+platform win32 -- Python 3.13.3, pytest-8.4.2, pluggy-1.7.0 -- C:\Users\User\Desktop\EECE 435L Project\435L-Project\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\User\Desktop\EECE 435L Project\435L-Project
+plugins: cov-7.0.0
+collecting ... collected 49 items
+
+services/vulnerabilities/tests/test_http.py::test_requires_auth[/vulnerabilities] PASSED [  2%]
+services/vulnerabilities/tests/test_http.py::test_requires_auth[/vulnerabilities/999999] PASSED [  4%]
+services/vulnerabilities/tests/test_http.py::test_wrong_role PASSED      [  6%]
+services/vulnerabilities/tests/test_http.py::test_missing_and_overflow PASSED [  8%]
+services/vulnerabilities/tests/test_http.py::test_bad_body[body0] PASSED [ 10%]
+services/vulnerabilities/tests/test_http.py::test_bad_body[body1] PASSED [ 12%]
+services/vulnerabilities/tests/test_http.py::test_bad_body[body2] PASSED [ 14%]
+services/vulnerabilities/tests/test_http.py::test_bad_body[None] PASSED  [ 16%]
+services/vulnerabilities/tests/test_http.py::test_malformed_json PASSED  [ 18%]
+services/vulnerabilities/tests/test_http.py::test_invalid_token PASSED   [ 20%]
+services/vulnerabilities/tests/test_http.py::test_unexpected_error_is_generic PASSED [ 22%]
+services/vulnerabilities/tests/test_http.py::test_readiness_outage PASSED [ 24%]
+services/vulnerabilities/tests/test_http.py::test_bad_search[] PASSED    [ 26%]
+services/vulnerabilities/tests/test_http.py::test_bad_search[?unknown=x] PASSED [ 28%]
+services/vulnerabilities/tests/test_http.py::test_bad_search[?severity=High&severity=Low] PASSED [ 30%]
+services/vulnerabilities/tests/test_indexes.py::test_existing_database_migration_is_idempotent PASSED [ 32%]
+services/vulnerabilities/tests/test_service.py::test_cvss_boundaries[0] PASSED [ 34%]
+services/vulnerabilities/tests/test_service.py::test_cvss_boundaries[0.1] PASSED [ 36%]
+services/vulnerabilities/tests/test_service.py::test_cvss_boundaries[7.5] PASSED [ 38%]
+services/vulnerabilities/tests/test_service.py::test_cvss_boundaries[10] PASSED [ 40%]
+services/vulnerabilities/tests/test_service.py::test_invalid_cvss[-0.1] PASSED [ 42%]
+services/vulnerabilities/tests/test_service.py::test_invalid_cvss[10.1] PASSED [ 44%]
+services/vulnerabilities/tests/test_service.py::test_invalid_cvss[5.55] PASSED [ 46%]
+services/vulnerabilities/tests/test_service.py::test_invalid_cvss[True] PASSED [ 48%]
+services/vulnerabilities/tests/test_service.py::test_invalid_cvss[7.5] PASSED [ 51%]
+services/vulnerabilities/tests/test_service.py::test_invalid_cvss[None] PASSED [ 53%]
+services/vulnerabilities/tests/test_service.py::test_invalid_cvss[nan] PASSED [ 55%]
+services/vulnerabilities/tests/test_service.py::test_invalid_cvss[inf] PASSED [ 57%]
+services/vulnerabilities/tests/test_service.py::test_invalid_cve[cve-2026-1234] PASSED [ 59%]
+services/vulnerabilities/tests/test_service.py::test_invalid_cve[CVE-26-1234] PASSED [ 61%]
+services/vulnerabilities/tests/test_service.py::test_invalid_cve[CVE-2026-123] PASSED [ 63%]
+services/vulnerabilities/tests/test_service.py::test_invalid_cve[None] PASSED [ 65%]
+services/vulnerabilities/tests/test_service.py::test_invalid_cve[CVE-2026-11111111111111111111111111111111] PASSED [ 67%]
+services/vulnerabilities/tests/test_service.py::test_validation_bounds PASSED [ 69%]
+services/vulnerabilities/tests/test_service.py::test_dependency_failures PASSED [ 71%]
+services/vulnerabilities/tests/test_service.py::test_critical_notification PASSED [ 73%]
+services/vulnerabilities/tests/test_service.py::test_lifecycle_and_resolution_date PASSED [ 75%]
+services/vulnerabilities/tests/test_service.py::test_search[params0] PASSED [ 77%]
+services/vulnerabilities/tests/test_service.py::test_search[params1] PASSED [ 79%]
+services/vulnerabilities/tests/test_service.py::test_search[params2] PASSED [ 81%]
+services/vulnerabilities/tests/test_service.py::test_search[params3] PASSED [ 83%]
+services/vulnerabilities/tests/test_service.py::test_search_invalid_asset[-1] PASSED [ 85%]
+services/vulnerabilities/tests/test_service.py::test_search_invalid_asset[0] PASSED [ 87%]
+services/vulnerabilities/tests/test_service.py::test_search_invalid_asset[1.0] PASSED [ 89%]
+services/vulnerabilities/tests/test_service.py::test_search_invalid_asset[\u0661] PASSED [ 91%]
+services/vulnerabilities/tests/test_service.py::test_search_invalid_asset[9223372036854775808] PASSED [ 93%]
+services/vulnerabilities/tests/test_service.py::test_search_invalid_asset[x] PASSED [ 95%]
+services/vulnerabilities/tests/test_service.py::test_stats_empty_and_populated PASSED [ 97%]
+services/vulnerabilities/tests/test_service.py::test_http_crud PASSED    [100%]
+
+============================= 49 passed in 12.33s =============================

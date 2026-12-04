@@ -1,0 +1,22 @@
+Service: vulnerabilities    Phase: before    Date: 2026-12-03 20:35
+Workload: 3000 synthetic vulnerabilities; 50 GET /internal/stats requests; same SQLite rows and routes; five timing runs
+Timing runs (s): 0.2402, 0.2050, 0.2427, 0.2826, 0.3180  median 0.2427
+Python 3.13.3 on win32
+====================================================================================================
+Peak process memory during one workload run: 80.3 MiB
+
+Filename: C:\Users\User\Desktop\EECE 435L Project\435L-Project\services\vulnerabilities\service.py
+
+Line #    Mem usage    Increment  Occurrences   Line Contents
+=============================================================
+   135   80.309 MiB   80.309 MiB          50       @staticmethod
+   136                                             def stats():
+   137   80.309 MiB    0.000 MiB         150           def grouped(column,keys):
+   138   80.309 MiB    0.000 MiB         100               counts=dict(db.session.query(column,func.count(Vulnerability.id)).group_by(column).all())
+   139   80.309 MiB    0.000 MiB         550               return {key:counts.get(key,0) for key in keys}
+   140   80.309 MiB    0.000 MiB         100           return dict(total_vulnerabilities=Vulnerability.query.count(),
+   141   80.309 MiB    0.000 MiB          50                       critical_vulnerabilities=Vulnerability.query.filter_by(severity='Critical').count(),
+   142   80.309 MiB    0.000 MiB          50                       by_severity=grouped(Vulnerability.severity,SEVERITIES),
+   143   80.309 MiB    0.000 MiB          50                       by_status=grouped(Vulnerability.status,VULNERABILITY_FLOW))
+
+

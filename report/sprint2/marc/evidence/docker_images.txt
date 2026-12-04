@@ -1,0 +1,12 @@
+Marc Bteich | started 2026-12-03T21:00:08.741549+02:00
+Working directory: .
+Command: docker image ls --filter reference=sidrms-*
+Exit code: 0
+
+REPOSITORY               TAG       IMAGE ID       CREATED          SIZE
+sidrms-vulnerabilities   2.0       b943d7e665c8   10 seconds ago   224MB
+sidrms-threats           2.0       df4c4a4e451e   13 seconds ago   224MB
+sidrms-assets            2.0       a0319d764b15   15 seconds ago   224MB
+sidrms-threat-feed       2.0       63d10a85c02f   20 minutes ago   224MB
+sidrms-logs              2.0       bd8f26ea413e   22 minutes ago   224MB
+sidrms-users             2.0       c3270336398c   22 minutes ago   224MB

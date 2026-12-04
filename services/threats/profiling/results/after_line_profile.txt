@@ -1,0 +1,28 @@
+Service: threats    Phase: after    Date: 2026-12-03 20:52
+Workload: 3000 synthetic threats; 50 GET /internal/stats requests; same SQLite rows and routes; five timing runs
+Timing runs (s): 0.0715, 0.0817, 0.1013, 0.0856, 0.1108  median 0.0856
+Python 3.13.3 on win32
+====================================================================================================
+Timer unit: 0.001 s
+
+Total time: 0.208379 s
+File: C:\Users\User\Desktop\EECE 435L Project\435L-Project\services\threats\service.py
+Function: ThreatService.stats at line 121
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+   121                                               @staticmethod
+   122                                               def stats():
+   123       150         16.3      0.1      7.8          rows = db.session.query(Threat.threat_type, Threat.severity, func.count(Threat.id)).group_by(
+   124       100         80.3      0.8     38.5              Threat.threat_type, Threat.severity).all()
+   125        50          0.1      0.0      0.1          by_type = {key: 0 for key in THREAT_TYPES}
+   126        50          0.1      0.0      0.0          by_severity = {key: 0 for key in SEVERITIES}
+   127        50          0.0      0.0      0.0          total = 0
+   128       200          0.1      0.0      0.1          for kind, severity, count in rows:
+   129       150          0.1      0.0      0.1              by_type[kind] += count
+   130       150          0.1      0.0      0.1              by_severity[severity] += count
+   131       150          0.1      0.0      0.0              total += count
+   132       100          0.1      0.0      0.1          return dict(total_threats=total, by_severity=by_severity,
+   133        50          0.0      0.0      0.0                      by_type=by_type,
+   134        50        111.0      2.2     53.3                      recently_added=[t.to_dict() for t in Threat.query.order_by(Threat.date_added.desc(), Threat.id.desc()).limit(5)])
+

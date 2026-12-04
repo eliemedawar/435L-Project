@@ -1,0 +1,7 @@
+Marc Bteich | started 2026-12-03T20:42:29.296184+02:00
+Working directory: .
+Command: docker ps --filter name=marc-s2-threats-solo
+Exit code: 0
+
+CONTAINER ID   IMAGE                COMMAND                  CREATED        STATUS                                     PORTS                                         NAMES
+81411ebea5bf   sidrms-threats:2.0   "python -m services.…"   1 second ago   Up Less than a second (health: starting)   0.0.0.0:6104->5004/tcp, [::]:6104->5004/tcp   marc-s2-threats-solo

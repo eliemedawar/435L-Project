@@ -1,0 +1,42 @@
+Marc Bteich | 2026-12-03T20:32:38.396058+02:00
+Working directory: services\threats
+Command: C:/msys64/usr/bin/make.exe install
+Exit code: 0
+
+../../.venv/Scripts/python.exe -m pip install -r ../../requirements-dev.txt
+Requirement already satisfied: Flask==3.1.1 in c:\users\user\desktop\eece 435l project\435l-project\.venv\lib\site-packages (from -r C:\Users\User\Desktop\EECE 435L Project\435L-Project\requirements.txt (line 1)) (3.1.1)
+Requirement already satisfied: Flask-SQLAlchemy==3.1.1 in c:\users\user\desktop\eece 435l project\435l-project\.venv\lib\site-packages (from -r C:\Users\User\Desktop\EECE 435L Project\435L-Project\requirements.txt (line 2)) (3.1.1)
+Requirement already satisfied: SQLAlchemy==2.0.41 in c:\users\user\desktop\eece 435l project\435l-project\.venv\lib\site-packages (from -r C:\Users\User\Desktop\EECE 435L Project\435L-Project\requirements.txt (line 3)) (2.0.41)
+Requirement already satisfied: PyJWT==2.10.1 in c:\users\user\desktop\eece 435l project\435l-project\.venv\lib\site-packages (from -r C:\Users\User\Desktop\EECE 435L Project\435L-Project\requirements.txt (line 4)) (2.10.1)
+Requirement already satisfied: bcrypt==4.3.0 in c:\users\user\desktop\eece 435l project\435l-project\.venv\lib\site-packages (from -r C:\Users\User\Desktop\EECE 435L Project\435L-Project\requirements.txt (line 5)) (4.3.0)
+Requirement already satisfied: requests==2.32.4 in c:\users\user\desktop\eece 435l project\435l-project\.venv\lib\site-packages (from -r C:\Users\User\Desktop\EECE 435L Project\435L-Project\requirements.txt (line 6)) (2.32.4)
+Requirement already satisfied: python-dotenv==1.1.1 in c:\users\user\desktop\eece 435l project\435l-project\.venv\lib\site-packages (from -r C:\Users\User\Desktop\EECE 435L Project\435L-Project\requirements.txt (line 7)) (1.1.1)
+Requirement already satisfied: waitress==3.0.2 in c:\users\user\desktop\eece 435l project\435l-project\.venv\lib\site-packages (from -r C:\Users\User\Desktop\EECE 435L Project\435L-Project\requirements.txt (line 8)) (3.0.2)
+Requirement already satisfied: pyotp==2.12.4 in c:\users\user\desktop\eece 435l project\435l-project\.venv\lib\site-packages (from -r C:\Users\User\Desktop\EECE 435L Project\435L-Project\requirements.txt (line 9)) (2.12.4)
+Requirement already satisfied: pytest==8.4.2 in c:\users\user\desktop\eece 435l project\435l-project\.venv\lib\site-packages (from -r ../../requirements-dev.txt (line 3)) (8.4.2)
+Requirement already satisfied: pytest-cov==7.0.0 in c:\users\user\desktop\eece 435l project\435l-project\.venv\lib\site-packages (from -r ../../requirements-dev.txt (line 4)) (7.0.0)
+Requirement already satisfied: coverage==7.18.0 in c:\users\user\desktop\eece 435l project\435l-project\.venv\lib\site-packages (from -r ../../requirements-dev.txt (line 5)) (7.18.0)
+Requirement already satisfied: line_profiler==5.1.0 in c:\users\user\desktop\eece 435l project\435l-project\.venv\lib\site-packages (from -r ../../requirements-dev.txt (line 6)) (5.1.0)
+Requirement already satisfied: memory_profiler==0.61.0 in c:\users\user\desktop\eece 435l project\435l-project\.venv\lib\site-packages (from -r ../../requirements-dev.txt (line 7)) (0.61.0)
+Requirement already satisfied: pybuilder==0.13.25 in c:\users\user\desktop\eece 435l project\435l-project\.venv\lib\site-packages (from -r ../../requirements-dev.txt (line 8)) (0.13.25)
+Requirement already satisfied: blinker>=1.9.0 in c:\users\user\desktop\eece 435l project\435l-project\.venv\lib\site-packages (from Flask==3.1.1->-r C:\Users\User\Desktop\EECE 435L Project\435L-Project\requirements.txt (line 1)) (1.9.0)
+Requirement already satisfied: click>=8.1.3 in c:\users\user\desktop\eece 435l project\435l-project\.venv\lib\site-packages (from Flask==3.1.1->-r C:\Users\User\Desktop\EECE 435L Project\435L-Project\requirements.txt (line 1)) (8.5.0)
+Requirement already satisfied: itsdangerous>=2.2.0 in c:\users\user\desktop\eece 435l project\435l-project\.venv\lib\site-packages (from Flask==3.1.1->-r C:\Users\User\Desktop\EECE 435L Project\435L-Project\requirements.txt (line 1)) (2.2.0)
+Requirement already satisfied: jinja2>=3.1.2 in c:\users\user\desktop\eece 435l project\435l-project\.venv\lib\site-packages (from Flask==3.1.1->-r C:\Users\User\Desktop\EECE 435L Project\435L-Project\requirements.txt (line 1)) (3.1.6)
+Requirement already satisfied: markupsafe>=2.1.1 in c:\users\user\desktop\eece 435l project\435l-project\.venv\lib\site-packages (from Flask==3.1.1->-r C:\Users\User\Desktop\EECE 435L Project\435L-Project\requirements.txt (line 1)) (3.0.4)
+Requirement already satisfied: werkzeug>=3.1.0 in c:\users\user\desktop\eece 435l project\435l-project\.venv\lib\site-packages (from Flask==3.1.1->-r C:\Users\User\Desktop\EECE 435L Project\435L-Project\requirements.txt (line 1)) (3.1.9)
+Requirement already satisfied: greenlet>=1 in c:\users\user\desktop\eece 435l project\435l-project\.venv\lib\site-packages (from SQLAlchemy==2.0.41->-r C:\Users\User\Desktop\EECE 435L Project\435L-Project\requirements.txt (line 3)) (3.5.6)
+Requirement already satisfied: typing-extensions>=4.6.0 in c:\users\user\desktop\eece 435l project\435l-project\.venv\lib\site-packages (from SQLAlchemy==2.0.41->-r C:\Users\User\Desktop\EECE 435L Project\435L-Project\requirements.txt (line 3)) (4.16.0)
+Requirement already satisfied: charset_normalizer<4,>=2 in c:\users\user\desktop\eece 435l project\435l-project\.venv\lib\site-packages (from requests==2.32.4->-r C:\Users\User\Desktop\EECE 435L Project\435L-Project\requirements.txt (line 6)) (3.5.2)
+Requirement already satisfied: idna<4,>=2.5 in c:\users\user\desktop\eece 435l project\435l-project\.venv\lib\site-packages (from requests==2.32.4->-r C:\Users\User\Desktop\EECE 435L Project\435L-Project\requirements.txt (line 6)) (3.20)
+Requirement already satisfied: urllib3<3,>=1.21.1 in c:\users\user\desktop\eece 435l project\435l-project\.venv\lib\site-packages (from requests==2.32.4->-r C:\Users\User\Desktop\EECE 435L Project\435L-Project\requirements.txt (line 6)) (2.8.0)
+Requirement already satisfied: certifi>=2017.4.17 in c:\users\user\desktop\eece 435l project\435l-project\.venv\lib\site-packages (from requests==2.32.4->-r C:\Users\User\Desktop\EECE 435L Project\435L-Project\requirements.txt (line 6)) (2026.10.19)
+Requirement already satisfied: colorama>=0.4 in c:\users\user\desktop\eece 435l project\435l-project\.venv\lib\site-packages (from pytest==8.4.2->-r ../../requirements-dev.txt (line 3)) (0.4.6)
+Requirement already satisfied: iniconfig>=1 in c:\users\user\desktop\eece 435l project\435l-project\.venv\lib\site-packages (from pytest==8.4.2->-r ../../requirements-dev.txt (line 3)) (2.3.1)
+Requirement already satisfied: packaging>=20 in c:\users\user\desktop\eece 435l project\435l-project\.venv\lib\site-packages (from pytest==8.4.2->-r ../../requirements-dev.txt (line 3)) (26.4)
+Requirement already satisfied: pluggy<2,>=1.5 in c:\users\user\desktop\eece 435l project\435l-project\.venv\lib\site-packages (from pytest==8.4.2->-r ../../requirements-dev.txt (line 3)) (1.7.0)
+Requirement already satisfied: pygments>=2.7.2 in c:\users\user\desktop\eece 435l project\435l-project\.venv\lib\site-packages (from pytest==8.4.2->-r ../../requirements-dev.txt (line 3)) (2.21.0)
+Requirement already satisfied: psutil in c:\users\user\desktop\eece 435l project\435l-project\.venv\lib\site-packages (from memory_profiler==0.61.0->-r ../../requirements-dev.txt (line 7)) (7.2.2)
+
+[notice] A new release of pip is available: 25.0.1 -> 26.3
+[notice] To update, run: python.exe -m pip install --upgrade pip

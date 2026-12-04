@@ -1,0 +1,23 @@
+Marc Bteich | started 2026-12-03T21:19:58.079893+02:00
+Working directory: .
+Command: git log --graph --decorate --oneline sprint1-final..HEAD
+Exit code: 0
+
+* 8ba8ad5 (HEAD -> sprint2, origin/s2/marc-engineering) Align Marc deliverables with team plan layout and report image conventions
+* 4af14f4 Embed genuine Sprint II report evidence, updated Word contents and CREATES handoff
+* 3df4912 Verify container lifecycle, Postman failures and regressions; index recent threats from profiling evidence
+* 3df13bf Add non-destructive search indexes with measured query plans and wire mock feed into Compose
+* 482f633 Add Vulnerabilities build automation, lifecycle tests and measured statistics optimization
+* a0e297b Add Threats engineering suite and validated mock feed enrichment with failure handling
+* c0ddbf3 Extend Assets with isolated pytest builds, profiling optimization and bounded read cache
+* ecfc13f (origin/s2/elie-services, origin/main, origin/HEAD) Add Elie Medawar's Sprint II evidence: build, test, Docker, profiling, status-code and enhancement outputs with captioned captures
+* affed67 Add Sprint II status-code collection (400/401/403/404/500/503) for Users, Incidents and Logs with a Newman folder runner
+* a9784f6 Readiness reads the schema so locked databases report down; compose init and limit settings; Makefile fixes; service-only coverage
+* 07bac40 Add rate limiting (429 + Retry-After) and TOTP multi-factor authentication with admin enforcement
+* b6c587f Optimize Users/Logs queries and service-to-service HTTP (Waitress keep-alive); add MFA model and routes
+* 13886a7 Add repeatable profiling workloads (cProfile, line_profiler, memory_profiler) with before/after results
+* 8946946 (origin/s2/elie-common) Keep Unix line endings for Makefiles, Dockerfiles and YAML
+* cd09ad1 Containerize Users, Incidents and Logs; add docker-compose for all nine services
+* 3bb8ed2 Add PyBuilder configs and Makefiles for Users, Incidents and Logs
+* c80fb5f Add shared pytest helpers and pytest suites for Users, Logs and Incidents (111 tests)
+* f7eaf05 Add health/readiness endpoints, 503 for database outages, HOST binding and a 500 demo switch

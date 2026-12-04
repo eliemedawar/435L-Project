@@ -1,0 +1,150 @@
+Marc Bteich | started 2026-12-03T20:52:14.486873+02:00
+Working directory: .
+Command: "C:\Users\User\Desktop\EECE 435L Project\435L-Project\.venv\Scripts\python.exe" report/sprint2/marc/benchmark_indexes.py
+Exit code: 0
+
+{
+  "rows_per_table": 30000,
+  "python": "3.13.3",
+  "sqlite": "3.49.1",
+  "workload": "5 batches of 40 real search() calls per case, warmed once; median milliseconds per call",
+  "cases": {
+    "assets": {
+      "before": {
+        "plan": [
+          [
+            3,
+            0,
+            216,
+            "SCAN assets"
+          ]
+        ],
+        "sql": "SELECT * FROM assets WHERE ip_address='10.0.117.47' ORDER BY id",
+        "returned_rows": 1,
+        "timings_ms": [
+          3.214959998149425,
+          2.8923725010827184,
+          2.1660425001755357,
+          2.4423625000054017,
+          8.58807250042446
+        ],
+        "median_ms": 2.8923725010827184
+      },
+      "after": {
+        "plan": [
+          [
+            4,
+            0,
+            61,
+            "SEARCH assets USING INDEX ix_assets_ip_address (ip_address=?)"
+          ]
+        ],
+        "sql": "SELECT * FROM assets WHERE ip_address='10.0.117.47' ORDER BY id",
+        "returned_rows": 1,
+        "timings_ms": [
+          0.3807600005529821,
+          0.4067150002811104,
+          0.3815600008238107,
+          0.374732498312369,
+          0.41068500140681863
+        ],
+        "median_ms": 0.3815600008238107
+      }
+    },
+    "threats": {
+      "before": {
+        "plan": [
+          [
+            3,
+            0,
+            216,
+            "SCAN threats"
+          ]
+        ],
+        "sql": "SELECT * FROM threats WHERE severity='High' ORDER BY id",
+        "returned_rows": 30,
+        "timings_ms": [
+          16.330947499955073,
+          10.690459999023005,
+          8.796662499662489,
+          12.847912500728853,
+          10.838512500049546
+        ],
+        "median_ms": 10.838512500049546
+      },
+      "after": {
+        "plan": [
+          [
+            4,
+            0,
+            61,
+            "SEARCH threats USING INDEX ix_threats_severity_type (severity=?)"
+          ],
+          [
+            19,
+            0,
+            0,
+            "USE TEMP B-TREE FOR ORDER BY"
+          ]
+        ],
+        "sql": "SELECT * FROM threats WHERE severity='High' ORDER BY id",
+        "returned_rows": 30,
+        "timings_ms": [
+          0.5646100005833432,
+          0.5358049995265901,
+          0.6914024997968227,
+          0.725422499817796,
+          0.8675399993080646
+        ],
+        "median_ms": 0.6914024997968227
+      }
+    },
+    "vulnerabilities": {
+      "before": {
+        "plan": [
+          [
+            3,
+            0,
+            216,
+            "SCAN vulnerabilities"
+          ]
+        ],
+        "sql": "SELECT * FROM vulnerabilities WHERE cve_id='CVE-2026-30999' ORDER BY id",
+        "returned_rows": 1,
+        "timings_ms": [
+          7.686100000864826,
+          7.017062499653548,
+          9.306757498416118,
+          7.011015000171028,
+          7.313487501232885
+        ],
+        "median_ms": 7.313487501232885
+      },
+      "after": {
+        "plan": [
+          [
+            4,
+            0,
+            61,
+            "SEARCH vulnerabilities USING INDEX ix_vulnerabilities_cve_id (cve_id=?)"
+          ]
+        ],
+        "sql": "SELECT * FROM vulnerabilities WHERE cve_id='CVE-2026-30999' ORDER BY id",
+        "returned_rows": 1,
+        "timings_ms": [
+          0.5051450018072501,
+          0.4511625011218712,
+          0.4302099987398833,
+          0.4830724996281788,
+          0.4434150003362447
+        ],
+        "median_ms": 0.4511625011218712
+      }
+    }
+  },
+  "row_counts_preserved": {
+    "assets": 30000,
+    "threats": 30000,
+    "vulnerabilities": 30000
+  }
+}

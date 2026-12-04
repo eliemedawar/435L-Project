@@ -1,0 +1,100 @@
+sidrms_assets-2.0.0.tar.gz
+Metadata-Version: 2.4
+Name: sidrms-assets
+Version: 2.0.0
+Summary: Assets service
+Home-page: https://github.com/eliemedawar/435L-Project
+Author: Marc Bteich
+Author-email: 
+Maintainer: 
+Maintainer-email: 
+License: Educational use
+Classifier: Programming Language :: Python :: 3.13
+Classifier: Framework :: Flask
+Classifier: Private :: Do Not Upload
+Requires-Dist: Flask>=3.1.1
+Requires-Dist: Flask-SQLAlchemy>=3.1.1
+Requires-Dist: PyJWT>=2.10.1
+Requires-Dist: SQLAlchemy>=2.0.41
+Requires-Dist: bcrypt>=4.3.0
+Requires-Dist: pyotp>=2.12.4
+Requires-Dist: python-dotenv>=1.1.1
+Requires-Dist: requests>=2.32.4
+Requires-Dist: waitress>=3.0.2
+Dynamic: author
+Dynamic: classifier
+Dynamic: description
+Dynamic: home-page
+Dynamic: license
+Dynamic: requires-dist
+Dynamic: summary
+
+Part of the Security Incident Detection and Response Management System backend (EECE 430L).
+
+
+sidrms_threats-2.0.0.tar.gz
+Metadata-Version: 2.4
+Name: sidrms-threats
+Version: 2.0.0
+Summary: Threats service
+Home-page: https://github.com/eliemedawar/435L-Project
+Author: Marc Bteich
+Author-email: 
+Maintainer: 
+Maintainer-email: 
+License: Educational use
+Classifier: Programming Language :: Python :: 3.13
+Classifier: Framework :: Flask
+Classifier: Private :: Do Not Upload
+Requires-Dist: Flask>=3.1.1
+Requires-Dist: Flask-SQLAlchemy>=3.1.1
+Requires-Dist: PyJWT>=2.10.1
+Requires-Dist: SQLAlchemy>=2.0.41
+Requires-Dist: bcrypt>=4.3.0
+Requires-Dist: pyotp>=2.12.4
+Requires-Dist: python-dotenv>=1.1.1
+Requires-Dist: requests>=2.32.4
+Requires-Dist: waitress>=3.0.2
+Dynamic: author
+Dynamic: classifier
+Dynamic: description
+Dynamic: home-page
+Dynamic: license
+Dynamic: requires-dist
+Dynamic: summary
+
+Part of the Security Incident Detection and Response Management System backend (EECE 430L).
+
+
+sidrms_vulnerabilities-2.0.0.tar.gz
+Metadata-Version: 2.4
+Name: sidrms-vulnerabilities
+Version: 2.0.0
+Summary: Vulnerabilities service
+Home-page: https://github.com/eliemedawar/435L-Project
+Author: Marc Bteich
+Author-email: 
+Maintainer: 
+Maintainer-email: 
+License: Educational use
+Classifier: Programming Language :: Python :: 3.13
+Classifier: Framework :: Flask
+Classifier: Private :: Do Not Upload
+Requires-Dist: Flask>=3.1.1
+Requires-Dist: Flask-SQLAlchemy>=3.1.1
+Requires-Dist: PyJWT>=2.10.1
+Requires-Dist: SQLAlchemy>=2.0.41
+Requires-Dist: bcrypt>=4.3.0
+Requires-Dist: pyotp>=2.12.4
+Requires-Dist: python-dotenv>=1.1.1
+Requires-Dist: requests>=2.32.4
+Requires-Dist: waitress>=3.0.2
+Dynamic: author
+Dynamic: classifier
+Dynamic: description
+Dynamic: home-page
+Dynamic: license
+Dynamic: requires-dist
+Dynamic: summary
+
+Part of the Security Incident Detection and Response Management System backend (EECE 430L).

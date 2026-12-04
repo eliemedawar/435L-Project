@@ -1,0 +1,8 @@
+Marc Bteich | started 2026-12-03T20:52:04.115246+02:00
+Working directory: services\threats
+Command: C:/msys64/usr/bin/make.exe profile
+Exit code: 0
+
+cd ../.. && "/c/Users/User/Desktop/EECE 435L Project/435L-Project/.venv/Scripts/python.exe" services/threats/profiling/run_profiles.py
+threats [after] workload median 85.6 ms (min 71.5, max 110.8), peak memory 79.7 MiB
+reports written to C:\Users\User\Desktop\EECE 435L Project\435L-Project\services\threats\profiling\results

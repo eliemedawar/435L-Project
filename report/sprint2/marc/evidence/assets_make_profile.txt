@@ -1,0 +1,8 @@
+Marc Bteich | started 2026-12-03T20:45:19.782263+02:00
+Working directory: services\assets
+Command: C:/msys64/usr/bin/make.exe profile
+Exit code: 0
+
+cd ../.. && "/c/Users/User/Desktop/EECE 435L Project/435L-Project/.venv/Scripts/python.exe" services/assets/profiling/run_profiles.py
+assets [after] workload median 60.4 ms (min 59.0, max 70.3), peak memory 80.0 MiB
+reports written to C:\Users\User\Desktop\EECE 435L Project\435L-Project\services\assets\profiling\results

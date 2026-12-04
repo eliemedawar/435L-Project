@@ -1,0 +1,17 @@
+Marc Bteich | started 2026-12-03T20:59:58.601091+02:00
+Working directory: .
+Command: docker compose -p marc-sprint2 up -d --no-deps assets threats vulnerabilities
+Exit code: 0
+
+ Container marc-sprint2-assets-1  Recreate
+ Container marc-sprint2-vulnerabilities-1  Recreate
+ Container marc-sprint2-threats-1  Recreate
+ Container marc-sprint2-threats-1  Recreated
+ Container marc-sprint2-vulnerabilities-1  Recreated
+ Container marc-sprint2-assets-1  Recreated
+ Container marc-sprint2-assets-1  Starting
+ Container marc-sprint2-threats-1  Starting
+ Container marc-sprint2-vulnerabilities-1  Starting
+ Container marc-sprint2-assets-1  Started
+ Container marc-sprint2-vulnerabilities-1  Started
+ Container marc-sprint2-threats-1  Started

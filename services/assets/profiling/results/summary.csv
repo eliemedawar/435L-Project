@@ -1,0 +1,4 @@
+timestamp,service,phase,workload_median_s,workload_min_s,workload_max_s,peak_memory_mib,python
+2026-12-03T20:25:47,assets,before,0.1654,0.1347,0.1751,79.0,3.13.3
+2026-12-03T20:26:20,assets,after,0.1276,0.0981,0.3463,78.7,3.13.3
+2026-12-03T20:45:24,assets,after,0.0604,0.0590,0.0703,80.0,3.13.3

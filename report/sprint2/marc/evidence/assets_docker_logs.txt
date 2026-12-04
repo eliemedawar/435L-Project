@@ -1,0 +1,6 @@
+Marc Bteich | started 2026-12-03T21:00:09.210305+02:00
+Working directory: .
+Command: docker compose -p marc-sprint2 logs --no-color --tail 30 assets
+Exit code: 0
+
+assets-1  |  * assets service on http://0.0.0.0:5002 (waitress)

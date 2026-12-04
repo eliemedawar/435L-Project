@@ -1,0 +1,333 @@
+Marc Bteich | started 2026-12-03T20:43:54.961168+02:00
+Working directory: .
+Command: "C:\Users\User\Desktop\EECE 435L Project\435L-Project\.venv\Scripts\python.exe" -m unittest services.assets.test_schema services.assets.test_integration services.assets.test_postman services.threats.test_integration services.vulnerabilities.test_integration services.playbooks.test_integration services.reports.test_integration_b database.test_seed postman.test_collections -v
+Exit code: 1
+
+test_all_ten_tables_and_integrity (services.assets.test_schema.SchemaTests.test_all_ten_tables_and_integrity) ... ERROR
+test_asset_checks_and_owner_fk (services.assets.test_schema.SchemaTests.test_asset_checks_and_owner_fk) ... ERROR
+test_audit_preservation_and_notification_cascade (services.assets.test_schema.SchemaTests.test_audit_preservation_and_notification_cascade) ... ERROR
+test_existing_user_and_incident_constraints (services.assets.test_schema.SchemaTests.test_existing_user_and_incident_constraints) ... ERROR
+test_playbook_actions_unique_order_and_cascade (services.assets.test_schema.SchemaTests.test_playbook_actions_unique_order_and_cascade) ... ERROR
+test_threat_uniqueness_and_enums (services.assets.test_schema.SchemaTests.test_threat_uniqueness_and_enums) ... ERROR
+test_vulnerability_score_status_and_asset_fk (services.assets.test_schema.SchemaTests.test_vulnerability_score_status_and_asset_fk) ... ERROR
+test_01_create_update_delete_records_and_audit (services.assets.test_integration.AssetsHTTPTests.test_01_create_update_delete_records_and_audit) ... ok
+test_02_complete_role_matrix (services.assets.test_integration.AssetsHTTPTests.test_02_complete_role_matrix) ... ok
+test_03_authentication_all_public_endpoints (services.assets.test_integration.AssetsHTTPTests.test_03_authentication_all_public_endpoints) ... ok
+test_04_validation_and_atomic_updates (services.assets.test_integration.AssetsHTTPTests.test_04_validation_and_atomic_updates) ... ok
+test_05_search_all_filters_and_literal_input (services.assets.test_integration.AssetsHTTPTests.test_05_search_all_filters_and_literal_input) ... ok
+test_06_missing_records_and_internal_access (services.assets.test_integration.AssetsHTTPTests.test_06_missing_records_and_internal_access) ... ok
+test_07_stats_match_database_and_all_types (services.assets.test_integration.AssetsHTTPTests.test_07_stats_match_database_and_all_types) ... ok
+test_08_foreign_key_conflict_rollback_and_incident_preservation (services.assets.test_integration.AssetsHTTPTests.test_08_foreign_key_conflict_rollback_and_incident_preservation) ... [2026-12-03 20:44:02,257] WARNING in errors: Integrity error: FOREIGN KEY constraint failed
+ok
+test_09_user_service_unavailable (services.assets.test_integration.AssetsHTTPTests.test_09_user_service_unavailable) ... ok
+test_10_schema_matches_existing_models (services.assets.test_integration.AssetsHTTPTests.test_10_schema_matches_existing_models) ... ok
+test_11_expired_token_and_audit_outage_behavior (services.assets.test_integration.AssetsHTTPTests.test_11_expired_token_and_audit_outage_behavior) ... ok
+test_collection_attribution_variables_and_route_coverage (services.assets.test_postman.PostmanCollectionTests.test_collection_attribution_variables_and_route_coverage) ... ok
+test_crud_notifications_and_audit (services.threats.test_integration.ThreatTests.test_crud_notifications_and_audit) ... ok
+test_formats_duplicates_search_and_stats (services.threats.test_integration.ThreatTests.test_formats_duplicates_search_and_stats) ... ok
+test_invalid_inputs_missing_ids_and_auth (services.threats.test_integration.ThreatTests.test_invalid_inputs_missing_ids_and_auth) ... ok
+test_role_matrix (services.threats.test_integration.ThreatTests.test_role_matrix) ... ok
+test_lifecycle_resolution_atomicity_and_delete (services.vulnerabilities.test_integration.VulnerabilityTests.test_lifecycle_resolution_atomicity_and_delete) ... [2026-12-03 20:44:19,365] WARNING in errors: Integrity error: FOREIGN KEY constraint failed
+ok
+test_role_matrix_and_search_stats (services.vulnerabilities.test_integration.VulnerabilityTests.test_role_matrix_and_search_stats) ... ok
+test_validation_auth_and_missing_dependencies (services.vulnerabilities.test_integration.VulnerabilityTests.test_validation_auth_and_missing_dependencies) ... ok
+test_complete_role_and_auth_matrix (services.playbooks.test_integration.PlaybookTests.test_complete_role_and_auth_matrix) ... ok
+test_history_column_migration_is_idempotent (services.playbooks.test_integration.PlaybookTests.test_history_column_migration_is_idempotent) ... ok
+test_order_lifecycle_completion_durable_history_and_cascade (services.playbooks.test_integration.PlaybookTests.test_order_lifecycle_completion_durable_history_and_cascade) ... ok
+test_uniqueness_validation_and_missing_resources (services.playbooks.test_integration.PlaybookTests.test_uniqueness_validation_and_missing_resources) ... ok
+test_elie_incident_notification_and_report_regression (services.reports.test_integration_b.ReportsTests.test_elie_incident_notification_and_report_regression) ... ok
+test_reports_real_sources_and_roles (services.reports.test_integration_b.ReportsTests.test_reports_real_sources_and_roles) ... ok
+test_additive_seed_full_coverage_and_schema_alignment (database.test_seed.SeedTests.test_additive_seed_full_coverage_and_schema_alignment) ... ok
+test_elie_requests_and_collection_hooks_preserved (postman.test_collections.CollectionTests.test_elie_requests_and_collection_hooks_preserved) ... ok
+
+======================================================================
+ERROR: test_all_ten_tables_and_integrity (services.assets.test_schema.SchemaTests.test_all_ten_tables_and_integrity)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\User\Desktop\EECE 435L Project\435L-Project\services\assets\test_schema.py", line 19, in setUp
+    self.db.execute("INSERT INTO users VALUES (1,'Test Owner','owner','owner@example.test',"
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                    "'test-only-placeholder','Security','admin','Active','2026-01-01',NULL)")
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlite3.OperationalError: table users has 12 columns but 10 values were supplied
+
+======================================================================
+ERROR: test_asset_checks_and_owner_fk (services.assets.test_schema.SchemaTests.test_asset_checks_and_owner_fk)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\User\Desktop\EECE 435L Project\435L-Project\services\assets\test_schema.py", line 19, in setUp
+    self.db.execute("INSERT INTO users VALUES (1,'Test Owner','owner','owner@example.test',"
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                    "'test-only-placeholder','Security','admin','Active','2026-01-01',NULL)")
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlite3.OperationalError: table users has 12 columns but 10 values were supplied
+
+======================================================================
+ERROR: test_audit_preservation_and_notification_cascade (services.assets.test_schema.SchemaTests.test_audit_preservation_and_notification_cascade)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\User\Desktop\EECE 435L Project\435L-Project\services\assets\test_schema.py", line 19, in setUp
+    self.db.execute("INSERT INTO users VALUES (1,'Test Owner','owner','owner@example.test',"
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                    "'test-only-placeholder','Security','admin','Active','2026-01-01',NULL)")
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlite3.OperationalError: table users has 12 columns but 10 values were supplied
+
+======================================================================
+ERROR: test_existing_user_and_incident_constraints (services.assets.test_schema.SchemaTests.test_existing_user_and_incident_constraints)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\User\Desktop\EECE 435L Project\435L-Project\services\assets\test_schema.py", line 19, in setUp
+    self.db.execute("INSERT INTO users VALUES (1,'Test Owner','owner','owner@example.test',"
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                    "'test-only-placeholder','Security','admin','Active','2026-01-01',NULL)")
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlite3.OperationalError: table users has 12 columns but 10 values were supplied
+
+======================================================================
+ERROR: test_playbook_actions_unique_order_and_cascade (services.assets.test_schema.SchemaTests.test_playbook_actions_unique_order_and_cascade)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\User\Desktop\EECE 435L Project\435L-Project\services\assets\test_schema.py", line 19, in setUp
+    self.db.execute("INSERT INTO users VALUES (1,'Test Owner','owner','owner@example.test',"
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                    "'test-only-placeholder','Security','admin','Active','2026-01-01',NULL)")
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlite3.OperationalError: table users has 12 columns but 10 values were supplied
+
+======================================================================
+ERROR: test_threat_uniqueness_and_enums (services.assets.test_schema.SchemaTests.test_threat_uniqueness_and_enums)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\User\Desktop\EECE 435L Project\435L-Project\services\assets\test_schema.py", line 19, in setUp
+    self.db.execute("INSERT INTO users VALUES (1,'Test Owner','owner','owner@example.test',"
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                    "'test-only-placeholder','Security','admin','Active','2026-01-01',NULL)")
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlite3.OperationalError: table users has 12 columns but 10 values were supplied
+
+======================================================================
+ERROR: test_vulnerability_score_status_and_asset_fk (services.assets.test_schema.SchemaTests.test_vulnerability_score_status_and_asset_fk)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\User\Desktop\EECE 435L Project\435L-Project\services\assets\test_schema.py", line 19, in setUp
+    self.db.execute("INSERT INTO users VALUES (1,'Test Owner','owner','owner@example.test',"
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                    "'test-only-placeholder','Security','admin','Active','2026-01-01',NULL)")
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlite3.OperationalError: table users has 12 columns but 10 values were supplied
+
+----------------------------------------------------------------------
+Ran 34 tests in 60.396s
+
+FAILED (errors=7)
+Traceback (most recent call last):
+  File "C:\Users\User\AppData\Local\Programs\Python\Python313\Lib\shutil.py", line 625, in _rmtree_unsafe
+    os.unlink(fullname)
+    ~~~~~~~~~^^^^^^^^^^
+PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: 'C:\\Users\\User\\Desktop\\EECE 435L Project\\435L-Project\\.local\\tmpa_a_iug_\\schema-test.db'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\User\AppData\Local\Programs\Python\Python313\Lib\weakref.py", line 666, in _exitfunc
+    f()
+    ~^^
+  File "C:\Users\User\AppData\Local\Programs\Python\Python313\Lib\weakref.py", line 590, in __call__
+    return info.func(*info.args, **(info.kwargs or {}))
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\AppData\Local\Programs\Python\Python313\Lib\tempfile.py", line 939, in _cleanup
+    cls._rmtree(name, ignore_errors=ignore_errors)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\AppData\Local\Programs\Python\Python313\Lib\tempfile.py", line 934, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\AppData\Local\Programs\Python\Python313\Lib\shutil.py", line 790, in rmtree
+    return _rmtree_unsafe(path, onexc)
+  File "C:\Users\User\AppData\Local\Programs\Python\Python313\Lib\shutil.py", line 629, in _rmtree_unsafe
+    onexc(os.unlink, fullname, err)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\AppData\Local\Programs\Python\Python313\Lib\tempfile.py", line 909, in onexc
+    _os.unlink(path)
+    ~~~~~~~~~~^^^^^^
+PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: 'C:\\Users\\User\\Desktop\\EECE 435L Project\\435L-Project\\.local\\tmpa_a_iug_\\schema-test.db'
+Traceback (most recent call last):
+  File "C:\Users\User\AppData\Local\Programs\Python\Python313\Lib\shutil.py", line 625, in _rmtree_unsafe
+    os.unlink(fullname)
+    ~~~~~~~~~^^^^^^^^^^
+PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: 'C:\\Users\\User\\Desktop\\EECE 435L Project\\435L-Project\\.local\\tmp9ceurp71\\schema-test.db'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\User\AppData\Local\Programs\Python\Python313\Lib\weakref.py", line 666, in _exitfunc
+    f()
+    ~^^
+  File "C:\Users\User\AppData\Local\Programs\Python\Python313\Lib\weakref.py", line 590, in __call__
+    return info.func(*info.args, **(info.kwargs or {}))
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\AppData\Local\Programs\Python\Python313\Lib\tempfile.py", line 939, in _cleanup
+    cls._rmtree(name, ignore_errors=ignore_errors)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\AppData\Local\Programs\Python\Python313\Lib\tempfile.py", line 934, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\AppData\Local\Programs\Python\Python313\Lib\shutil.py", line 790, in rmtree
+    return _rmtree_unsafe(path, onexc)
+  File "C:\Users\User\AppData\Local\Programs\Python\Python313\Lib\shutil.py", line 629, in _rmtree_unsafe
+    onexc(os.unlink, fullname, err)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\AppData\Local\Programs\Python\Python313\Lib\tempfile.py", line 909, in onexc
+    _os.unlink(path)
+    ~~~~~~~~~~^^^^^^
+PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: 'C:\\Users\\User\\Desktop\\EECE 435L Project\\435L-Project\\.local\\tmp9ceurp71\\schema-test.db'
+Traceback (most recent call last):
+  File "C:\Users\User\AppData\Local\Programs\Python\Python313\Lib\shutil.py", line 625, in _rmtree_unsafe
+    os.unlink(fullname)
+    ~~~~~~~~~^^^^^^^^^^
+PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: 'C:\\Users\\User\\Desktop\\EECE 435L Project\\435L-Project\\.local\\tmpjlx3cctn\\schema-test.db'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\User\AppData\Local\Programs\Python\Python313\Lib\weakref.py", line 666, in _exitfunc
+    f()
+    ~^^
+  File "C:\Users\User\AppData\Local\Programs\Python\Python313\Lib\weakref.py", line 590, in __call__
+    return info.func(*info.args, **(info.kwargs or {}))
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\AppData\Local\Programs\Python\Python313\Lib\tempfile.py", line 939, in _cleanup
+    cls._rmtree(name, ignore_errors=ignore_errors)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\AppData\Local\Programs\Python\Python313\Lib\tempfile.py", line 934, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\AppData\Local\Programs\Python\Python313\Lib\shutil.py", line 790, in rmtree
+    return _rmtree_unsafe(path, onexc)
+  File "C:\Users\User\AppData\Local\Programs\Python\Python313\Lib\shutil.py", line 629, in _rmtree_unsafe
+    onexc(os.unlink, fullname, err)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\AppData\Local\Programs\Python\Python313\Lib\tempfile.py", line 909, in onexc
+    _os.unlink(path)
+    ~~~~~~~~~~^^^^^^
+PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: 'C:\\Users\\User\\Desktop\\EECE 435L Project\\435L-Project\\.local\\tmpjlx3cctn\\schema-test.db'
+Traceback (most recent call last):
+  File "C:\Users\User\AppData\Local\Programs\Python\Python313\Lib\shutil.py", line 625, in _rmtree_unsafe
+    os.unlink(fullname)
+    ~~~~~~~~~^^^^^^^^^^
+PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: 'C:\\Users\\User\\Desktop\\EECE 435L Project\\435L-Project\\.local\\tmp26shyjqk\\schema-test.db'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\User\AppData\Local\Programs\Python\Python313\Lib\weakref.py", line 666, in _exitfunc
+    f()
+    ~^^
+  File "C:\Users\User\AppData\Local\Programs\Python\Python313\Lib\weakref.py", line 590, in __call__
+    return info.func(*info.args, **(info.kwargs or {}))
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\AppData\Local\Programs\Python\Python313\Lib\tempfile.py", line 939, in _cleanup
+    cls._rmtree(name, ignore_errors=ignore_errors)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\AppData\Local\Programs\Python\Python313\Lib\tempfile.py", line 934, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\AppData\Local\Programs\Python\Python313\Lib\shutil.py", line 790, in rmtree
+    return _rmtree_unsafe(path, onexc)
+  File "C:\Users\User\AppData\Local\Programs\Python\Python313\Lib\shutil.py", line 629, in _rmtree_unsafe
+    onexc(os.unlink, fullname, err)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\AppData\Local\Programs\Python\Python313\Lib\tempfile.py", line 909, in onexc
+    _os.unlink(path)
+    ~~~~~~~~~~^^^^^^
+PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: 'C:\\Users\\User\\Desktop\\EECE 435L Project\\435L-Project\\.local\\tmp26shyjqk\\schema-test.db'
+Traceback (most recent call last):
+  File "C:\Users\User\AppData\Local\Programs\Python\Python313\Lib\shutil.py", line 625, in _rmtree_unsafe
+    os.unlink(fullname)
+    ~~~~~~~~~^^^^^^^^^^
+PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: 'C:\\Users\\User\\Desktop\\EECE 435L Project\\435L-Project\\.local\\tmp902_qq51\\schema-test.db'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\User\AppData\Local\Programs\Python\Python313\Lib\weakref.py", line 666, in _exitfunc
+    f()
+    ~^^
+  File "C:\Users\User\AppData\Local\Programs\Python\Python313\Lib\weakref.py", line 590, in __call__
+    return info.func(*info.args, **(info.kwargs or {}))
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\AppData\Local\Programs\Python\Python313\Lib\tempfile.py", line 939, in _cleanup
+    cls._rmtree(name, ignore_errors=ignore_errors)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\AppData\Local\Programs\Python\Python313\Lib\tempfile.py", line 934, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\AppData\Local\Programs\Python\Python313\Lib\shutil.py", line 790, in rmtree
+    return _rmtree_unsafe(path, onexc)
+  File "C:\Users\User\AppData\Local\Programs\Python\Python313\Lib\shutil.py", line 629, in _rmtree_unsafe
+    onexc(os.unlink, fullname, err)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\AppData\Local\Programs\Python\Python313\Lib\tempfile.py", line 909, in onexc
+    _os.unlink(path)
+    ~~~~~~~~~~^^^^^^
+PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: 'C:\\Users\\User\\Desktop\\EECE 435L Project\\435L-Project\\.local\\tmp902_qq51\\schema-test.db'
+Traceback (most recent call last):
+  File "C:\Users\User\AppData\Local\Programs\Python\Python313\Lib\shutil.py", line 625, in _rmtree_unsafe
+    os.unlink(fullname)
+    ~~~~~~~~~^^^^^^^^^^
+PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: 'C:\\Users\\User\\Desktop\\EECE 435L Project\\435L-Project\\.local\\tmpvdvahj59\\schema-test.db'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\User\AppData\Local\Programs\Python\Python313\Lib\weakref.py", line 666, in _exitfunc
+    f()
+    ~^^
+  File "C:\Users\User\AppData\Local\Programs\Python\Python313\Lib\weakref.py", line 590, in __call__
+    return info.func(*info.args, **(info.kwargs or {}))
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\AppData\Local\Programs\Python\Python313\Lib\tempfile.py", line 939, in _cleanup
+    cls._rmtree(name, ignore_errors=ignore_errors)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\AppData\Local\Programs\Python\Python313\Lib\tempfile.py", line 934, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\AppData\Local\Programs\Python\Python313\Lib\shutil.py", line 790, in rmtree
+    return _rmtree_unsafe(path, onexc)
+  File "C:\Users\User\AppData\Local\Programs\Python\Python313\Lib\shutil.py", line 629, in _rmtree_unsafe
+    onexc(os.unlink, fullname, err)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\AppData\Local\Programs\Python\Python313\Lib\tempfile.py", line 909, in onexc
+    _os.unlink(path)
+    ~~~~~~~~~~^^^^^^
+PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: 'C:\\Users\\User\\Desktop\\EECE 435L Project\\435L-Project\\.local\\tmpvdvahj59\\schema-test.db'
+Traceback (most recent call last):
+  File "C:\Users\User\AppData\Local\Programs\Python\Python313\Lib\shutil.py", line 625, in _rmtree_unsafe
+    os.unlink(fullname)
+    ~~~~~~~~~^^^^^^^^^^
+PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: 'C:\\Users\\User\\Desktop\\EECE 435L Project\\435L-Project\\.local\\tmp0mclbabz\\schema-test.db'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\User\AppData\Local\Programs\Python\Python313\Lib\weakref.py", line 666, in _exitfunc
+    f()
+    ~^^
+  File "C:\Users\User\AppData\Local\Programs\Python\Python313\Lib\weakref.py", line 590, in __call__
+    return info.func(*info.args, **(info.kwargs or {}))
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\AppData\Local\Programs\Python\Python313\Lib\tempfile.py", line 939, in _cleanup
+    cls._rmtree(name, ignore_errors=ignore_errors)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\AppData\Local\Programs\Python\Python313\Lib\tempfile.py", line 934, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\AppData\Local\Programs\Python\Python313\Lib\shutil.py", line 790, in rmtree
+    return _rmtree_unsafe(path, onexc)
+  File "C:\Users\User\AppData\Local\Programs\Python\Python313\Lib\shutil.py", line 629, in _rmtree_unsafe
+    onexc(os.unlink, fullname, err)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\AppData\Local\Programs\Python\Python313\Lib\tempfile.py", line 909, in onexc
+    _os.unlink(path)
+    ~~~~~~~~~~^^^^^^
+PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: 'C:\\Users\\User\\Desktop\\EECE 435L Project\\435L-Project\\.local\\tmp0mclbabz\\schema-test.db'

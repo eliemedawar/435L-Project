@@ -1,0 +1,8 @@
+Marc Bteich | started 2026-12-03T20:42:24.789339+02:00
+Working directory: services\assets
+Command: C:/msys64/usr/bin/make.exe docker-run HOST_PORT=6102 CONTAINER=marc-s2-assets-solo NETWORK=marc-sprint2_sidrms-net DATA_VOLUME=marc-sprint2_sidrms-data
+Exit code: 0
+
+docker run -d --name marc-s2-assets-solo --network marc-sprint2_sidrms-net --env-file ../../.env -e DATABASE_URL=sqlite:////data/sidrms.db \
+	-v marc-sprint2_sidrms-data:/data -p 6102:5002 sidrms-assets:2.0
+ae50dd60fc0db8f08958b0e7c23d1736240df75fc410b4e98926789bbb9d8be3

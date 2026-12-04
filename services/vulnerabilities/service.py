@@ -132,12 +132,18 @@ class VulnerabilityService:
                 query=query.filter_by(status=validate_enum(value,VULNERABILITY_FLOW,'status'))
         return query.order_by(Vulnerability.id).all()
 
+    # Developed by: Marc Bteich
     @staticmethod
     def stats():
-        def grouped(column,keys):
-            counts=dict(db.session.query(column,func.count(Vulnerability.id)).group_by(column).all())
-            return {key:counts.get(key,0) for key in keys}
-        return dict(total_vulnerabilities=Vulnerability.query.count(),
-                    critical_vulnerabilities=Vulnerability.query.filter_by(severity='Critical').count(),
-                    by_severity=grouped(Vulnerability.severity,SEVERITIES),
-                    by_status=grouped(Vulnerability.status,VULNERABILITY_FLOW))
+        rows = db.session.query(Vulnerability.severity, Vulnerability.status,
+                                func.count(Vulnerability.id)).group_by(
+                                    Vulnerability.severity, Vulnerability.status).all()
+        by_severity = {key: 0 for key in SEVERITIES}
+        by_status = {key: 0 for key in VULNERABILITY_FLOW}
+        total = 0
+        for severity, status, count in rows:
+            by_severity[severity] += count
+            by_status[status] += count
+            total += count
+        return dict(total_vulnerabilities=total, critical_vulnerabilities=by_severity['Critical'],
+                    by_severity=by_severity, by_status=by_status)

@@ -6,6 +6,7 @@ from common.errors import success
 from common.roles import ADMIN, ANALYST, AUDITOR
 from common.validators import get_json_body, reject_unknown_fields
 from services.assets.service import AssetService
+from services.assets.cache import asset_cache
 
 assets_bp = Blueprint("assets", __name__)
 
@@ -47,7 +48,14 @@ def list_assets():
 @assets_bp.route("/assets/<int:asset_id>", methods=["GET"])
 @require_auth(roles=[ADMIN, ANALYST, AUDITOR])
 def get_asset(asset_id):
-    return success(AssetService.get(asset_id).to_dict(), "Asset retrieved successfully")
+    return success(AssetService.snapshot(asset_id), "Asset retrieved successfully")
+
+
+# Developed by: Marc Bteich
+@assets_bp.route('/assets/cache/stats', methods=['GET'])
+@require_auth(roles=[ADMIN])
+def cache_stats():
+    return success(asset_cache().stats())
 
 
 # Developed by: Marc Bteich

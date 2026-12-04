@@ -1,0 +1,21 @@
+Marc Bteich | started 2026-12-03T20:48:06.127353+02:00
+Working directory: services\vulnerabilities
+Command: C:/msys64/usr/bin/make.exe coverage
+Exit code: 0
+
+cd ../.. && "/c/Users/User/Desktop/EECE 435L Project/435L-Project/.venv/Scripts/python.exe" -m pytest services/vulnerabilities/tests -q --cov=services/vulnerabilities --cov-config=services/vulnerabilities/coverage.ini \
+	--cov-report=term-missing --cov-report=html:services/vulnerabilities/target/htmlcov
+.................................................                        [100%]
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.13.3-final-0 _______________
+
+Name                                   Stmts   Miss  Cover   Missing
+--------------------------------------------------------------------
+services\vulnerabilities\__init__.py       0      0   100%
+services\vulnerabilities\app.py            5      5     0%   2-7
+services\vulnerabilities\routes.py        37      2    95%   45, 60
+services\vulnerabilities\service.py      130      0   100%
+--------------------------------------------------------------------
+TOTAL                                    172      7    96%
+Coverage HTML written to dir services/vulnerabilities/target/htmlcov
+49 passed in 12.62s

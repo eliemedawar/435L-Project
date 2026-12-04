@@ -1,0 +1,560 @@
+{
+  "source": "Actual Newman (Postman runtime) execution; secrets redacted",
+  "collection": "sprint2_marc_status_codes.postman_collection.json",
+  "folder": "A - operational services",
+  "executed_at": "2026-12-03T18:40:59.745Z",
+  "requests": {
+    "total": 18,
+    "pending": 0,
+    "failed": 0
+  },
+  "assertions": {
+    "total": 36,
+    "pending": 0,
+    "failed": 0
+  },
+  "failures": [],
+  "records": [
+    {
+      "name": "assets: 400 invalid input",
+      "method": "POST",
+      "url": "http://127.0.0.1:58746/assets",
+      "request_headers": {
+        "Content-Type": "application/json",
+        "Authorization": "[REDACTED]",
+        "User-Agent": "PostmanRuntime/7.39.1",
+        "Accept": "*/*",
+        "Cache-Control": "no-cache",
+        "Postman-Token": "[REDACTED]",
+        "Host": "127.0.0.1:58746",
+        "Accept-Encoding": "gzip, deflate, br",
+        "Connection": "keep-alive",
+        "Content-Length": "2"
+      },
+      "request": {},
+      "status": 400,
+      "status_text": "BAD REQUEST",
+      "response_time_ms": 40,
+      "response_headers": {
+        "Content-Type": "application/json"
+      },
+      "response": {
+        "status": "error",
+        "message": "Request body cannot be empty"
+      },
+      "error": null
+    },
+    {
+      "name": "assets: 401 missing token",
+      "method": "GET",
+      "url": "http://127.0.0.1:58746/assets",
+      "request_headers": {
+        "Content-Type": "application/json",
+        "User-Agent": "PostmanRuntime/7.39.1",
+        "Accept": "*/*",
+        "Cache-Control": "no-cache",
+        "Postman-Token": "[REDACTED]",
+        "Host": "127.0.0.1:58746",
+        "Accept-Encoding": "gzip, deflate, br",
+        "Connection": "keep-alive"
+      },
+      "request": null,
+      "status": 401,
+      "status_text": "UNAUTHORIZED",
+      "response_time_ms": 5,
+      "response_headers": {
+        "Content-Type": "application/json"
+      },
+      "response": {
+        "status": "error",
+        "message": "Missing authentication token (use 'Authorization: Bearer <token>')"
+      },
+      "error": null
+    },
+    {
+      "name": "assets: 403 forbidden role",
+      "method": "POST",
+      "url": "http://127.0.0.1:58746/assets",
+      "request_headers": {
+        "Content-Type": "application/json",
+        "Authorization": "[REDACTED]",
+        "User-Agent": "PostmanRuntime/7.39.1",
+        "Accept": "*/*",
+        "Cache-Control": "no-cache",
+        "Postman-Token": "[REDACTED]",
+        "Host": "127.0.0.1:58746",
+        "Accept-Encoding": "gzip, deflate, br",
+        "Connection": "keep-alive",
+        "Content-Length": "2"
+      },
+      "request": {},
+      "status": 403,
+      "status_text": "FORBIDDEN",
+      "response_time_ms": 15,
+      "response_headers": {
+        "Content-Type": "application/json"
+      },
+      "response": {
+        "status": "error",
+        "message": "User does not have permission to perform this operation"
+      },
+      "error": null
+    },
+    {
+      "name": "assets: 404 missing record",
+      "method": "GET",
+      "url": "http://127.0.0.1:58746/assets/999999",
+      "request_headers": {
+        "Content-Type": "application/json",
+        "Authorization": "[REDACTED]",
+        "User-Agent": "PostmanRuntime/7.39.1",
+        "Accept": "*/*",
+        "Cache-Control": "no-cache",
+        "Postman-Token": "[REDACTED]",
+        "Host": "127.0.0.1:58746",
+        "Accept-Encoding": "gzip, deflate, br",
+        "Connection": "keep-alive"
+      },
+      "request": null,
+      "status": 404,
+      "status_text": "NOT FOUND",
+      "response_time_ms": 6,
+      "response_headers": {
+        "Content-Type": "application/json"
+      },
+      "response": {
+        "status": "error",
+        "message": "Asset with id 999999 not found"
+      },
+      "error": null
+    },
+    {
+      "name": "assets: 500 controlled unexpected error",
+      "method": "GET",
+      "url": "http://127.0.0.1:58746/assets/1",
+      "request_headers": {
+        "Content-Type": "application/json",
+        "Authorization": "[REDACTED]",
+        "X-Fault-Inject": "500",
+        "User-Agent": "PostmanRuntime/7.39.1",
+        "Accept": "*/*",
+        "Cache-Control": "no-cache",
+        "Postman-Token": "[REDACTED]",
+        "Host": "127.0.0.1:58746",
+        "Accept-Encoding": "gzip, deflate, br",
+        "Connection": "keep-alive"
+      },
+      "request": null,
+      "status": 500,
+      "status_text": "INTERNAL SERVER ERROR",
+      "response_time_ms": 6,
+      "response_headers": {
+        "Content-Type": "application/json"
+      },
+      "response": {
+        "status": "error",
+        "message": "Internal server error"
+      },
+      "error": null
+    },
+    {
+      "name": "assets: 200 healthy readiness",
+      "method": "GET",
+      "url": "http://127.0.0.1:58746/ready",
+      "request_headers": {
+        "Content-Type": "application/json",
+        "User-Agent": "PostmanRuntime/7.39.1",
+        "Accept": "*/*",
+        "Cache-Control": "no-cache",
+        "Postman-Token": "[REDACTED]",
+        "Host": "127.0.0.1:58746",
+        "Accept-Encoding": "gzip, deflate, br",
+        "Connection": "keep-alive"
+      },
+      "request": null,
+      "status": 200,
+      "status_text": "OK",
+      "response_time_ms": 7,
+      "response_headers": {
+        "Content-Type": "application/json"
+      },
+      "response": {
+        "status": "ready",
+        "service": "assets",
+        "checks": {
+          "database": {
+            "status": "up",
+            "latency_ms": 0.7
+          },
+          "users": {
+            "status": "up",
+            "latency_ms": 2.5
+          }
+        }
+      },
+      "error": null
+    },
+    {
+      "name": "threats: 400 invalid input",
+      "method": "POST",
+      "url": "http://127.0.0.1:58747/threats",
+      "request_headers": {
+        "Content-Type": "application/json",
+        "Authorization": "[REDACTED]",
+        "User-Agent": "PostmanRuntime/7.39.1",
+        "Accept": "*/*",
+        "Cache-Control": "no-cache",
+        "Postman-Token": "[REDACTED]",
+        "Host": "127.0.0.1:58747",
+        "Accept-Encoding": "gzip, deflate, br",
+        "Connection": "keep-alive",
+        "Content-Length": "2"
+      },
+      "request": {},
+      "status": 400,
+      "status_text": "BAD REQUEST",
+      "response_time_ms": 4,
+      "response_headers": {
+        "Content-Type": "application/json"
+      },
+      "response": {
+        "status": "error",
+        "message": "Request body cannot be empty"
+      },
+      "error": null
+    },
+    {
+      "name": "threats: 401 missing token",
+      "method": "GET",
+      "url": "http://127.0.0.1:58747/threats",
+      "request_headers": {
+        "Content-Type": "application/json",
+        "User-Agent": "PostmanRuntime/7.39.1",
+        "Accept": "*/*",
+        "Cache-Control": "no-cache",
+        "Postman-Token": "[REDACTED]",
+        "Host": "127.0.0.1:58747",
+        "Accept-Encoding": "gzip, deflate, br",
+        "Connection": "keep-alive"
+      },
+      "request": null,
+      "status": 401,
+      "status_text": "UNAUTHORIZED",
+      "response_time_ms": 4,
+      "response_headers": {
+        "Content-Type": "application/json"
+      },
+      "response": {
+        "status": "error",
+        "message": "Missing authentication token (use 'Authorization: Bearer <token>')"
+      },
+      "error": null
+    },
+    {
+      "name": "threats: 403 forbidden role",
+      "method": "POST",
+      "url": "http://127.0.0.1:58747/threats",
+      "request_headers": {
+        "Content-Type": "application/json",
+        "Authorization": "[REDACTED]",
+        "User-Agent": "PostmanRuntime/7.39.1",
+        "Accept": "*/*",
+        "Cache-Control": "no-cache",
+        "Postman-Token": "[REDACTED]",
+        "Host": "127.0.0.1:58747",
+        "Accept-Encoding": "gzip, deflate, br",
+        "Connection": "keep-alive",
+        "Content-Length": "2"
+      },
+      "request": {},
+      "status": 403,
+      "status_text": "FORBIDDEN",
+      "response_time_ms": 26,
+      "response_headers": {
+        "Content-Type": "application/json"
+      },
+      "response": {
+        "status": "error",
+        "message": "User does not have permission to perform this operation"
+      },
+      "error": null
+    },
+    {
+      "name": "threats: 404 missing record",
+      "method": "GET",
+      "url": "http://127.0.0.1:58747/threats/999999",
+      "request_headers": {
+        "Content-Type": "application/json",
+        "Authorization": "[REDACTED]",
+        "User-Agent": "PostmanRuntime/7.39.1",
+        "Accept": "*/*",
+        "Cache-Control": "no-cache",
+        "Postman-Token": "[REDACTED]",
+        "Host": "127.0.0.1:58747",
+        "Accept-Encoding": "gzip, deflate, br",
+        "Connection": "keep-alive"
+      },
+      "request": null,
+      "status": 404,
+      "status_text": "NOT FOUND",
+      "response_time_ms": 6,
+      "response_headers": {
+        "Content-Type": "application/json"
+      },
+      "response": {
+        "status": "error",
+        "message": "Threat 999999 not found"
+      },
+      "error": null
+    },
+    {
+      "name": "threats: 500 controlled unexpected error",
+      "method": "GET",
+      "url": "http://127.0.0.1:58747/threats/1",
+      "request_headers": {
+        "Content-Type": "application/json",
+        "Authorization": "[REDACTED]",
+        "X-Fault-Inject": "500",
+        "User-Agent": "PostmanRuntime/7.39.1",
+        "Accept": "*/*",
+        "Cache-Control": "no-cache",
+        "Postman-Token": "[REDACTED]",
+        "Host": "127.0.0.1:58747",
+        "Accept-Encoding": "gzip, deflate, br",
+        "Connection": "keep-alive"
+      },
+      "request": null,
+      "status": 500,
+      "status_text": "INTERNAL SERVER ERROR",
+      "response_time_ms": 4,
+      "response_headers": {
+        "Content-Type": "application/json"
+      },
+      "response": {
+        "status": "error",
+        "message": "Internal server error"
+      },
+      "error": null
+    },
+    {
+      "name": "threats: 200 healthy readiness",
+      "method": "GET",
+      "url": "http://127.0.0.1:58747/ready",
+      "request_headers": {
+        "Content-Type": "application/json",
+        "User-Agent": "PostmanRuntime/7.39.1",
+        "Accept": "*/*",
+        "Cache-Control": "no-cache",
+        "Postman-Token": "[REDACTED]",
+        "Host": "127.0.0.1:58747",
+        "Accept-Encoding": "gzip, deflate, br",
+        "Connection": "keep-alive"
+      },
+      "request": null,
+      "status": 200,
+      "status_text": "OK",
+      "response_time_ms": 6,
+      "response_headers": {
+        "Content-Type": "application/json"
+      },
+      "response": {
+        "status": "ready",
+        "service": "threats",
+        "checks": {
+          "database": {
+            "status": "up",
+            "latency_ms": 0.5
+          },
+          "users": {
+            "status": "up",
+            "latency_ms": 2.1
+          }
+        }
+      },
+      "error": null
+    },
+    {
+      "name": "vulnerabilities: 400 invalid input",
+      "method": "POST",
+      "url": "http://127.0.0.1:58748/vulnerabilities",
+      "request_headers": {
+        "Content-Type": "application/json",
+        "Authorization": "[REDACTED]",
+        "User-Agent": "PostmanRuntime/7.39.1",
+        "Accept": "*/*",
+        "Cache-Control": "no-cache",
+        "Postman-Token": "[REDACTED]",
+        "Host": "127.0.0.1:58748",
+        "Accept-Encoding": "gzip, deflate, br",
+        "Connection": "keep-alive",
+        "Content-Length": "2"
+      },
+      "request": {},
+      "status": 400,
+      "status_text": "BAD REQUEST",
+      "response_time_ms": 3,
+      "response_headers": {
+        "Content-Type": "application/json"
+      },
+      "response": {
+        "status": "error",
+        "message": "Request body cannot be empty"
+      },
+      "error": null
+    },
+    {
+      "name": "vulnerabilities: 401 missing token",
+      "method": "GET",
+      "url": "http://127.0.0.1:58748/vulnerabilities",
+      "request_headers": {
+        "Content-Type": "application/json",
+        "User-Agent": "PostmanRuntime/7.39.1",
+        "Accept": "*/*",
+        "Cache-Control": "no-cache",
+        "Postman-Token": "[REDACTED]",
+        "Host": "127.0.0.1:58748",
+        "Accept-Encoding": "gzip, deflate, br",
+        "Connection": "keep-alive"
+      },
+      "request": null,
+      "status": 401,
+      "status_text": "UNAUTHORIZED",
+      "response_time_ms": 3,
+      "response_headers": {
+        "Content-Type": "application/json"
+      },
+      "response": {
+        "status": "error",
+        "message": "Missing authentication token (use 'Authorization: Bearer <token>')"
+      },
+      "error": null
+    },
+    {
+      "name": "vulnerabilities: 403 forbidden role",
+      "method": "POST",
+      "url": "http://127.0.0.1:58748/vulnerabilities",
+      "request_headers": {
+        "Content-Type": "application/json",
+        "Authorization": "[REDACTED]",
+        "User-Agent": "PostmanRuntime/7.39.1",
+        "Accept": "*/*",
+        "Cache-Control": "no-cache",
+        "Postman-Token": "[REDACTED]",
+        "Host": "127.0.0.1:58748",
+        "Accept-Encoding": "gzip, deflate, br",
+        "Connection": "keep-alive",
+        "Content-Length": "2"
+      },
+      "request": {},
+      "status": 403,
+      "status_text": "FORBIDDEN",
+      "response_time_ms": 12,
+      "response_headers": {
+        "Content-Type": "application/json"
+      },
+      "response": {
+        "status": "error",
+        "message": "User does not have permission to perform this operation"
+      },
+      "error": null
+    },
+    {
+      "name": "vulnerabilities: 404 missing record",
+      "method": "GET",
+      "url": "http://127.0.0.1:58748/vulnerabilities/999999",
+      "request_headers": {
+        "Content-Type": "application/json",
+        "Authorization": "[REDACTED]",
+        "User-Agent": "PostmanRuntime/7.39.1",
+        "Accept": "*/*",
+        "Cache-Control": "no-cache",
+        "Postman-Token": "[REDACTED]",
+        "Host": "127.0.0.1:58748",
+        "Accept-Encoding": "gzip, deflate, br",
+        "Connection": "keep-alive"
+      },
+      "request": null,
+      "status": 404,
+      "status_text": "NOT FOUND",
+      "response_time_ms": 4,
+      "response_headers": {
+        "Content-Type": "application/json"
+      },
+      "response": {
+        "status": "error",
+        "message": "Vulnerability 999999 not found"
+      },
+      "error": null
+    },
+    {
+      "name": "vulnerabilities: 500 controlled unexpected error",
+      "method": "GET",
+      "url": "http://127.0.0.1:58748/vulnerabilities/1",
+      "request_headers": {
+        "Content-Type": "application/json",
+        "Authorization": "[REDACTED]",
+        "X-Fault-Inject": "500",
+        "User-Agent": "PostmanRuntime/7.39.1",
+        "Accept": "*/*",
+        "Cache-Control": "no-cache",
+        "Postman-Token": "[REDACTED]",
+        "Host": "127.0.0.1:58748",
+        "Accept-Encoding": "gzip, deflate, br",
+        "Connection": "keep-alive"
+      },
+      "request": null,
+      "status": 500,
+      "status_text": "INTERNAL SERVER ERROR",
+      "response_time_ms": 4,
+      "response_headers": {
+        "Content-Type": "application/json"
+      },
+      "response": {
+        "status": "error",
+        "message": "Internal server error"
+      },
+      "error": null
+    },
+    {
+      "name": "vulnerabilities: 200 healthy readiness",
+      "method": "GET",
+      "url": "http://127.0.0.1:58748/ready",
+      "request_headers": {
+        "Content-Type": "application/json",
+        "User-Agent": "PostmanRuntime/7.39.1",
+        "Accept": "*/*",
+        "Cache-Control": "no-cache",
+        "Postman-Token": "[REDACTED]",
+        "Host": "127.0.0.1:58748",
+        "Accept-Encoding": "gzip, deflate, br",
+        "Connection": "keep-alive"
+      },
+      "request": null,
+      "status": 200,
+      "status_text": "OK",
+      "response_time_ms": 9,
+      "response_headers": {
+        "Content-Type": "application/json"
+      },
+      "response": {
+        "status": "ready",
+        "service": "vulnerabilities",
+        "checks": {
+          "database": {
+            "status": "up",
+            "latency_ms": 0.7
+          },
+          "users": {
+            "status": "up",
+            "latency_ms": 2
+          },
+          "assets": {
+            "status": "up",
+            "latency_ms": 2.8
+          }
+        }
+      },
+      "error": null
+    }
+  ]
+}

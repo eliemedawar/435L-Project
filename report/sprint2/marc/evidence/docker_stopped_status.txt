@@ -1,0 +1,13 @@
+Marc Bteich | started 2026-12-03T21:00:13.273322+02:00
+Working directory: .
+Command: docker compose -p marc-sprint2 ps -a
+Exit code: 0
+
+NAME                             IMAGE                        COMMAND                  SERVICE           CREATED          STATUS                                PORTS
+marc-sprint2-assets-1            sidrms-assets:2.0            "python -m services.…"   assets            14 seconds ago   Exited (143) Less than a second ago   
+marc-sprint2-db-init-1           sidrms-users:2.0             "python -c 'from com…"   db-init           20 minutes ago   Exited (0) 18 minutes ago             
+marc-sprint2-logs-1              sidrms-logs:2.0              "python -m services.…"   logs              20 minutes ago   Up 20 minutes (healthy)               0.0.0.0:6005->5005/tcp, [::]:6005->5005/tcp
+marc-sprint2-threat-feed-1       sidrms-threat-feed:2.0       "python feed_mock.py"    threat-feed       20 minutes ago   Up 20 minutes (healthy)               5010/tcp
+marc-sprint2-threats-1           sidrms-threats:2.0           "python -m services.…"   threats           14 seconds ago   Exited (143) Less than a second ago   
+marc-sprint2-users-1             sidrms-users:2.0             "python -m services.…"   users             20 minutes ago   Up 20 minutes (healthy)               0.0.0.0:6001->5001/tcp, [::]:6001->5001/tcp
+marc-sprint2-vulnerabilities-1   sidrms-vulnerabilities:2.0   "python -m services.…"   vulnerabilities   14 seconds ago   Exited (143) Less than a second ago   

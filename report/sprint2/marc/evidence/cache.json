@@ -1,0 +1,24 @@
+{
+  "workload": "Real loopback HTTP: five alternating batches of 100 warmed GET /assets/1; TTL 0 vs 2s; identical authorization and fixture",
+  "timings_ms": {
+    "disabled": [
+      8.810929999453947,
+      3.1882379995658994,
+      3.450580999488011,
+      3.6420609999913722,
+      3.6742220004089177
+    ],
+    "enabled": [
+      2.863241001032293,
+      3.321219999343157,
+      2.225691999774426,
+      2.7084180002566427,
+      2.5877169996965677
+    ]
+  },
+  "median_ms": {
+    "disabled": 3.6420609999913722,
+    "enabled": 2.7084180002566427
+  },
+  "improvement_percent": 25.635018187145718
+}

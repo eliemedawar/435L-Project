@@ -1,0 +1,6 @@
+Marc Bteich | started 2026-12-03T21:00:10.213327+02:00
+Working directory: .
+Command: docker compose -p marc-sprint2 logs --no-color --tail 30 vulnerabilities
+Exit code: 0
+
+vulnerabilities-1  |  * vulnerabilities service on http://0.0.0.0:5007 (waitress)

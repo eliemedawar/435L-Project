@@ -1,0 +1,6 @@
+Marc Bteich | started 2026-12-03T20:42:34.647409+02:00
+Working directory: .
+Command: docker rm -f marc-s2-vulnerabilities-solo
+Exit code: 0
+
+marc-s2-vulnerabilities-solo

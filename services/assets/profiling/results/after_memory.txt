@@ -1,0 +1,30 @@
+Service: assets    Phase: after    Date: 2026-12-03 20:45
+Workload: 3000 synthetic assets; 50 GET /internal/stats requests; same SQLite rows and routes; five timing runs
+Timing runs (s): 0.0590, 0.0596, 0.0604, 0.0649, 0.0703  median 0.0604
+Python 3.13.3 on win32
+====================================================================================================
+Peak process memory during one workload run: 80.0 MiB
+
+Filename: C:\Users\User\Desktop\EECE 435L Project\435L-Project\services\assets\service.py
+
+Line #    Mem usage    Increment  Occurrences   Line Contents
+=============================================================
+   142   80.023 MiB   80.023 MiB          50       @staticmethod
+   143                                             def stats():
+   144                                                 # One aggregate query replaces three scans; no ORM asset objects are materialized.
+   145   80.023 MiB    0.000 MiB         150           rows = db.session.query(Asset.asset_type, Asset.criticality, func.count(Asset.id)).group_by(
+   146   80.023 MiB    0.000 MiB         100               Asset.asset_type, Asset.criticality).all()
+   147   80.023 MiB    0.000 MiB         350           counts = {kind: 0 for kind in ASSET_TYPES}
+   148   80.023 MiB    0.000 MiB          50           critical = total = 0
+   149   80.023 MiB    0.000 MiB         350           for kind, severity, count in rows:
+   150   80.023 MiB    0.000 MiB         300               counts[kind] += count
+   151   80.023 MiB    0.000 MiB         300               total += count
+   152   80.023 MiB    0.000 MiB         300               if severity == 'Critical':
+   153   80.023 MiB    0.000 MiB         100                   critical += count
+   154   80.023 MiB    0.000 MiB          50           return {
+   155   80.023 MiB    0.000 MiB          50               "total_assets": total,
+   156   80.023 MiB    0.000 MiB          50               "critical_assets": critical,
+   157   80.023 MiB    0.000 MiB          50               "by_type": counts,
+   158                                                 }
+
+

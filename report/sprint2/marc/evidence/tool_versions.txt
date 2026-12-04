@@ -1,0 +1,14 @@
+Python 3.13.3 (tags/v3.13.3:6280bb5, Apr  8 2025, 14:47:33) [MSC v.1943 64 bit (AMD64)]
+Flask 3.1.1
+SQLAlchemy 2.0.41
+pytest 8.4.2
+pytest-cov 7.0.0
+coverage 7.18.0
+pybuilder 0.13.25
+line_profiler 5.1.0
+memory_profiler 0.61.0
+playwright 1.64.0
+python-docx 1.2.0
+Docker version 28.4.0, build d8eb465
+Docker Compose version v2.39.4-desktop.1
+GNU Make 4.4.1

@@ -1,0 +1,7 @@
+Marc Bteich | started 2026-12-03T20:42:25.653869+02:00
+Working directory: .
+Command: docker ps --filter name=marc-s2-assets-solo
+Exit code: 0
+
+CONTAINER ID   IMAGE               COMMAND                  CREATED                  STATUS                                     PORTS                                         NAMES
+ae50dd60fc0d   sidrms-assets:2.0   "python -m services.…"   Less than a second ago   Up Less than a second (health: starting)   0.0.0.0:6102->5002/tcp, [::]:6102->5002/tcp   marc-s2-assets-solo

@@ -1,0 +1,211 @@
+Marc Bteich | started 2026-12-03T20:37:35.123727+02:00
+Working directory: .
+Command: docker compose -p marc-sprint2 build users logs threats vulnerabilities
+Exit code: 0
+
+#1 [internal] load local bake definitions
+#1 reading from stdin 2.64kB done
+#1 DONE 0.0s
+
+#2 [logs internal] load build definition from Dockerfile
+#2 transferring dockerfile: 1.30kB 0.0s done
+#2 DONE 0.0s
+
+#3 [users internal] load build definition from Dockerfile
+#3 transferring dockerfile: 1.31kB done
+#3 DONE 0.1s
+
+#4 [threats internal] load build definition from Dockerfile
+#4 transferring dockerfile: 1.30kB 0.0s done
+#4 DONE 0.1s
+
+#5 [vulnerabilities internal] load build definition from Dockerfile
+#5 transferring dockerfile: 1.35kB 0.0s done
+#5 DONE 0.1s
+
+#6 [users internal] load .dockerignore
+#6 transferring context: 395B done
+#6 DONE 0.0s
+
+#7 [vulnerabilities internal] load metadata for docker.io/library/python:3.13-slim
+#7 DONE 0.1s
+
+#6 [vulnerabilities internal] load .dockerignore
+#6 transferring context: 395B done
+#6 DONE 0.0s
+
+#8 [threats 1/9] FROM docker.io/library/python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
+#8 resolve docker.io/library/python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7 0.0s done
+#8 DONE 0.0s
+
+#9 [threats internal] load build context
+#9 transferring context: 26.72kB 0.0s done
+#9 DONE 0.0s
+
+#10 [threats 2/9] WORKDIR /app
+#10 CACHED
+
+#11 [threats 3/9] COPY requirements.txt .
+#11 CACHED
+
+#12 [threats 4/9] RUN pip install --no-cache-dir -r requirements.txt
+#12 CACHED
+
+#13 [threats 5/9] COPY common/ common/
+#13 CACHED
+
+#14 [vulnerabilities internal] load build context
+#14 transferring context: 74.42kB 0.0s done
+#14 DONE 0.1s
+
+#13 [vulnerabilities 5/9] COPY common/ common/
+#13 CACHED
+
+#15 [logs internal] load build context
+#15 transferring context: 69.70kB 0.0s done
+#15 DONE 0.1s
+
+#16 [users internal] load build context
+#16 transferring context: 83.00kB 0.0s done
+#16 DONE 0.1s
+
+#17 [logs 6/9] COPY models/ models/
+#17 DONE 0.1s
+
+#18 [logs 7/9] COPY services/__init__.py services/
+#18 DONE 0.1s
+
+#19 [users 4/9] RUN pip install --no-cache-dir -r requirements.txt
+#19 CACHED
+
+#20 [users 3/9] COPY requirements.txt .
+#20 CACHED
+
+#21 [users 6/9] COPY models/ models/
+#21 CACHED
+
+#22 [users 7/9] COPY services/__init__.py services/
+#22 CACHED
+
+#23 [users 5/9] COPY common/ common/
+#23 CACHED
+
+#24 [logs 7/9] COPY services/__init__.py services/
+#24 CACHED
+
+#25 [logs 6/9] COPY models/ models/
+#25 CACHED
+
+#26 [logs 3/9] COPY requirements.txt .
+#26 CACHED
+
+#27 [logs 5/9] COPY common/ common/
+#27 CACHED
+
+#28 [logs 4/9] RUN pip install --no-cache-dir -r requirements.txt
+#28 CACHED
+
+#29 [vulnerabilities 7/9] COPY services/__init__.py services/
+#29 CACHED
+
+#30 [vulnerabilities 6/9] COPY models/ models/
+#30 CACHED
+
+#31 [vulnerabilities 5/9] COPY common/ common/
+#31 CACHED
+
+#32 [vulnerabilities 4/9] RUN pip install --no-cache-dir -r requirements.txt
+#32 CACHED
+
+#10 [users 2/9] WORKDIR /app
+#10 CACHED
+
+#33 [vulnerabilities 3/9] COPY requirements.txt .
+#33 CACHED
+
+#34 [logs 8/9] COPY services/logs/ services/logs/
+#34 DONE 0.1s
+
+#35 [users 8/9] COPY services/users/ services/users/
+#35 DONE 0.1s
+
+#36 [vulnerabilities 8/9] COPY services/vulnerabilities/ services/vulnerabilities/
+#36 DONE 0.1s
+
+#37 [threats 8/9] COPY services/threats/ services/threats/
+#37 DONE 0.1s
+
+#38 [threats 9/9] RUN useradd --create-home --uid 10001 appuser && mkdir -p /data && chown appuser /data
+#38 ...
+
+#39 [users 9/9] RUN useradd --create-home --uid 10001 appuser && mkdir -p /data && chown appuser /data
+#39 DONE 0.6s
+
+#40 [logs 9/9] RUN useradd --create-home --uid 10001 appuser && mkdir -p /data && chown appuser /data
+#40 DONE 0.7s
+
+#41 [vulnerabilities 9/9] RUN useradd --create-home --uid 10001 appuser && mkdir -p /data && chown appuser /data
+#41 DONE 0.7s
+
+#38 [threats 9/9] RUN useradd --create-home --uid 10001 appuser && mkdir -p /data && chown appuser /data
+#38 DONE 0.7s
+
+#42 [users] exporting to image
+#42 exporting layers
+#42 exporting layers 0.4s done
+#42 exporting manifest sha256:00562f7b62a2f7ab25d277fa0f588b575069478dc91290a83e765f4a165eff7f 0.0s done
+#42 exporting config sha256:3fbe6610bfdde7f1ce4abc98ff902c82f72de28e515512ddcee8531705c684e6 0.0s done
+#42 exporting attestation manifest sha256:8271040a275aa582d79e0b8b1048bb3dd0634c5d80200c2cb7cfa75a01d55e8d
+#42 exporting attestation manifest sha256:8271040a275aa582d79e0b8b1048bb3dd0634c5d80200c2cb7cfa75a01d55e8d 0.1s done
+#42 exporting manifest list sha256:c3270336398c5bf3ac42e8510434dcd65266a9df8b0c2cf4bcfdd85a6d29b95d 0.0s done
+#42 naming to docker.io/library/sidrms-users:2.0
+#42 naming to docker.io/library/sidrms-users:2.0 0.0s done
+#42 unpacking to docker.io/library/sidrms-users:2.0
+#42 unpacking to docker.io/library/sidrms-users:2.0 0.2s done
+#42 DONE 0.8s
+
+#43 [threats] exporting to image
+#43 exporting layers 0.4s done
+#43 exporting manifest sha256:41510b2d77296c1b0279d5655f664ee9ba2d83d508d77781fd33410c8639aec8 0.0s done
+#43 exporting config sha256:21bbdf42399afa016e22739b8df9b1d53fe0c71d12e3169c45786260d8de8781 0.0s done
+#43 exporting attestation manifest sha256:d25ddd31f9c8233e1325b2ca6c4b641d8fd8b40355f4a21b6a592741186d72f2 0.1s done
+#43 exporting manifest list sha256:f53f80eca8537975e41e1590efee59e430f844a3fd87b665eac09671c3d04a75 0.0s done
+#43 naming to docker.io/library/sidrms-threats:2.0 done
+#43 unpacking to docker.io/library/sidrms-threats:2.0 0.1s done
+#43 DONE 0.7s
+
+#44 [vulnerabilities] exporting to image
+#44 exporting layers 0.4s done
+#44 exporting manifest sha256:9649e080803ec139305b9e5cb6803e48ce691c214bb409e54b533dd9c2e3e590 0.0s done
+#44 exporting config sha256:a278cfaa3183b4ec3042141028d1bc11f70005db389473b9b9e14ac870eb85be 0.0s done
+#44 exporting attestation manifest sha256:0275f7f0c9324a6bebe545070be63b547338c92844a9cac5ea36dba9f46514ab 0.1s done
+#44 exporting manifest list sha256:0f49743715c5a481ac62ffbf63753edab9ce6b5dd0bf2a6d0558074f1b629f4b 0.0s done
+#44 naming to docker.io/library/sidrms-vulnerabilities:2.0 0.0s done
+#44 unpacking to docker.io/library/sidrms-vulnerabilities:2.0 0.1s done
+#44 DONE 0.7s
+
+#45 [logs] exporting to image
+#45 exporting layers 0.4s done
+#45 exporting manifest sha256:5247b9d27b1f2fff4036b1938698d144f0ea90d876d3c300a3549f2a2e4401d6 0.0s done
+#45 exporting config sha256:3e72237b902595696fa75f19c81dac7b5bac3797a905bdd21d5008bb17d10720 0.0s done
+#45 exporting attestation manifest sha256:fea50acdcfb4cb843e9b6b396807a6174205e1f533f62978638c1c10a01aa35d 0.1s done
+#45 exporting manifest list sha256:bd8f26ea413ee334a6e05ba63d65b514fd05c2d490ecaf2c73f6f7fb8babd5d7 0.0s done
+#45 naming to docker.io/library/sidrms-logs:2.0 0.0s done
+#45 unpacking to docker.io/library/sidrms-logs:2.0 0.1s done
+#45 DONE 0.8s
+
+#46 [users] resolving provenance for metadata file
+#46 DONE 0.2s
+
+#47 [threats] resolving provenance for metadata file
+#47 DONE 0.1s
+
+#48 [vulnerabilities] resolving provenance for metadata file
+#48 DONE 0.1s
+
+#49 [logs] resolving provenance for metadata file
+#49 DONE 0.0s
+ sidrms-threats:2.0  Built
+ sidrms-vulnerabilities:2.0  Built
+ sidrms-users:2.0  Built
+ sidrms-logs:2.0  Built

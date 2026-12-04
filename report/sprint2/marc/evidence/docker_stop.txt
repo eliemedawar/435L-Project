@@ -1,0 +1,11 @@
+Marc Bteich | started 2026-12-03T21:00:12.289852+02:00
+Working directory: .
+Command: docker compose -p marc-sprint2 stop assets threats vulnerabilities
+Exit code: 0
+
+ Container marc-sprint2-assets-1  Stopping
+ Container marc-sprint2-threats-1  Stopping
+ Container marc-sprint2-vulnerabilities-1  Stopping
+ Container marc-sprint2-threats-1  Stopped
+ Container marc-sprint2-vulnerabilities-1  Stopped
+ Container marc-sprint2-assets-1  Stopped

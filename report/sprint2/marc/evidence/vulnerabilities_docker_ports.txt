@@ -1,0 +1,6 @@
+Marc Bteich | started 2026-12-03T21:00:09.982699+02:00
+Working directory: .
+Command: docker compose -p marc-sprint2 port vulnerabilities 5007
+Exit code: 0
+
+0.0.0.0:6007

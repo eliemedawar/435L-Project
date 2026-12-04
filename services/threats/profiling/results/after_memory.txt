@@ -1,0 +1,27 @@
+Service: threats    Phase: after    Date: 2026-12-03 20:52
+Workload: 3000 synthetic threats; 50 GET /internal/stats requests; same SQLite rows and routes; five timing runs
+Timing runs (s): 0.0715, 0.0817, 0.1013, 0.0856, 0.1108  median 0.0856
+Python 3.13.3 on win32
+====================================================================================================
+Peak process memory during one workload run: 79.7 MiB
+
+Filename: C:\Users\User\Desktop\EECE 435L Project\435L-Project\services\threats\service.py
+
+Line #    Mem usage    Increment  Occurrences   Line Contents
+=============================================================
+   121   79.664 MiB   79.664 MiB          50       @staticmethod
+   122                                             def stats():
+   123   79.664 MiB    0.000 MiB         150           rows = db.session.query(Threat.threat_type, Threat.severity, func.count(Threat.id)).group_by(
+   124   79.664 MiB    0.000 MiB         100               Threat.threat_type, Threat.severity).all()
+   125   79.664 MiB    0.000 MiB         300           by_type = {key: 0 for key in THREAT_TYPES}
+   126   79.664 MiB    0.000 MiB         250           by_severity = {key: 0 for key in SEVERITIES}
+   127   79.664 MiB    0.000 MiB          50           total = 0
+   128   79.664 MiB    0.000 MiB         200           for kind, severity, count in rows:
+   129   79.664 MiB    0.000 MiB         150               by_type[kind] += count
+   130   79.664 MiB    0.000 MiB         150               by_severity[severity] += count
+   131   79.664 MiB    0.000 MiB         150               total += count
+   132   79.664 MiB    0.000 MiB         100           return dict(total_threats=total, by_severity=by_severity,
+   133   79.664 MiB    0.000 MiB          50                       by_type=by_type,
+   134   79.664 MiB    0.000 MiB         300                       recently_added=[t.to_dict() for t in Threat.query.order_by(Threat.date_added.desc(), Threat.id.desc()).limit(5)])
+
+

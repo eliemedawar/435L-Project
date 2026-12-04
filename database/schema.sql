@@ -11,7 +11,9 @@ CREATE TABLE users (
  password_hash VARCHAR(60) NOT NULL, department VARCHAR(100) NOT NULL,
  role VARCHAR(20) NOT NULL CHECK(role IN ('admin','analyst','user','auditor')),
  account_status VARCHAR(20) NOT NULL CHECK(account_status IN ('Active','Inactive','Suspended')),
- created_at DATETIME NOT NULL, last_login DATETIME
+ created_at DATETIME NOT NULL, last_login DATETIME,
+ -- Align new databases with Elie's Sprint II MFA model; no change to an existing database.
+ mfa_secret VARCHAR(32), mfa_enabled BOOLEAN NOT NULL DEFAULT 0
 );
 CREATE TABLE assets (
  id INTEGER PRIMARY KEY, asset_name VARCHAR(150) NOT NULL CHECK(length(trim(asset_name)) > 0),
@@ -23,6 +25,8 @@ CREATE TABLE assets (
  status VARCHAR(25) NOT NULL CHECK(status IN ('Active','Inactive','Under Maintenance'))
 );
 CREATE INDEX ix_assets_owner_id ON assets(owner_id);
+CREATE INDEX ix_assets_ip_address ON assets(ip_address);
+CREATE INDEX ix_assets_type_criticality ON assets(asset_type, criticality);
 CREATE TABLE incidents (
  id INTEGER PRIMARY KEY, title VARCHAR(150) NOT NULL, description VARCHAR(2000) NOT NULL,
  category VARCHAR(30) NOT NULL CHECK(category IN ('Malware','Unauthorized Access','Phishing','Data Leakage','Account Compromise','Denial of Service','Other')),
@@ -49,6 +53,8 @@ CREATE TABLE threats (
  source VARCHAR(150) NOT NULL, date_added DATETIME NOT NULL,
  CONSTRAINT uq_threat_type_value UNIQUE(threat_type, threat_value)
 );
+CREATE INDEX ix_threats_severity_type ON threats(severity, threat_type);
+CREATE INDEX ix_threats_recent ON threats(date_added, id);
 CREATE TABLE logs (
  id INTEGER PRIMARY KEY, user_id INTEGER REFERENCES users(id) ON DELETE SET NULL,
  username VARCHAR(30), action VARCHAR(50) NOT NULL, description VARCHAR(500) NOT NULL,
@@ -67,6 +73,8 @@ CREATE TABLE vulnerabilities (
  created_at DATETIME NOT NULL, resolution_date DATETIME
 );
 CREATE INDEX ix_vulnerabilities_asset_id ON vulnerabilities(asset_id);
+CREATE INDEX ix_vulnerabilities_cve_id ON vulnerabilities(cve_id);
+CREATE INDEX ix_vulnerabilities_severity_status ON vulnerabilities(severity, status);
 CREATE TABLE notifications (
  id INTEGER PRIMARY KEY, user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
  title VARCHAR(150) NOT NULL, message VARCHAR(1000) NOT NULL,

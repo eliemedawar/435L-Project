@@ -1,0 +1,73 @@
+Marc Bteich | started 2026-12-03T20:51:20.953807+02:00
+Working directory: services\threats
+Command: C:/msys64/usr/bin/make.exe test
+Exit code: 0
+
+cd ../.. && "/c/Users/User/Desktop/EECE 435L Project/435L-Project/.venv/Scripts/python.exe" -m pytest services/threats/tests -v
+============================= test session starts =============================
+platform win32 -- Python 3.13.3, pytest-8.4.2, pluggy-1.7.0 -- C:\Users\User\Desktop\EECE 435L Project\435L-Project\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\User\Desktop\EECE 435L Project\435L-Project
+plugins: cov-7.0.0
+collecting ... collected 58 items
+
+services/threats/tests/test_feed.py::test_normalize PASSED               [  1%]
+services/threats/tests/test_feed.py::test_reject_unsafe_data[delta0] PASSED [  3%]
+services/threats/tests/test_feed.py::test_reject_unsafe_data[delta1] PASSED [  5%]
+services/threats/tests/test_feed.py::test_reject_unsafe_data[delta2] PASSED [  6%]
+services/threats/tests/test_feed.py::test_reject_unsafe_data[delta3] PASSED [  8%]
+services/threats/tests/test_feed.py::test_reject_unsafe_data[delta4] PASSED [ 10%]
+services/threats/tests/test_feed.py::test_reject_unsafe_data[delta5] PASSED [ 12%]
+services/threats/tests/test_feed.py::test_reject_unsafe_data[delta6] PASSED [ 13%]
+services/threats/tests/test_feed.py::test_reject_unsafe_data[delta7] PASSED [ 15%]
+services/threats/tests/test_feed.py::test_reject_unsafe_data[delta8] PASSED [ 17%]
+services/threats/tests/test_feed.py::test_reject_unsafe_data[delta9] PASSED [ 18%]
+services/threats/tests/test_feed.py::test_retrieve_boundaries PASSED     [ 20%]
+services/threats/tests/test_feed.py::test_failed_retrieval[oversize] PASSED [ 22%]
+services/threats/tests/test_feed.py::test_failed_retrieval[malformed] PASSED [ 24%]
+services/threats/tests/test_feed.py::test_failed_retrieval[html] PASSED  [ 25%]
+services/threats/tests/test_feed.py::test_failed_retrieval[redirect] PASSED [ 27%]
+services/threats/tests/test_feed.py::test_failed_retrieval[upstream500] PASSED [ 29%]
+services/threats/tests/test_feed.py::test_failed_retrieval[not-found] PASSED [ 31%]
+services/threats/tests/test_feed.py::test_failed_retrieval[array] PASSED [ 32%]
+services/threats/tests/test_feed.py::test_failed_retrieval[null] PASSED  [ 34%]
+services/threats/tests/test_feed.py::test_timeout_and_down[failure0] PASSED [ 36%]
+services/threats/tests/test_feed.py::test_timeout_and_down[failure1] PASSED [ 37%]
+services/threats/tests/test_feed.py::test_configuration_and_route PASSED [ 39%]
+services/threats/tests/test_http.py::test_requires_auth[/threats] PASSED [ 41%]
+services/threats/tests/test_http.py::test_requires_auth[/threats/999999] PASSED [ 43%]
+services/threats/tests/test_http.py::test_wrong_role PASSED              [ 44%]
+services/threats/tests/test_http.py::test_missing_and_overflow PASSED    [ 46%]
+services/threats/tests/test_http.py::test_bad_body[body0] PASSED         [ 48%]
+services/threats/tests/test_http.py::test_bad_body[body1] PASSED         [ 50%]
+services/threats/tests/test_http.py::test_bad_body[body2] PASSED         [ 51%]
+services/threats/tests/test_http.py::test_bad_body[None] PASSED          [ 53%]
+services/threats/tests/test_http.py::test_malformed_json PASSED          [ 55%]
+services/threats/tests/test_http.py::test_invalid_token PASSED           [ 56%]
+services/threats/tests/test_http.py::test_unexpected_error_is_generic PASSED [ 58%]
+services/threats/tests/test_http.py::test_readiness_outage PASSED        [ 60%]
+services/threats/tests/test_http.py::test_bad_search[] PASSED            [ 62%]
+services/threats/tests/test_http.py::test_bad_search[?unknown=x] PASSED  [ 63%]
+services/threats/tests/test_http.py::test_bad_search[?severity=High&severity=Low] PASSED [ 65%]
+services/threats/tests/test_service.py::test_normalization[Domain-Example.TEST.-example.test] PASSED [ 67%]
+services/threats/tests/test_service.py::test_normalization[IP Address-2001:0db8::1-2001:db8::1] PASSED [ 68%]
+services/threats/tests/test_service.py::test_normalization[File Hash-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa] PASSED [ 70%]
+services/threats/tests/test_service.py::test_normalization[Other-lab-indicator-lab-indicator] PASSED [ 72%]
+services/threats/tests/test_service.py::test_bad_indicator[IP Address-999.1.1.1] PASSED [ 74%]
+services/threats/tests/test_service.py::test_bad_indicator[IP Address-fe80::1%eth0] PASSED [ 75%]
+services/threats/tests/test_service.py::test_bad_indicator[Domain--bad.test] PASSED [ 77%]
+services/threats/tests/test_service.py::test_bad_indicator[Domain-localhost] PASSED [ 79%]
+services/threats/tests/test_service.py::test_bad_indicator[Domain-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.test] PASSED [ 81%]
+services/threats/tests/test_service.py::test_bad_indicator[File Hash-gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg] PASSED [ 82%]
+services/threats/tests/test_service.py::test_bad_indicator[Other-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx] PASSED [ 84%]
+services/threats/tests/test_service.py::test_hash_lengths[AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA] PASSED [ 86%]
+services/threats/tests/test_service.py::test_hash_lengths[AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA] PASSED [ 87%]
+services/threats/tests/test_service.py::test_hash_lengths[AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA] PASSED [ 89%]
+services/threats/tests/test_service.py::test_lengths_and_unknown_fields PASSED [ 91%]
+services/threats/tests/test_service.py::test_crud_duplicate_search PASSED [ 93%]
+services/threats/tests/test_service.py::test_critical_notifications_and_outage PASSED [ 94%]
+services/threats/tests/test_service.py::test_stats_empty_and_populated PASSED [ 96%]
+services/threats/tests/test_service.py::test_recent_statistics_preserve_order_and_limit PASSED [ 98%]
+services/threats/tests/test_service.py::test_http_crud PASSED            [100%]
+
+============================= 58 passed in 7.70s ==============================

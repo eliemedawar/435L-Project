@@ -59,6 +59,9 @@ services:
     image: sidrms-assets:2.0
     build: {context: ., dockerfile: services/assets/Dockerfile}
     ports: ["6002:5002"]
+    environment:
+      <<: *service-env
+      ASSET_CACHE_TTL: ${ASSET_CACHE_TTL:-2}
 
   incidents:
     <<: *service
@@ -71,6 +74,9 @@ services:
     image: sidrms-threats:2.0
     build: {context: ., dockerfile: services/threats/Dockerfile}
     ports: ["6004:5004"]
+    environment:
+      <<: *service-env
+      THREAT_FEED_URL: http://threat-feed:5010/indicators
 
   logs:
     <<: *service
@@ -101,6 +107,13 @@ services:
     image: sidrms-playbooks:2.0
     build: {context: ., dockerfile: services/playbooks/Dockerfile}
     ports: ["6009:5009"]
+
+  # Developed by: Marc Bteich. Isolated mock provider; no database or application secrets needed.
+  threat-feed:
+    image: sidrms-threat-feed:2.0
+    build: {context: ., dockerfile: services/threats/Dockerfile.feed}
+    networks: [sidrms-net]
+    restart: unless-stopped
 
 networks:
   sidrms-net:

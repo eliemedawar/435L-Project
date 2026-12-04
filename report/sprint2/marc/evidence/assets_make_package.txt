@@ -1,0 +1,36 @@
+Marc Bteich | started 2026-12-03T20:44:44.771894+02:00
+Working directory: services\assets
+Command: C:/msys64/usr/bin/make.exe package
+Exit code: 0
+
+../../.venv/Scripts/pyb.exe -C --no-venvs clean publish
+PyBuilder version 0.13.25
+Build started at 2026-12-03 20:44:45
+------------------------------------------------------------
+[WARN]  Python Virtual Environments are DISABLED!
+[WARN]  This will revert to INCORRECT PyBuilder v0.11 behaviors!
+[WARN]  Coverage results may be unreliable!
+[INFO]  Building sidrms-assets version 2.0.0
+[INFO]  Executing build in c:\users\user\desktop\eece 435l project\435l-project\services\assets
+[INFO]  Going to execute tasks: clean, publish
+[INFO]  Removing target directory c:\users\user\desktop\eece 435l project\435l-project\services\assets\target
+[INFO]  Processing plugin packages 'build>=1.3.0' to be installed with {}
+[INFO]  Processing plugin packages 'pypandoc~=1.4' to be installed with {'upgrade': True}
+[INFO]  Processing plugin packages 'setuptools>=76.0' to be installed with {}
+[INFO]  Processing plugin packages 'twine>=1.15.0' to be installed with {'upgrade': True}
+[INFO]  Building distribution in c:\users\user\desktop\eece 435l project\435l-project\services\assets\target\dist\sidrms-assets-2.0.0
+[INFO]  Copying scripts to c:\users\user\desktop\eece 435l project\435l-project\services\assets\target\dist\sidrms-assets-2.0.0\scripts
+[INFO]  Writing setup.py as c:\users\user\desktop\eece 435l project\435l-project\services\assets\target\dist\sidrms-assets-2.0.0\setup.py
+[INFO]  Building binary distribution in c:\users\user\desktop\eece 435l project\435l-project\services\assets\target\dist\sidrms-assets-2.0.0
+[INFO]  Running Twine check for generated artifacts
+------------------------------------------------------------
+BUILD SUCCESSFUL
+------------------------------------------------------------
+Build Summary
+             Project: sidrms-assets
+             Version: 2.0.0
+      Base directory: c:\users\user\desktop\eece 435l project\435l-project\services\assets
+        Environments: 
+               Tasks: clean [35 ms] prepare [7516 ms] compile_sources [0 ms] run_unit_tests [0 ms] package [19 ms] run_integration_tests [0 ms] verify [0 ms] publish [11122 ms]
+Build finished at 2026-12-03 20:45:04
+Build took 19 seconds (19461 ms)
