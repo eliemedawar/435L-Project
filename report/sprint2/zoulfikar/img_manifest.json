@@ -1,0 +1,789 @@
+[
+  {
+    "name": "e1_circuit_breaker_01",
+    "caption": "Zoulfikar Shokor – Reports – Enhancement 1: Circuit breaker – start: Reports restarted, so every breaker is new and CLOSED",
+    "section": "e1_circuit_breaker"
+  },
+  {
+    "name": "e1_circuit_breaker_02",
+    "caption": "Zoulfikar Shokor – Reports – Enhancement 1: Circuit breaker – CLOSED: a live answer from Incidents (also remembered as the last good answer)",
+    "section": "e1_circuit_breaker"
+  },
+  {
+    "name": "e1_circuit_breaker_03_p1",
+    "caption": "Zoulfikar Shokor – Reports – Enhancement 1: Circuit breaker – Incidents frozen: each call waits for the 2 s timeout; 3 consecutive failures OPEN the breaker (part 1 of 2)",
+    "section": "e1_circuit_breaker"
+  },
+  {
+    "name": "e1_circuit_breaker_03_p2",
+    "caption": "Zoulfikar Shokor – Reports – Enhancement 1: Circuit breaker – Incidents frozen: each call waits for the 2 s timeout; 3 consecutive failures OPEN the breaker (part 2 of 2)",
+    "section": "e1_circuit_breaker"
+  },
+  {
+    "name": "e1_circuit_breaker_04_p1",
+    "caption": "Zoulfikar Shokor – Reports – Enhancement 1: Circuit breaker – OPEN: the next call is answered at once from the fallback; Incidents is not contacted (part 1 of 2)",
+    "section": "e1_circuit_breaker"
+  },
+  {
+    "name": "e1_circuit_breaker_04_p2",
+    "caption": "Zoulfikar Shokor – Reports – Enhancement 1: Circuit breaker – OPEN: the next call is answered at once from the fallback; Incidents is not contacted (part 2 of 2)",
+    "section": "e1_circuit_breaker"
+  },
+  {
+    "name": "e1_circuit_breaker_05",
+    "caption": "Zoulfikar Shokor – Reports – Enhancement 1: Circuit breaker – no fallback available: Vulnerabilities was never answered, so the report fails fast with 503",
+    "section": "e1_circuit_breaker"
+  },
+  {
+    "name": "e1_circuit_breaker_06",
+    "caption": "Zoulfikar Shokor – Reports – Enhancement 1: Circuit breaker – other reports keep working while two sources are down",
+    "section": "e1_circuit_breaker"
+  },
+  {
+    "name": "e1_circuit_breaker_07",
+    "caption": "Zoulfikar Shokor – Reports – Enhancement 1: Circuit breaker – HALF-OPEN after the 20 s recovery timeout; the single trial fails, so the breaker OPENS again",
+    "section": "e1_circuit_breaker"
+  },
+  {
+    "name": "e1_circuit_breaker_08_p1",
+    "caption": "Zoulfikar Shokor – Reports – Enhancement 1: Circuit breaker – recovery: services resume; after the timeout the trial succeeds and the breaker CLOSES (part 1 of 2)",
+    "section": "e1_circuit_breaker"
+  },
+  {
+    "name": "e1_circuit_breaker_08_p2",
+    "caption": "Zoulfikar Shokor – Reports – Enhancement 1: Circuit breaker – recovery: services resume; after the timeout the trial succeeds and the breaker CLOSES (part 2 of 2)",
+    "section": "e1_circuit_breaker"
+  },
+  {
+    "name": "e1_circuit_breaker_09_p1",
+    "caption": "Zoulfikar Shokor – Reports – Enhancement 1: Circuit breaker – final state and full transition history of each breaker (part 1 of 2)",
+    "section": "e1_circuit_breaker"
+  },
+  {
+    "name": "e1_circuit_breaker_09_p2",
+    "caption": "Zoulfikar Shokor – Reports – Enhancement 1: Circuit breaker – final state and full transition history of each breaker (part 2 of 2)",
+    "section": "e1_circuit_breaker"
+  },
+  {
+    "name": "e1_circuit_breaker_10",
+    "caption": "Zoulfikar Shokor – Reports – Enhancement 1: Circuit breaker – manual reset by an administrator (audited)",
+    "section": "e1_circuit_breaker"
+  },
+  {
+    "name": "e1_circuit_breaker_11",
+    "caption": "Zoulfikar Shokor – Reports – Enhancement 1: Circuit breaker – state changes in the Reports container log",
+    "section": "e1_circuit_breaker"
+  },
+  {
+    "name": "e2_recommendations_01_p1",
+    "caption": "Zoulfikar Shokor – Playbooks – Enhancement 2: Security response recommendation – catalogue: playbooks and their response steps (created through the API) (part 1 of 2)",
+    "section": "e2_recommendations"
+  },
+  {
+    "name": "e2_recommendations_01_p2",
+    "caption": "Zoulfikar Shokor – Playbooks – Enhancement 2: Security response recommendation – catalogue: playbooks and their response steps (created through the API) (part 2 of 2)",
+    "section": "e2_recommendations"
+  },
+  {
+    "name": "e2_recommendations_02_p1",
+    "caption": "Zoulfikar Shokor – Playbooks – Enhancement 2: Security response recommendation – incident with a Critical asset, analyst assigned to it: P1 and ranked playbooks (part 1 of 2)",
+    "section": "e2_recommendations"
+  },
+  {
+    "name": "e2_recommendations_02_p2",
+    "caption": "Zoulfikar Shokor – Playbooks – Enhancement 2: Security response recommendation – incident with a Critical asset, analyst assigned to it: P1 and ranked playbooks (part 2 of 2)",
+    "section": "e2_recommendations"
+  },
+  {
+    "name": "e2_recommendations_03",
+    "caption": "Zoulfikar Shokor – Playbooks – Enhancement 2: Security response recommendation – access rules come from the Incidents service: the analyst is not assigned to this incident",
+    "section": "e2_recommendations"
+  },
+  {
+    "name": "e2_recommendations_04",
+    "caption": "Zoulfikar Shokor – Playbooks – Enhancement 2: Security response recommendation – auditor, incident without an asset: no criticality bonus, explained in notes",
+    "section": "e2_recommendations"
+  },
+  {
+    "name": "e2_recommendations_05",
+    "caption": "Zoulfikar Shokor – Playbooks – Enhancement 2: Security response recommendation – by criteria: a category with no dedicated playbook falls back to the generic one",
+    "section": "e2_recommendations"
+  },
+  {
+    "name": "e2_recommendations_06",
+    "caption": "Zoulfikar Shokor – Playbooks – Enhancement 2: Security response recommendation – invalid requests and roles",
+    "section": "e2_recommendations"
+  },
+  {
+    "name": "e2_recommendations_07",
+    "caption": "Zoulfikar Shokor – Playbooks – Enhancement 2: Security response recommendation – Assets service stopped: the recommendation degrades (no bonus) instead of failing",
+    "section": "e2_recommendations"
+  },
+  {
+    "name": "e2_recommendations_08",
+    "caption": "Zoulfikar Shokor – Playbooks – Enhancement 2: Security response recommendation – Incidents service stopped: 503, the incident cannot be read",
+    "section": "e2_recommendations"
+  },
+  {
+    "name": "e3_notification_provider_01",
+    "caption": "Zoulfikar Shokor – Notifications – Enhancement 3: Third-party notification provider – secure configuration: SMTP credentials only in .env, injected at run time",
+    "section": "e3_notification_provider"
+  },
+  {
+    "name": "e3_notification_provider_02",
+    "caption": "Zoulfikar Shokor – Notifications – Enhancement 3: Third-party notification provider – below the threshold: a High notification is not e-mailed",
+    "section": "e3_notification_provider"
+  },
+  {
+    "name": "e3_notification_provider_03",
+    "caption": "Zoulfikar Shokor – Notifications – Enhancement 3: Third-party notification provider – Critical notification: delivered to the provider and recorded as sent",
+    "section": "e3_notification_provider"
+  },
+  {
+    "name": "e3_notification_provider_04",
+    "caption": "Zoulfikar Shokor – Notifications – Enhancement 3: Third-party notification provider – the e-mail in the provider's inbox (Mailpit REST API)",
+    "section": "e3_notification_provider"
+  },
+  {
+    "name": "e3_notification_provider_05_p1",
+    "caption": "Zoulfikar Shokor – Notifications – Enhancement 3: Third-party notification provider – provider down: the notification is still created; the e-mail is recorded as failed (part 1 of 2)",
+    "section": "e3_notification_provider"
+  },
+  {
+    "name": "e3_notification_provider_05_p2",
+    "caption": "Zoulfikar Shokor – Notifications – Enhancement 3: Third-party notification provider – provider down: the notification is still created; the e-mail is recorded as failed (part 2 of 2)",
+    "section": "e3_notification_provider"
+  },
+  {
+    "name": "e3_notification_provider_06",
+    "caption": "Zoulfikar Shokor – Notifications – Enhancement 3: Third-party notification provider – retry while the provider is still down: 503 and a second failed attempt",
+    "section": "e3_notification_provider"
+  },
+  {
+    "name": "e3_notification_provider_07_p1",
+    "caption": "Zoulfikar Shokor – Notifications – Enhancement 3: Third-party notification provider – provider back: the retry is delivered (attempt 3); history keeps every attempt (part 1 of 2)",
+    "section": "e3_notification_provider"
+  },
+  {
+    "name": "e3_notification_provider_07_p2",
+    "caption": "Zoulfikar Shokor – Notifications – Enhancement 3: Third-party notification provider – provider back: the retry is delivered (attempt 3); history keeps every attempt (part 2 of 2)",
+    "section": "e3_notification_provider"
+  },
+  {
+    "name": "e3_notification_provider_08",
+    "caption": "Zoulfikar Shokor – Notifications – Enhancement 3: Third-party notification provider – already delivered (409), not allowed (403), unknown notification (404)",
+    "section": "e3_notification_provider"
+  },
+  {
+    "name": "e3_notification_provider_09",
+    "caption": "Zoulfikar Shokor – Notifications – Enhancement 3: Third-party notification provider – the provider checks the credentials: a wrong SMTP password is rejected",
+    "section": "e3_notification_provider"
+  },
+  {
+    "name": "r1_notifications_01",
+    "caption": "Zoulfikar Shokor – Notifications – Req 1 PyBuilder and Makefile – make help: the Makefile targets",
+    "section": "r1_notifications"
+  },
+  {
+    "name": "r1_notifications_02",
+    "caption": "Zoulfikar Shokor – Notifications – Req 1 PyBuilder and Makefile – make clean: build output and caches removed",
+    "section": "r1_notifications"
+  },
+  {
+    "name": "r1_notifications_03",
+    "caption": "Zoulfikar Shokor – Notifications – Req 1 PyBuilder and Makefile – make install: runtime and development dependencies",
+    "section": "r1_notifications"
+  },
+  {
+    "name": "r1_notifications_04",
+    "caption": "Zoulfikar Shokor – Notifications – Req 1 PyBuilder and Makefile – make build: PyBuilder clean + run_tests + package + publish",
+    "section": "r1_notifications"
+  },
+  {
+    "name": "r1_notifications_05",
+    "caption": "Zoulfikar Shokor – Notifications – Req 1 PyBuilder and Makefile – make package: source distribution without tests (PyBuilder)",
+    "section": "r1_notifications"
+  },
+  {
+    "name": "r1_notifications_06_p1",
+    "caption": "Zoulfikar Shokor – Notifications – Req 1 PyBuilder and Makefile – generated files: target/dist and the packaged archive (part 1 of 2)",
+    "section": "r1_notifications"
+  },
+  {
+    "name": "r1_notifications_06_p2",
+    "caption": "Zoulfikar Shokor – Notifications – Req 1 PyBuilder and Makefile – generated files: target/dist and the packaged archive (part 2 of 2)",
+    "section": "r1_notifications"
+  },
+  {
+    "name": "r1_playbooks_01",
+    "caption": "Zoulfikar Shokor – Playbooks – Req 1 PyBuilder and Makefile – make help: the Makefile targets",
+    "section": "r1_playbooks"
+  },
+  {
+    "name": "r1_playbooks_02",
+    "caption": "Zoulfikar Shokor – Playbooks – Req 1 PyBuilder and Makefile – make clean: build output and caches removed",
+    "section": "r1_playbooks"
+  },
+  {
+    "name": "r1_playbooks_03",
+    "caption": "Zoulfikar Shokor – Playbooks – Req 1 PyBuilder and Makefile – make install: runtime and development dependencies",
+    "section": "r1_playbooks"
+  },
+  {
+    "name": "r1_playbooks_04",
+    "caption": "Zoulfikar Shokor – Playbooks – Req 1 PyBuilder and Makefile – make build: PyBuilder clean + run_tests + package + publish",
+    "section": "r1_playbooks"
+  },
+  {
+    "name": "r1_playbooks_05",
+    "caption": "Zoulfikar Shokor – Playbooks – Req 1 PyBuilder and Makefile – make package: source distribution without tests (PyBuilder)",
+    "section": "r1_playbooks"
+  },
+  {
+    "name": "r1_playbooks_06_p1",
+    "caption": "Zoulfikar Shokor – Playbooks – Req 1 PyBuilder and Makefile – generated files: target/dist and the packaged archive (part 1 of 2)",
+    "section": "r1_playbooks"
+  },
+  {
+    "name": "r1_playbooks_06_p2",
+    "caption": "Zoulfikar Shokor – Playbooks – Req 1 PyBuilder and Makefile – generated files: target/dist and the packaged archive (part 2 of 2)",
+    "section": "r1_playbooks"
+  },
+  {
+    "name": "r1_reports_01",
+    "caption": "Zoulfikar Shokor – Reports – Req 1 PyBuilder and Makefile – make help: the Makefile targets",
+    "section": "r1_reports"
+  },
+  {
+    "name": "r1_reports_02",
+    "caption": "Zoulfikar Shokor – Reports – Req 1 PyBuilder and Makefile – make clean: build output and caches removed",
+    "section": "r1_reports"
+  },
+  {
+    "name": "r1_reports_03",
+    "caption": "Zoulfikar Shokor – Reports – Req 1 PyBuilder and Makefile – make install: runtime and development dependencies",
+    "section": "r1_reports"
+  },
+  {
+    "name": "r1_reports_04",
+    "caption": "Zoulfikar Shokor – Reports – Req 1 PyBuilder and Makefile – make build: PyBuilder clean + run_tests + package + publish",
+    "section": "r1_reports"
+  },
+  {
+    "name": "r1_reports_05",
+    "caption": "Zoulfikar Shokor – Reports – Req 1 PyBuilder and Makefile – make package: source distribution without tests (PyBuilder)",
+    "section": "r1_reports"
+  },
+  {
+    "name": "r1_reports_06_p1",
+    "caption": "Zoulfikar Shokor – Reports – Req 1 PyBuilder and Makefile – generated files: target/dist and the packaged archive (part 1 of 2)",
+    "section": "r1_reports"
+  },
+  {
+    "name": "r1_reports_06_p2",
+    "caption": "Zoulfikar Shokor – Reports – Req 1 PyBuilder and Makefile – generated files: target/dist and the packaged archive (part 2 of 2)",
+    "section": "r1_reports"
+  },
+  {
+    "name": "r2_notifications_01_p1",
+    "caption": "Zoulfikar Shokor – Notifications – Req 2 Pytest – make test: every test on a temporary database (passed / failed / skipped) (part 1 of 2)",
+    "section": "r2_notifications"
+  },
+  {
+    "name": "r2_notifications_01_p2",
+    "caption": "Zoulfikar Shokor – Notifications – Req 2 Pytest – make test: every test on a temporary database (passed / failed / skipped) (part 2 of 2)",
+    "section": "r2_notifications"
+  },
+  {
+    "name": "r2_playbooks_01_p1",
+    "caption": "Zoulfikar Shokor – Playbooks – Req 2 Pytest – make test: every test on a temporary database (passed / failed / skipped) (part 1 of 2)",
+    "section": "r2_playbooks"
+  },
+  {
+    "name": "r2_playbooks_01_p2",
+    "caption": "Zoulfikar Shokor – Playbooks – Req 2 Pytest – make test: every test on a temporary database (passed / failed / skipped) (part 2 of 2)",
+    "section": "r2_playbooks"
+  },
+  {
+    "name": "r2_reports_01_p1",
+    "caption": "Zoulfikar Shokor – Reports – Req 2 Pytest – make test: every test on a temporary database (passed / failed / skipped) (part 1 of 2)",
+    "section": "r2_reports"
+  },
+  {
+    "name": "r2_reports_01_p2",
+    "caption": "Zoulfikar Shokor – Reports – Req 2 Pytest – make test: every test on a temporary database (passed / failed / skipped) (part 2 of 2)",
+    "section": "r2_reports"
+  },
+  {
+    "name": "r3_compose_build_01",
+    "caption": "Zoulfikar Shokor – Notifications, Playbooks, Reports – Req 3 Docker – docker compose build: the other services my services depend on",
+    "section": "r3_compose_build"
+  },
+  {
+    "name": "r3_compose_build_02",
+    "caption": "Zoulfikar Shokor – Notifications, Playbooks, Reports – Req 3 Docker – images",
+    "section": "r3_compose_build"
+  },
+  {
+    "name": "r3_compose_up_01_p1",
+    "caption": "Zoulfikar Shokor – Notifications, Playbooks, Reports – Req 3 Docker – docker compose up -d (FAULT_INJECTION=1 enables only the 500 demo header) (part 1 of 2)",
+    "section": "r3_compose_up"
+  },
+  {
+    "name": "r3_compose_up_01_p2",
+    "caption": "Zoulfikar Shokor – Notifications, Playbooks, Reports – Req 3 Docker – docker compose up -d (FAULT_INJECTION=1 enables only the 500 demo header) (part 2 of 2)",
+    "section": "r3_compose_up"
+  },
+  {
+    "name": "r3_compose_up_02",
+    "caption": "Zoulfikar Shokor – Notifications, Playbooks, Reports – Req 3 Docker – container status (docker compose ps)",
+    "section": "r3_compose_up"
+  },
+  {
+    "name": "r3_compose_up_03",
+    "caption": "Zoulfikar Shokor – Notifications, Playbooks, Reports – Req 3 Docker – port mapping of my three containers (host -> container)",
+    "section": "r3_compose_up"
+  },
+  {
+    "name": "r3_logs_01",
+    "caption": "Zoulfikar Shokor – Notifications – Req 3 Docker – docker compose logs notifications",
+    "section": "r3_logs"
+  },
+  {
+    "name": "r3_logs_02",
+    "caption": "Zoulfikar Shokor – Playbooks – Req 3 Docker – docker compose logs playbooks",
+    "section": "r3_logs"
+  },
+  {
+    "name": "r3_logs_03",
+    "caption": "Zoulfikar Shokor – Reports – Req 3 Docker – docker compose logs reports",
+    "section": "r3_logs"
+  },
+  {
+    "name": "r3_logs_04",
+    "caption": "Zoulfikar Shokor – Notifications, Playbooks, Reports – Req 3 Docker – final container status",
+    "section": "r3_logs"
+  },
+  {
+    "name": "r3_network_volume_secrets_01",
+    "caption": "Zoulfikar Shokor – Notifications, Playbooks, Reports – Req 3 Docker – network: every container on sidrms-net, reached by service name",
+    "section": "r3_network_volume_secrets"
+  },
+  {
+    "name": "r3_network_volume_secrets_02",
+    "caption": "Zoulfikar Shokor – Notifications, Playbooks, Reports – Req 3 Docker – persistent storage: the sidrms-data volume mounted at /data",
+    "section": "r3_network_volume_secrets"
+  },
+  {
+    "name": "r3_network_volume_secrets_03",
+    "caption": "Zoulfikar Shokor – Notifications, Playbooks, Reports – Req 3 Docker – no secrets in the images; they are supplied at run time from .env",
+    "section": "r3_network_volume_secrets"
+  },
+  {
+    "name": "r3_network_volume_secrets_04",
+    "caption": "Zoulfikar Shokor – Notifications, Playbooks, Reports – Req 3 Docker – each image runs as an unprivileged user with a health check",
+    "section": "r3_network_volume_secrets"
+  },
+  {
+    "name": "r3_notifications_image_build_01",
+    "caption": "Zoulfikar Shokor – Notifications – Req 3 Docker – docker build of the notifications image (repository root as build context)",
+    "section": "r3_notifications_image_build"
+  },
+  {
+    "name": "r3_playbooks_image_build_01",
+    "caption": "Zoulfikar Shokor – Playbooks – Req 3 Docker – docker build of the playbooks image (repository root as build context)",
+    "section": "r3_playbooks_image_build"
+  },
+  {
+    "name": "r3_preflight_01",
+    "caption": "Zoulfikar Shokor – Notifications, Playbooks, Reports – Req 3 Docker – tools and configuration used for this run",
+    "section": "r3_preflight"
+  },
+  {
+    "name": "r3_reports_image_build_01",
+    "caption": "Zoulfikar Shokor – Reports – Req 3 Docker – docker build of the reports image (repository root as build context)",
+    "section": "r3_reports_image_build"
+  },
+  {
+    "name": "r3_stop_restart_01",
+    "caption": "Zoulfikar Shokor – Playbooks – Req 3 Docker – data written before stopping the container",
+    "section": "r3_stop_restart"
+  },
+  {
+    "name": "r3_stop_restart_02",
+    "caption": "Zoulfikar Shokor – Playbooks – Req 3 Docker – docker compose stop playbooks: container exited, port closed",
+    "section": "r3_stop_restart"
+  },
+  {
+    "name": "r3_stop_restart_03",
+    "caption": "Zoulfikar Shokor – Playbooks – Req 3 Docker – docker compose start playbooks: same container back, data still there",
+    "section": "r3_stop_restart"
+  },
+  {
+    "name": "r3_stop_restart_04",
+    "caption": "Zoulfikar Shokor – Playbooks – Req 3 Docker – container removed and recreated: the data lives in the sidrms-data volume",
+    "section": "r3_stop_restart"
+  },
+  {
+    "name": "r3_stop_restart_05",
+    "caption": "Zoulfikar Shokor – Reports – Req 3 Docker – docker compose restart reports",
+    "section": "r3_stop_restart"
+  },
+  {
+    "name": "r4_notifications_01",
+    "caption": "Zoulfikar Shokor – Notifications – Req 4 Profiling – make coverage: pytest-cov line coverage of the service code",
+    "section": "r4_notifications"
+  },
+  {
+    "name": "r4_notifications_02",
+    "caption": "Zoulfikar Shokor – Notifications – Req 4 Profiling – BEFORE: the same workload on the unchanged Sprint I code (git worktree of main)",
+    "section": "r4_notifications"
+  },
+  {
+    "name": "r4_notifications_03",
+    "caption": "Zoulfikar Shokor – Notifications – Req 4 Profiling – AFTER: the identical workload on the optimized code (make profile PHASE=after)",
+    "section": "r4_notifications"
+  },
+  {
+    "name": "r4_notifications_04",
+    "caption": "Zoulfikar Shokor – Notifications – Req 4 Profiling – before/after measurements (profiling/results/summary.csv)",
+    "section": "r4_notifications"
+  },
+  {
+    "name": "r4_notifications_query_plans_01",
+    "caption": "Zoulfikar Shokor – Notifications – Req 4 Profiling – EXPLAIN QUERY PLAN on the before profiling database",
+    "section": "r4_notifications_query_plans"
+  },
+  {
+    "name": "r4_notifications_query_plans_02",
+    "caption": "Zoulfikar Shokor – Notifications – Req 4 Profiling – EXPLAIN QUERY PLAN on the after profiling database",
+    "section": "r4_notifications_query_plans"
+  },
+  {
+    "name": "r4_playbooks_01",
+    "caption": "Zoulfikar Shokor – Playbooks – Req 4 Profiling – make coverage: pytest-cov line coverage of the service code",
+    "section": "r4_playbooks"
+  },
+  {
+    "name": "r4_playbooks_02",
+    "caption": "Zoulfikar Shokor – Playbooks – Req 4 Profiling – BEFORE: the same workload on the unchanged Sprint I code (git worktree of main)",
+    "section": "r4_playbooks"
+  },
+  {
+    "name": "r4_playbooks_03",
+    "caption": "Zoulfikar Shokor – Playbooks – Req 4 Profiling – AFTER: the identical workload on the optimized code (make profile PHASE=after)",
+    "section": "r4_playbooks"
+  },
+  {
+    "name": "r4_playbooks_04",
+    "caption": "Zoulfikar Shokor – Playbooks – Req 4 Profiling – before/after measurements (profiling/results/summary.csv)",
+    "section": "r4_playbooks"
+  },
+  {
+    "name": "r4_playbooks_query_count_01",
+    "caption": "Zoulfikar Shokor – Playbooks – Req 4 Profiling – one SQL statement to open a playbook with its actions (was two: query + lazy load)",
+    "section": "r4_playbooks_query_count"
+  },
+  {
+    "name": "r4_reports_01",
+    "caption": "Zoulfikar Shokor – Reports – Req 4 Profiling – make coverage: pytest-cov line coverage of the service code",
+    "section": "r4_reports"
+  },
+  {
+    "name": "r4_reports_02",
+    "caption": "Zoulfikar Shokor – Reports – Req 4 Profiling – BEFORE: the same workload on the unchanged Sprint I code (git worktree of main)",
+    "section": "r4_reports"
+  },
+  {
+    "name": "r4_reports_03",
+    "caption": "Zoulfikar Shokor – Reports – Req 4 Profiling – AFTER: the identical workload on the optimized code (make profile PHASE=after)",
+    "section": "r4_reports"
+  },
+  {
+    "name": "r4_reports_04",
+    "caption": "Zoulfikar Shokor – Reports – Req 4 Profiling – before/after measurements (profiling/results/summary.csv)",
+    "section": "r4_reports"
+  },
+  {
+    "name": "r5_newman_run_01",
+    "caption": "Zoulfikar Shokor – Notifications, Playbooks, Reports – Req 5 HTTP status codes – folder A: every service up (FAULT_INJECTION=1 for the 500 demo)",
+    "section": "r5_newman_run"
+  },
+  {
+    "name": "r5_newman_run_02",
+    "caption": "Zoulfikar Shokor – Notifications, Playbooks, Reports – Req 5 HTTP status codes – dependencies stopped for folder B: Users, Incidents and the Mailpit e-mail provider",
+    "section": "r5_newman_run"
+  },
+  {
+    "name": "r5_newman_run_03",
+    "caption": "Zoulfikar Shokor – Notifications, Playbooks, Reports – Req 5 HTTP status codes – folder B: 503 Service Unavailable",
+    "section": "r5_newman_run"
+  },
+  {
+    "name": "r5_newman_run_04",
+    "caption": "Zoulfikar Shokor – Notifications, Playbooks, Reports – Req 5 HTTP status codes – dependencies started again",
+    "section": "r5_newman_run"
+  },
+  {
+    "name": "r5_server_logs_01",
+    "caption": "Zoulfikar Shokor – Notifications, Playbooks, Reports – Req 5 HTTP status codes – server side: the 500s are logged with their stack trace; clients only saw 'Internal server error'",
+    "section": "r5_server_logs"
+  },
+  {
+    "name": "z_setup_accounts_01",
+    "caption": "Zoulfikar Shokor – Users, Assets, Incidents – Setup – demo accounts (one per role), one Critical asset and two incidents",
+    "section": "z_setup_accounts"
+  },
+  {
+    "name": "r5_newman_A_06",
+    "caption": "Zoulfikar Shokor – Notifications – Req 5 HTTP status codes – 400: invalid severity",
+    "section": "r5",
+    "service": "Notifications",
+    "code": 400
+  },
+  {
+    "name": "r5_newman_A_07",
+    "caption": "Zoulfikar Shokor – Notifications – Req 5 HTTP status codes – 401: no token",
+    "section": "r5",
+    "service": "Notifications",
+    "code": 401
+  },
+  {
+    "name": "r5_newman_A_08",
+    "caption": "Zoulfikar Shokor – Notifications – Req 5 HTTP status codes – 403: analyst creates a notification",
+    "section": "r5",
+    "service": "Notifications",
+    "code": 403
+  },
+  {
+    "name": "r5_newman_A_09",
+    "caption": "Zoulfikar Shokor – Notifications – Req 5 HTTP status codes – 404: unknown notification",
+    "section": "r5",
+    "service": "Notifications",
+    "code": 404
+  },
+  {
+    "name": "r5_newman_A_10",
+    "caption": "Zoulfikar Shokor – Notifications – Req 5 HTTP status codes – 500: unexpected server error",
+    "section": "r5",
+    "service": "Notifications",
+    "code": 500
+  },
+  {
+    "name": "r5_newman_A_11",
+    "caption": "Zoulfikar Shokor – Playbooks – Req 5 HTTP status codes – 400: invalid incident category",
+    "section": "r5",
+    "service": "Playbooks",
+    "code": 400
+  },
+  {
+    "name": "r5_newman_A_12",
+    "caption": "Zoulfikar Shokor – Playbooks – Req 5 HTTP status codes – 401: no token",
+    "section": "r5",
+    "service": "Playbooks",
+    "code": 401
+  },
+  {
+    "name": "r5_newman_A_13",
+    "caption": "Zoulfikar Shokor – Playbooks – Req 5 HTTP status codes – 403: regular user reads the playbooks",
+    "section": "r5",
+    "service": "Playbooks",
+    "code": 403
+  },
+  {
+    "name": "r5_newman_A_14",
+    "caption": "Zoulfikar Shokor – Playbooks – Req 5 HTTP status codes – 404: unknown playbook",
+    "section": "r5",
+    "service": "Playbooks",
+    "code": 404
+  },
+  {
+    "name": "r5_newman_A_15",
+    "caption": "Zoulfikar Shokor – Playbooks – Req 5 HTTP status codes – 500: unexpected server error",
+    "section": "r5",
+    "service": "Playbooks",
+    "code": 500
+  },
+  {
+    "name": "r5_newman_A_16",
+    "caption": "Zoulfikar Shokor – Reports – Req 5 HTTP status codes – 400: reset an unknown circuit breaker",
+    "section": "r5",
+    "service": "Reports",
+    "code": 400
+  },
+  {
+    "name": "r5_newman_A_17",
+    "caption": "Zoulfikar Shokor – Reports – Req 5 HTTP status codes – 401: no token",
+    "section": "r5",
+    "service": "Reports",
+    "code": 401
+  },
+  {
+    "name": "r5_newman_A_18",
+    "caption": "Zoulfikar Shokor – Reports – Req 5 HTTP status codes – 403: analyst reads a report",
+    "section": "r5",
+    "service": "Reports",
+    "code": 403
+  },
+  {
+    "name": "r5_newman_A_19",
+    "caption": "Zoulfikar Shokor – Reports – Req 5 HTTP status codes – 404: unknown report",
+    "section": "r5",
+    "service": "Reports",
+    "code": 404
+  },
+  {
+    "name": "r5_newman_A_20",
+    "caption": "Zoulfikar Shokor – Reports – Req 5 HTTP status codes – 500: unexpected server error",
+    "section": "r5",
+    "service": "Reports",
+    "code": 500
+  },
+  {
+    "name": "r5_newman_B_01",
+    "caption": "Zoulfikar Shokor – Notifications – Req 5 HTTP status codes – 201: Setup: Critical notification while the provider is down",
+    "section": "r5",
+    "service": "Notifications",
+    "code": 201
+  },
+  {
+    "name": "r5_newman_B_02",
+    "caption": "Zoulfikar Shokor – Notifications – Req 5 HTTP status codes – 503: e-mail provider down",
+    "section": "r5",
+    "service": "Notifications",
+    "code": 503
+  },
+  {
+    "name": "r5_newman_B_03",
+    "caption": "Zoulfikar Shokor – Playbooks – Req 5 HTTP status codes – 503: Users service down",
+    "section": "r5",
+    "service": "Playbooks",
+    "code": 503
+  },
+  {
+    "name": "r5_newman_B_04",
+    "caption": "Zoulfikar Shokor – Playbooks – Req 5 HTTP status codes – 503: readiness with Users and Incidents down",
+    "section": "r5",
+    "service": "Playbooks",
+    "code": 503
+  },
+  {
+    "name": "r5_newman_B_05",
+    "caption": "Zoulfikar Shokor – Reports – Req 5 HTTP status codes – 503: Incidents service down",
+    "section": "r5",
+    "service": "Reports",
+    "code": 503
+  },
+  {
+    "name": "r5_newman_B_06",
+    "caption": "Zoulfikar Shokor – Reports – Req 5 HTTP status codes – 503: readiness with sources down",
+    "section": "r5",
+    "service": "Reports",
+    "code": 503
+  },
+  {
+    "name": "r4_notifications_before_cprofile",
+    "caption": "Zoulfikar Shokor – Notifications – Req 4 CPU profiling (cProfile) – before optimization",
+    "section": "r4_notifications"
+  },
+  {
+    "name": "r4_notifications_before_line_profile_p1",
+    "caption": "Zoulfikar Shokor – Notifications – Req 4 Line profiling (line_profiler) – before optimization (part 1 of 2)",
+    "section": "r4_notifications"
+  },
+  {
+    "name": "r4_notifications_before_line_profile_p2",
+    "caption": "Zoulfikar Shokor – Notifications – Req 4 Line profiling (line_profiler) – before optimization (part 2 of 2)",
+    "section": "r4_notifications"
+  },
+  {
+    "name": "r4_notifications_before_memory",
+    "caption": "Zoulfikar Shokor – Notifications – Req 4 Memory profiling (memory_profiler) – before optimization",
+    "section": "r4_notifications"
+  },
+  {
+    "name": "r4_notifications_after_cprofile",
+    "caption": "Zoulfikar Shokor – Notifications – Req 4 CPU profiling (cProfile) – after optimization",
+    "section": "r4_notifications"
+  },
+  {
+    "name": "r4_notifications_after_line_profile_p1",
+    "caption": "Zoulfikar Shokor – Notifications – Req 4 Line profiling (line_profiler) – after optimization (part 1 of 2)",
+    "section": "r4_notifications"
+  },
+  {
+    "name": "r4_notifications_after_line_profile_p2",
+    "caption": "Zoulfikar Shokor – Notifications – Req 4 Line profiling (line_profiler) – after optimization (part 2 of 2)",
+    "section": "r4_notifications"
+  },
+  {
+    "name": "r4_notifications_after_memory",
+    "caption": "Zoulfikar Shokor – Notifications – Req 4 Memory profiling (memory_profiler) – after optimization",
+    "section": "r4_notifications"
+  },
+  {
+    "name": "r4_playbooks_before_cprofile",
+    "caption": "Zoulfikar Shokor – Playbooks – Req 4 CPU profiling (cProfile) – before optimization",
+    "section": "r4_playbooks"
+  },
+  {
+    "name": "r4_playbooks_before_line_profile",
+    "caption": "Zoulfikar Shokor – Playbooks – Req 4 Line profiling (line_profiler) – before optimization",
+    "section": "r4_playbooks"
+  },
+  {
+    "name": "r4_playbooks_before_memory",
+    "caption": "Zoulfikar Shokor – Playbooks – Req 4 Memory profiling (memory_profiler) – before optimization",
+    "section": "r4_playbooks"
+  },
+  {
+    "name": "r4_playbooks_after_cprofile",
+    "caption": "Zoulfikar Shokor – Playbooks – Req 4 CPU profiling (cProfile) – after optimization",
+    "section": "r4_playbooks"
+  },
+  {
+    "name": "r4_playbooks_after_line_profile",
+    "caption": "Zoulfikar Shokor – Playbooks – Req 4 Line profiling (line_profiler) – after optimization",
+    "section": "r4_playbooks"
+  },
+  {
+    "name": "r4_playbooks_after_memory",
+    "caption": "Zoulfikar Shokor – Playbooks – Req 4 Memory profiling (memory_profiler) – after optimization",
+    "section": "r4_playbooks"
+  },
+  {
+    "name": "r4_reports_before_cprofile",
+    "caption": "Zoulfikar Shokor – Reports – Req 4 CPU profiling (cProfile) – before optimization",
+    "section": "r4_reports"
+  },
+  {
+    "name": "r4_reports_before_line_profile_p1",
+    "caption": "Zoulfikar Shokor – Reports – Req 4 Line profiling (line_profiler) – before optimization (part 1 of 2)",
+    "section": "r4_reports"
+  },
+  {
+    "name": "r4_reports_before_line_profile_p2",
+    "caption": "Zoulfikar Shokor – Reports – Req 4 Line profiling (line_profiler) – before optimization (part 2 of 2)",
+    "section": "r4_reports"
+  },
+  {
+    "name": "r4_reports_before_memory",
+    "caption": "Zoulfikar Shokor – Reports – Req 4 Memory profiling (memory_profiler) – before optimization",
+    "section": "r4_reports"
+  },
+  {
+    "name": "r4_reports_after_cprofile",
+    "caption": "Zoulfikar Shokor – Reports – Req 4 CPU profiling (cProfile) – after optimization",
+    "section": "r4_reports"
+  },
+  {
+    "name": "r4_reports_after_line_profile",
+    "caption": "Zoulfikar Shokor – Reports – Req 4 Line profiling (line_profiler) – after optimization",
+    "section": "r4_reports"
+  },
+  {
+    "name": "r4_reports_after_memory",
+    "caption": "Zoulfikar Shokor – Reports – Req 4 Memory profiling (memory_profiler) – after optimization",
+    "section": "r4_reports"
+  }
+]
