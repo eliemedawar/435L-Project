@@ -1,5 +1,23 @@
 # Security Incident Detection and Response Backend
 
+## Sprint II submission (Elie Medawar, Marc Bteich, Zoulfikar Shokor)
+
+| | |
+|---|---|
+| Sprint II report (Word) | [`report/sprint2/Sprint2_Report.docx`](report/sprint2/Sprint2_Report.docx) |
+| Sprint II report (PDF) | [`report/sprint2/Sprint2_Report.pdf`](report/sprint2/Sprint2_Report.pdf) |
+| Sprint I report (unchanged) | [`report/Final_Report.docx`](report/Final_Report.docx) |
+| GitHub history, Sprint I | [`report/sprint2/github_history/GitHub_History_Sprint_I.png`](report/sprint2/github_history/GitHub_History_Sprint_I.png) (tag `sprint1-final`) |
+| GitHub history, Sprint II | [`report/sprint2/github_history/GitHub_History_Sprint_II.png`](report/sprint2/github_history/GitHub_History_Sprint_II.png) |
+
+Service ownership in Sprint II: Elie Medawar (Users, Incidents, Logs), Marc Bteich (Assets, Threats,
+Vulnerabilities), Zoulfikar Shokor (Notifications, Playbooks, Reports). Each service has `build.py`, a
+`Makefile`, a `Dockerfile`, a `tests/` pytest suite and `profiling/`; `docker compose up -d --build` starts all
+nine services (host ports 6001-6009). Evidence and captions are in `report/sprint2/<member>/`.
+
+---
+
+
 EECE/Software Tools Lab Sprint 1. **Elie Medawar (Person A)** and **Marc Bteich (Person B)**.
 
 Nine independent Flask apps share a database and `common/` infrastructure. Public
