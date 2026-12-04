@@ -23,10 +23,12 @@ file or chapter is missing gets a visible "to be added" placeholder, so gaps are
 import importlib.util
 import json
 import re
+import tempfile
 import time
 from pathlib import Path
 
 from docx import Document
+from PIL import Image
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.shared import Pt
 
@@ -60,6 +62,29 @@ def member_chapters(folder):
     return chapters
 
 
+COMPACT_DIR = Path(tempfile.gettempdir()) / "sidrms_sprint2_report_img"
+MAX_WIDTH = 1600          # pixels; the page shows images 6.3 inches wide, so this is still about 250 dpi
+MAX_SLICES = 3           # a very tall capture is shown as at most three page-sized slices
+
+
+def compact(png, folder):
+    """A smaller copy of a screenshot for the Word file: at most MAX_WIDTH wide and reduced to a 256-colour
+    palette (screenshots of terminals and pages have few colours). The original evidence image is not changed."""
+    with Image.open(png) as image:
+        if image.height > image.width * 1.25 * MAX_SLICES:
+            return png        # shortened in the report with a note that names the full capture's repository path
+    target = COMPACT_DIR / folder / png.name
+    if target.exists() and target.stat().st_mtime >= png.stat().st_mtime:
+        return target
+    target.parent.mkdir(parents=True, exist_ok=True)
+    with Image.open(png) as image:
+        image = image.convert("RGB")
+        if image.width > MAX_WIDTH:
+            image = image.resize((MAX_WIDTH, round(image.height * MAX_WIDTH / image.width)), Image.LANCZOS)
+        image.quantize(colors=256, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).save(target, optimize=True)
+    return target if target.stat().st_size < png.stat().st_size else png
+
+
 def image_handler(folder):
     manifest_file = HERE / folder / "img_manifest.json"
     captions = {}
@@ -72,7 +97,7 @@ def image_handler(folder):
         name = tag[4:]
         png = HERE / folder / "img" / f"{name}.png"
         if png.exists():
-            helpers.add_picture(document, png, captions.get(name, name), width_in=6.3, max_slices=3)
+            helpers.add_picture(document, compact(png, folder), captions.get(name, name), width_in=6.3, max_slices=MAX_SLICES)
         else:
             missing = document.add_paragraph()
             run = missing.add_run(f"[Missing image: {folder}/img/{name}.png]")
