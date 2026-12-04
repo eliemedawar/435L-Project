@@ -22,7 +22,7 @@ My three professional enhancements (requirement 6):
 
 [[img:r3_preflight_01]]
 
-The evidence run on my Mac used one local branch that merges Marc's (not yet merged) Sprint II branch, so that his three services also have Dockerfiles. That merge was never pushed. The demo accounts (one per role), one Critical asset and two incidents were created inside the users container; their generated passwords exist only in the git-ignored `.local/` folder.
+The evidence run on my Mac used one local branch that merges Marc's Sprint II branch (not yet merged into main at the time), so that his three services also have Dockerfiles. The demo accounts (one per role), one Critical asset and two incidents were created inside the users container; their generated passwords exist only in the git-ignored `.local/` folder.
 
 [[img:z_setup_accounts_01]]
 
@@ -693,6 +693,7 @@ No image is rebuilt and no code changes.
 - Profiling ran on a shared 2-vCPU virtual machine, where timings vary by up to about 30% between identical runs. I relied on function-call counts and line-level timings as well as medians, and did not claim improvements those did not support (memory did not improve).
 - Search results and execution histories are unbounded (see the opportunities I did not implement in section 7).
 - Build, test and profiling evidence was recorded in a Linux build environment. The Docker, status-code and enhancement evidence was recorded on my Mac.
+- The circuit breaker deliberately changes one Sprint I behaviour: when a source service goes down shortly after a successful call, Reports now answers with the last good data (marked stale) instead of 503. The Sprint I integration test `services/reports/test_integration_b.py` still expects 503 at that point, so that one assertion fails; it was left unchanged because Sprint I work must not be modified. A 503 is still returned when no recent answer exists (see section 9), and the new pytest suite covers both cases.
 
 **Lessons learned.**
 
@@ -708,6 +709,6 @@ No image is rebuilt and no code changes.
 
 **Documentation.** Flask documentation (application factories, error handlers); SQLAlchemy 2.0 documentation (relationship loading: lazy vs `joinedload`; `Query.with_entities`); SQLite documentation for `EXPLAIN QUERY PLAN` and `CREATE INDEX IF NOT EXISTS`; Docker documentation (Dockerfile reference, `HEALTHCHECK`, Compose `env_file`, named volumes, `docker compose pause`); Mailpit documentation (`MP_SMTP_AUTH`, `MP_SMTP_AUTH_ALLOW_INSECURE`, REST API); Postman and Newman documentation; Python `smtplib` documentation; M. Fowler, "CircuitBreaker" (martinfowler.com) and M. Nygard, *Release It!*, for the circuit-breaker states.
 
-**Team code reused.** Elie Medawar's `common/` package (`testing.py`, `health.py`, `profiling.py`, `errors.py`, `clients.py`), his Users Makefile, `build.py` and Dockerfile as the template for mine, his Newman runner, and the Sprint II report builder. Marc Bteich's Playbooks and Reports Sprint I code and his Sprint II Dockerfiles for Assets, Threats and Vulnerabilities, used in the Compose run.
+**Team code reused.** Elie Medawar's `common/` package (`testing.py`, `health.py`, `profiling.py`, `errors.py`, `clients.py`), the Users Makefile, `build.py` and Dockerfile as the template for mine, the Newman runner, and the Sprint II report builder. Marc Bteich's Playbooks and Reports Sprint I code and his Sprint II Dockerfiles for Assets, Threats and Vulnerabilities, used in the Compose run.
 
 **Use of AI.** I used an AI assistant (Anthropic's Claude) during Sprint II: to read and explain the existing code of my three services, to draft code, tests and scripts, to run the build, tests and profiling, and to draft this report. The Docker, status-code and enhancement evidence was produced by running the scripts on my own computer. I reviewed the work, can explain every part of it, and every figure and screenshot in this report comes from actual recorded output, not from the assistant.

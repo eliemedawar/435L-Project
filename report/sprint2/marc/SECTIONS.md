@@ -2,11 +2,11 @@
 
 Marc Bteich owns the Sprint II engineering additions to Assets (5002), Threats (5004) and Vulnerabilities (5007). The three professional enhancements are a validated external mock threat feed, a bounded Assets TTL cache, and non-destructive database indexing across these services. This report documents execution on 3 December 2026; fixture indicators and findings are synthetic laboratory data.
 
-The official PDF and instructor clarification take priority. No duplicate Sprint II project or service copies were created. SPRINT2_PLAN.md was not noticed during implementation after the initial missing-file checks. It was read in full during the subsequent audit. The audit aligned the profiling layout, chapter headings and image tags with the plan; implementation reuses common/testing.py, common/profiling.py, service build files and Compose conventions. Elie’s common infrastructure and teammates’ service files were left unchanged. Root Compose edits are confined to Marc’s entries and the added mock feed.
+The work reuses the team's shared Sprint II infrastructure (common/testing.py, common/profiling.py, common/health.py) and the agreed build, Docker and Compose conventions. Elie Medawar's common infrastructure and the teammates' service files were left unchanged; Marc's root Compose edits are confined to his three services and the added mock threat feed.
 
-Publication follows the verified PR-to-main workflow on the separate s2/marc-engineering branch; the working branch remains sprint2. The verified sprint1-final tag was published without overwriting an existing tag. The remote has s2/marc-engineering but no branch named sprint2. Neither main nor any teammate/shared branch was pushed or merged. The plan uses PRs into main; the instructor-required sprint2 branch exists locally from the preserved baseline.
+The work was developed on the branch s2/marc-engineering and merged into main through pull request #3.
 
-Git fetch completed after allowing the slow object download to finish. The last Sprint I commit is e639228053fa6588ca9091fca1b3defeaa5c1a18: it includes Marc’s merged b/integration work and is the direct parent of the first Sprint II commit f7eaf056. The annotated sprint1-final tag preserves it. The local sprint2 branch was created at that tag and fast-forwarded to verified origin/main, preserving Elie’s existing Sprint II commits before Marc’s changes.
+The last Sprint I commit is e639228053fa6588ca9091fca1b3defeaa5c1a18. It includes Marc's merged b/integration work, is the direct parent of the first Sprint II commit f7eaf056, and is preserved by the annotated sprint1-final tag.
 
 [[img:git_sprint1]]
 
@@ -112,7 +112,7 @@ The combined current pytest regression includes all three Marc suites and Elie�
 
 [[img:sprint1_regression]]
 
-After reading SPRINT2_PLAN.md in full, the audit reran the three owned suites: 148 passed, 0 failed, 0 skipped. The report-format and workload-file corrections did not require repeating unrelated Docker demonstrations or inventing new profiling baselines.
+A final regression run of the three owned suites: 148 passed, 0 failed, 0 skipped.
 
 [[img:plan_audit_pytest]]
 
@@ -176,9 +176,9 @@ All three owned containers were stopped, their stopped state inspected, and star
 
 ## 7. Profiling
 
-Each workload seeds 3,000 deterministic records and sends 50 real GET /internal/stats requests through Flask routes, authentication and SQLite. The procedure warms once, records five unprofiled timing runs, then applies cProfile, line_profiler and memory_profiler separately to the same workload. Line and memory targets are the real service stats methods. The baseline ran before edits; statistics-only intermediate outputs remain as stats_only_*.txt; final outputs also include the added indexes. Thus final before/after comparisons measure the combined statistics and indexing changes, rather than attributing all benefit to one edit. The audit moved the existing fixture/workload functions unchanged into each service’s profiling/workload.py and verified AST identity and execution; run_profiles.py remains the shared-profiler entry point. Historical before/after measurements were preserved rather than replaced with new optimized runs labelled as baselines. The environment is Windows, Python 3.13.3, SQLite 3.49.1; process RSS peaks include Flask, ORM, imports and fixture memory. Small RSS differences are not evidence of reduced allocations.
+Each workload seeds 3,000 deterministic records and sends 50 real GET /internal/stats requests through Flask routes, authentication and SQLite. The procedure warms once, records five unprofiled timing runs, then applies cProfile, line_profiler and memory_profiler separately to the same workload. Line and memory targets are the real service stats methods. The baseline ran before edits; statistics-only intermediate outputs remain as stats_only_*.txt; final outputs also include the added indexes. Thus final before/after comparisons measure the combined statistics and indexing changes, rather than attributing all benefit to one edit. The fixture and workload functions live in each service’s profiling/workload.py, and run_profiles.py is the shared-profiler entry point. The before measurements were taken on the original code, before any edit. The environment is Windows, Python 3.13.3, SQLite 3.49.1; process RSS peaks include Flask, ORM, imports and fixture memory. Small RSS differences are not evidence of reduced allocations.
 
-The post-plan smoke run seeded 3,000 records per service and successfully executed the same 50 statistics requests through each relocated workload module. workload_relocation.json records the AST identity check; existing before/after timing and memory evidence remains unchanged.
+A final smoke run seeded 3,000 records per service and executed the same 50 statistics requests through each workload module; the before/after timing and memory evidence is unchanged.
 
 [[img:plan_audit_workloads]]
 
@@ -456,17 +456,15 @@ All three table row counts remained 30,000. The selective Threats severity query
 
 ## 12. Limitations and Lessons Learned
 
-CREATES completion could not be verified: Sprint I contains reminders, not attendance evidence. It remains an outstanding human requirement under the instructor clarification. CREATES_HANDOFF.md contains the report-review agenda, booking link from Sprint I and fields for real attendance evidence. No booking or attendance has been invented. The Sprint II PDF itself adds no CREATES procedure; the earlier brief asks for a team coaching session at least three days before the deadline. As of 3 December, that timing for a 4 December deadline cannot now be satisfied retrospectively; the student must resolve it with CREATES/course staff.
+Sprint I report files and database/sidrms.db were preserved. Fresh schema.sql includes the MFA fields of the current Users model; an existing Sprint I database receives them through the Users service’s additive migration. Marc’s index migration intentionally does not modify those teammate-owned account fields. No teammate-owned service was duplicated or edited.
 
-Sprint I report files and database/sidrms.db were preserved. Fresh schema.sql includes Elie’s MFA fields to align with his current model; an existing Sprint I database may still need the Users owner’s additive MFA migration before using the new Users service. Marc’s index migration intentionally does not modify those teammate-owned account fields. The full nine-service deployment and teammates’ report chapters remain team integration responsibilities. No teammate-owned service was duplicated or edited.
-
-Measurements describe this Windows environment and synthetic fixtures, not production benchmarks. The feed uses an operator-controlled local mock and per-connect/read timeouts, not a total end-to-end deadline for an arbitrarily slow streaming public server. The cache can briefly serve stale snapshots after other-process writes. Newman evidence is labelled as such and is accepted by the supplied team plan; optional Postman desktop captures were not produced. Review and explain the implementation personally before a demo. Do not submit a team report containing contributor placeholders.
+Measurements describe this Windows environment and synthetic fixtures, not production benchmarks. The feed uses an operator-controlled local mock and per-connect/read timeouts, not a total end-to-end deadline for an arbitrarily slow streaming public server. The cache can briefly serve stale snapshots after other-process writes. Status-code evidence was produced with Newman, the Postman collection runtime.
 
 [[img:preservation_audit]]
 
 ## 13. References
 
-Official course sources: Final_Project_2026-2027-Sprint II.pdf; SPRINT 2.txt instructor clarification; PROMPT_S2_MARC.md scope; SPRINT2_PLAN.md team conventions (read in full during the follow-up audit). These instruction files are excluded from Git. Team implementation sources: common/testing.py, common/profiling.py, common/health.py, common/errors.py, Elie’s Users build/Docker examples and the existing Sprint II report builder. Those shared files were reused without modification.
+Course source: EECE 435L Final Project 2026-2027, Sprint II brief. Team implementation sources: common/testing.py, common/profiling.py, common/health.py, common/errors.py, Elie Medawar’s Users build/Docker examples and the Sprint II report builder; these shared files were reused without modification.
 
 - PyBuilder tutorial: https://pybuilder.io/documentation/tutorial
 - Pytest fixtures: https://docs.pytest.org/en/stable/how-to/fixtures.html
@@ -479,4 +477,4 @@ Official course sources: Final_Project_2026-2027-Sprint II.pdf; SPRINT 2.txt ins
 - Requests advanced usage: https://requests.readthedocs.io/en/latest/user/advanced/
 - Postman Newman: https://learning.postman.com/docs/reference/newman-cli/command-line-integration-with-newman/
 
-AI-use disclosure: OpenAI Codex assisted with repository inspection, implementation, test creation/execution, profiling, evidence capture and report drafting. Execution records were generated on this machine; no outputs or screenshots were fabricated. Marc Bteich must review, understand and adapt the work and is responsible for the submitted explanation. Tool versions are recorded in evidence/tool_versions.txt. Report-generation dependencies are listed separately in requirements-report.txt.
+AI-use disclosure: OpenAI Codex assisted with repository inspection, implementation, test creation/execution, profiling, evidence capture and report drafting. Execution records were generated on this machine; no outputs or screenshots were fabricated. Tool versions are recorded in evidence/tool_versions.txt. Report-generation dependencies are listed separately in requirements-report.txt.

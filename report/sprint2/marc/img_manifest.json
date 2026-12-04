@@ -526,7 +526,7 @@
   },
   {
     "name": "preservation_audit",
-    "caption": "Marc Bteich – All three services – Verification – preservation audit",
+    "caption": "Marc Bteich – All three services – Verification – Sprint I preservation check",
     "source": "report\\sprint2\\marc\\evidence\\preservation_audit.txt",
     "sha256": "15251415437b55244089b25d5d999cbfbb1fb30cdc504f3956fe895d54d57968"
   },
@@ -538,13 +538,13 @@
   },
   {
     "name": "plan_audit_pytest",
-    "caption": "Marc Bteich – All three services – Requirement 2 – plan audit pytest",
+    "caption": "Marc Bteich – All three services – Requirement 2 – final regression run of the three suites",
     "source": "report\\sprint2\\marc\\evidence\\plan_audit_pytest.txt",
     "sha256": "f094ee374ce1dbbb2847fde385428857b0233afe1ab81e1c9c855a0c025a3044"
   },
   {
     "name": "plan_audit_workloads",
-    "caption": "Marc Bteich – All three services – Requirement 4 – plan audit workloads",
+    "caption": "Marc Bteich – All three services – Requirement 4 – final workload smoke run",
     "source": "report\\sprint2\\marc\\evidence\\plan_audit_workloads.txt",
     "sha256": "b23d4a8e4c3360ab4b555c4761c349fb66dc87fc94bfea82e75a7fb3f018ccd5"
   },
